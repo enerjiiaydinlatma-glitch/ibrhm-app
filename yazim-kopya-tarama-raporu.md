@@ -32,3 +32,9 @@ Bunlar tek ürünün iki kopyası olabilir. Arama motoru kopya içerik olarak sa
 ## 5. Düzeltme
 `urun-aciklama-duzeltme.csv`: 54 ürün için (42 ürün "2 yıl → 1 yıl", 32 ürün "şik → şık", bazıları ikisi birden; ayrıca iki üründe "500+/1000+" iddiasının kaldırılması). Shopify → Ürünler → İçe aktar, "mevcut ürünlerin üzerine yaz" işaretli.
 Makale, koleksiyon ve sayfa düzeltmeleri (4 + 2 + 1 yer) için onay verirsen Shopify'dan doğrudan düzeltirim.
+
+## 6. Shopify'da yapılan düzeltmeler (28 Kasım 2026)
+- 6 makale: "şik/Şik → şık/Şık" (4 makale), "kontrolu → kontrolü", "şarttir → şarttır". Bahçe makalesindeki 3 eski ürün adresi güncel adreslerle değiştirildi.
+- 3 koleksiyon (salon avize, duvar armatürleri, ofis): "şik → şık", "Ü rünlerimiz → Ürünlerimiz" ve ofis koleksiyonundaki "2 yıl garanti" → "1 yıl garanti".
+- LED aydınlatma rehberi sayfası: "şik → şık" ve taramada kaçan 3 hata: "Dayanur → Dayanır", "noktasz → noktasız", "ömürlür → ömürlüdür".
+- Doğrulama: canlı sayfalar okundu. Bir yazım hatası ("apligı") yazarken kendi hatam olarak çıktı ve düzeltildi.
