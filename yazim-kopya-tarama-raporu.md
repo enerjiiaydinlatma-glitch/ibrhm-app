@@ -40,4 +40,4 @@ Makale, koleksiyon ve sayfa düzeltmeleri (4 + 2 + 1 yer) için onay verirsen Sh
 - Doğrulama: canlı sayfalar okundu. Bir yazım hatası ("apligı") yazarken kendi hatam olarak çıktı ve düzeltildi.
 
 ## 7. Avize ürünleri (28 Kasım 2026)
-Altı avizenin fotoğrafları incelendi: hepsi farklı modeller (kopya değil). Birleştirme yapılmadı. Başlık ve açıklamalar modele özel yeniden yazıldı (tasarım bilgisi yalnızca fotoğraflardan). "Menşei: Türkiye" satırı doğrulanamadığı için kaldırıldı; arama motoru açıklamalarındaki "2 yıl garanti" 1 yıl yapıldı. Bu 6 ürün `urun-aciklama-duzeltme.csv` dosyasından çıkarıldı (içe aktarma yeni metinleri ezmesin diye; CSV artık 48 ürün).
+Altı avizenin fotoğrafları incelendi: hepsi farklı modeller (kopya değil). Birleştirme yapılmadı. Başlık ve açıklamalar modele özel yeniden yazıldı (tasarım bilgisi yalnızca fotoğraflardan). "Menşei: Türkiye" satırı doğrulanamadığı için kaldırıldı; arama motoru açıklamalarındaki "2 yıl garanti" 1 yıl yapıldı. Bu ürünlerden CSV'de olan 2 tanesi `urun-aciklama-duzeltme.csv` dosyasından çıkarıldı (içe aktarma yeni metinleri ezmesin diye; CSV artık 52 ürün).
