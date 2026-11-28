@@ -30,5 +30,5 @@ Bunlar tek ürünün iki kopyası olabilir. Arama motoru kopya içerik olarak sa
 - "Collections/Koleksiyonlar" çiftliği başlık sorunu tema içinde; veri taramasında görünmez, tema ayarında bakılmalı.
 
 ## 5. Düzeltme
-`urun-aciklama-duzeltme.csv`: 42 ürün için hem "2 yıl → 1 yıl" (+ iki üründe "500+/1000+" iddiasının kaldırılması) hem "şik → şık" düzeltmesi. Shopify → Ürünler → İçe aktar, "mevcut ürünlerin üzerine yaz" işaretli.
+`urun-aciklama-duzeltme.csv`: 54 ürün için (42 ürün "2 yıl → 1 yıl", 32 ürün "şik → şık", bazıları ikisi birden; ayrıca iki üründe "500+/1000+" iddiasının kaldırılması). Shopify → Ürünler → İçe aktar, "mevcut ürünlerin üzerine yaz" işaretli.
 Makale, koleksiyon ve sayfa düzeltmeleri (4 + 2 + 1 yer) için onay verirsen Shopify'dan doğrudan düzeltirim.
