@@ -108,3 +108,13 @@ def test_market_filter_blocks_entries_when_index_down():
     r2 = run_backtest(d, fx=FX, markets=["US"], strategies=["trend"], params={"trend": {"mkt_filter": False}})
     assert r2["metrics"]["trades"] > 0
 
+
+def test_check_clean_and_detects_faults(tmp_path):
+    from trader.check import run_checks, check_frame
+    L = Lab(str(tmp_path / "c.db"), provider=P); L.scan(replay_days=100)
+    r = run_checks(L); assert r["summary"]["fail"] == 0, [i for i in r["items"] if i["status"] == "fail"]
+    # arizalar yakalanmali
+    f = L._data()[0][("US", "AAPL")].copy(); f.iloc[50, f.columns.get_loc("close")] = -1
+    assert any(i["status"] == "fail" for i in check_frame(("US", "AAPL"), f))
+    L.ledger.db.execute("UPDATE decisions SET rationale='kurcalandi' WHERE id=1"); L.ledger.db.commit()
+    assert any(i["name"] == "hash zinciri" and i["status"] == "fail" for i in run_checks(L)["items"])

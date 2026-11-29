@@ -52,6 +52,10 @@ def create_app(lab: Lab | None = None):
     def wf(strategy: str = "trend"):
         if strategy not in ALL: raise HTTPException(400, "strateji")
         return guard(L.walkforward, strategy)
+    @app.get("/api/check")
+    def check():
+        from .check import run_checks
+        return guard(run_checks, L)
     @app.get("/api/health")
     def health(): return {"ok": True}
     app.mount("/static", StaticFiles(directory=STATIC), name="static")

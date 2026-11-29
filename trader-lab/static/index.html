@@ -34,6 +34,7 @@ canvas{width:100%;height:220px}.tab{display:none}.tab.on{display:block}label{mar
  <label>Strateji <select id="ws"><option>trend</option><option>meanrev</option><option>breakout</option></select></label><button class="a" onclick="wf()">Walk-forward kapisi</button>
  <div id="res"></div><canvas id="ch2"></canvas></div></section>
 <section class="tab" id="t3"><div class="card" id="an"></div></section>
+<section class="tab" id="t5"><div class="card"><button class="a" onclick="chk()">Sistemi kontrol et</button><span class="k"> veri kalitesi, kurlar, defter ve hesap mutabakati</span><div id="chk"></div></div></section>
 <section class="tab" id="t4"><div class="card" id="cfg"></div></section>
 </main>
 <script>
@@ -41,10 +42,10 @@ const $=id=>document.getElementById(id),fmt=(x,d=0)=>x==null?'-':Number(x).toLoc
 const cls=x=>x>=0?'up':'dn';
 async function api(p,m='GET',b){const r=await fetch('/api/'+p,{method:m,headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined});
  const j=await r.json();if(!r.ok)throw new Error(j.detail||r.statusText);return j}
-const tabs=['Ozet','Karar defteri','Arastirma','Analiz','Ayarlar'];
+const tabs=['Ozet','Karar defteri','Arastirma','Analiz','Ayarlar','Sistem'];
 $('nav').innerHTML=tabs.map((t,i)=>`<button data-i=${i}>${t}</button>`).join('');
 $('nav').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;document.querySelectorAll('.tab').forEach((s,j)=>s.classList.toggle('on',j==i));
- [...$('nav').children].forEach((b,j)=>b.classList.toggle('on',j==i));({0:load,1:jour,3:ana,4:cfgView})[i]?.()};
+ [...$('nav').children].forEach((b,j)=>b.classList.toggle('on',j==i));({0:load,1:jour,3:ana,4:cfgView,5:chk})[i]?.()};
 $('nav').children[0].classList.add('on');
 function line(c,pts,label){if(pts.length<2){const e=$(c);e.getContext('2d').clearRect(0,0,e.width,e.height);e.getContext('2d').fillText('Egri icin en az 2 gun gerekir: demo oynat veya ertesi gun tekrar tara',10,20);return}const cv=$(c),r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;const x=cv.getContext('2d');x.scale(r,r);
  const W=cv.clientWidth,H=cv.clientHeight;x.clearRect(0,0,W,H);if(pts.length<2)return;const v=pts.map(p=>p[1]),mn=Math.min(...v),mx=Math.max(...v),pd=(mx-mn)*.1||1;
@@ -85,6 +86,8 @@ async function cfgView(){const s=await api('state'),c=s.cfg;$('cfg').innerHTML=`
  <label>Veri <select id="cs">${['auto','yahoo','synthetic'].map(x=>`<option ${c.source==x?'selected':''}>${x}</option>`)}</select></label><br>
  <button class=a onclick="save()">Kaydet</button><button class=a onclick="if(confirm('Hesap ve defter sifirlansin mi?'))api('reset','POST').then(cfgView)">Hesabi sifirla</button>
  <p class=k>hybrid/agent icin ANTHROPIC_API_KEY ortam degiskeni gerekir; yoksa sistem kural moduna duser ve bunu ustte yazar. Fonlama/baz para degisikligi icin hesabi sifirla.</p>`}
+async function chk(){$('chk').innerHTML='kontrol ediliyor...';try{const r=await api('check'),c={ok:'up',warn:'',fail:'dn'},t={ok:'TAMAM',warn:'UYARI',fail:'HATA'};
+ $('chk').innerHTML=`<p><b class="${c[r.verdict]}">GENEL: ${t[r.verdict]}</b> &middot; ${r.summary.ok} tamam, ${r.summary.warn} uyari, ${r.summary.fail} hata</p><table><tr><th>Durum<th>Alan<th>Kontrol<th>Ayrinti`+r.items.sort((a,b)=>['fail','warn','ok'].indexOf(a.status)-['fail','warn','ok'].indexOf(b.status)).map(i=>`<tr><td><span class="tag ${c[i.status]}">${t[i.status]}</span><td>${i.area}<td>${i.name}<td class="r">${i.detail}`).join('')+'</table>'}catch(e){$('chk').innerHTML='<span class=dn>'+e.message+'</span>'}}
 async function save(){await api('config','POST',{mode:$('cm').value,funding:$('cf').value,base:$('cb').value,capital:+$('cc').value,per_market:+$('cp').value,source:$('cs').value,markets:[...document.querySelectorAll('.mk:checked')].map(x=>x.value)});alert('kaydedildi');load()}
 load().catch(e=>$('ban').innerHTML='<div class="banner">Hata: '+e.message+' (PowerShell penceresindeki yaziyi bana gonder)</div>');
 </script></body></html>
