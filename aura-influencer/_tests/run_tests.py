@@ -197,6 +197,14 @@ def main():
             check(f"Temizlik araci (temizle.py) birim testleri ({jr['total']} kontrol)", not jr["bad"], str(jr["bad"])[:300])
         except Exception as ex:
             check("Temizlik araci (temizle.py) birim testleri", False, (tq.stderr[-400:] + tq.stdout[-300:]) or repr(ex))
+    if os.path.exists(os.path.join(ROOT, "_tests", "office_unit.py")):
+        shutil.copy2(os.path.join(ROOT, "_tests", "office_unit.py"), os.path.join(work, "_office_unit.py"))
+        oq = subprocess.run([sys.executable, "_office_unit.py"], cwd=work, capture_output=True, text=True, timeout=120, env=dict(os.environ, AURA_NO_OPEN="1"))
+        try:
+            jr = json.loads(oq.stdout.strip().splitlines()[-1])
+            check(f"Ajan Ofisi birim testleri ({jr['total']} kontrol)", not jr["bad"], str(jr["bad"])[:300])
+        except Exception as ex:
+            check("Ajan Ofisi birim testleri", False, (oq.stderr[-400:] + oq.stdout[-300:]) or repr(ex))
     if os.path.exists(os.path.join(ROOT, "_tests", "series_unit.py")):
         shutil.copy2(os.path.join(ROOT, "_tests", "series_unit.py"), os.path.join(work, "_series_unit.py"))
         su = subprocess.run([sys.executable, "_series_unit.py"], cwd=work, capture_output=True, text=True, timeout=300, env=dict(os.environ, AURA_NO_OPEN="1"))

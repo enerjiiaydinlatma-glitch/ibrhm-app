@@ -740,6 +740,173 @@ def _scan_run(force=False):
     return rep
 
 
+# ---------------- AJAN OFISI (2026-11-29): konu / nis / kanca / gorsel icin UZMAN ajanlar, sirayla calisir ----------------
+# Kural: ajanlar DANISMANDIR. Sert kurallar (uydurma yok, kaynakli dogrulama, 'not real footage', operator onayi) kodda kalir;
+# hicbir ajan yayinlamaz/render etmez. Izlenmeyi 'tavana cikarma' GARANTI edilmez: hedef, test grubunun tepkisini olculebilir artirmak.
+_OFFICE = {"running": False, "stages": [], "started": 0, "report": None, "path": None, "error": None}
+_OFFICE_LOCK = threading.Lock()
+_OFFICE_RULES = (
+    "You work for AURA Ai, an openly-AI YouTube Shorts/TikTok character (3D humanoid robot) that tours REAL places and sourced facts in 20-28 s English videos, "
+    "always labeled 'not real footage'. HARD RULES (not negotiable): never invent facts, numbers, names, quotes or sources; if you cannot support a claim, write UNKNOWN; "
+    "no earnings promises, no real-person likeness, no fake urgency/fear, no stock or real photos (only our own 3D sets), operator approves everything. "
+    "Be concrete and short. Sample sizes are tiny: say so when a conclusion is weak.")
+_OFFICE_STAGES = [
+    ("analyst", "Ölçüm Analisti", "Verimizden hangi konu/yapı kazanıyor?"),
+    ("scout", "Konu Avcısı", "Aranan, güncel, doğrulanabilir konu adayları (kaynaklı)"),
+    ("niche", "Niş Doğrulayıcı", "Talep, doygunluk, boşluk: YEŞİL/SARI/KIRMIZI"),
+    ("hook", "Kanca Yazarı", "Aynı konu için 3 farklı ilk cümle (A/B için)"),
+    ("visual", "Görsel Direktör", "İlk kare, set, kadraj çeşitliliği"),
+    ("director", "Yönetmen", "Tek öneri + doğrulama listesi"),
+]
+
+
+def _available_sets():
+    try:
+        import scene3d
+        return [d for d in sorted(os.listdir(scene3d.SCENE_DIR)) if not d.startswith("_") and scene3d.set_complete(d)]
+    except Exception:
+        return []
+
+
+def _office_prior_titles():
+    out = []
+    try:
+        import growth
+        out += [d.get("title", "") for d in growth.drafts_list()]
+    except Exception:
+        pass
+    out += [v.get("title", "") for v in _safe_channel_titles()]
+    seen, res = set(), []
+    for t in out:
+        k = t.strip().lower()
+        if k and k not in seen:
+            seen.add(k)
+            res.append(t.strip())
+    return res[:60]
+
+
+def _office_llm(prefer, system, user, image=None):
+    """Tercih edilen saglayici -> yedek zincir (call_aura). Gorsel varsa gorsel destekleyenler once."""
+    msg = {"role": "user", "content": user}
+    if image:
+        msg["image_b64"], msg["image_mime"] = image, "image/jpeg"
+    return call_aura([msg], system, prefer=prefer, timeout=90)
+
+
+def _office_pipeline(extra=""):
+    st = _OFFICE
+    prior = _office_prior_titles()
+    sets = _available_sets()
+    try:
+        meas = _measure_state()
+        rows = "\\n".join(f"- {r['title']}: {r['views']} views, avg view {r['avg_pct']}%, likes {r['likes']}, comments {r['comments']}, TikTok {r['tt_views']}" for r in meas["rows"][:14])
+        live = f"Subscribers {meas['subs']}, channel median {meas['median_views']} views/video.\\n" + rows
+    except Exception as e:
+        live = f"(measurements unavailable: {type(e).__name__})"
+    brief = _system_brief()
+    ctx = {"live": live, "prior": "; ".join(prior[:40]), "sets": ", ".join(sets) or "(none)", "extra": (extra or "").strip()[:1500]}
+    sheet = None
+    try:
+        sheet = _scan_run().get("sheet_b64")
+    except Exception:
+        pass
+    results = {}
+
+    def run(key, fn):
+        t0 = time.time()
+        stage = next(x for x in st["stages"] if x["key"] == key)
+        stage["status"] = "running"
+        try:
+            out = fn()
+            stage["text"], stage["status"] = (out or "").strip(), "done"
+        except Exception as e:
+            stage["text"], stage["status"] = f"(bu ajan çalışamadı: {type(e).__name__}: {str(e)[:160]})", "error"
+        stage["secs"] = round(time.time() - t0, 1)
+        results[key] = stage["text"]
+
+    def analyst():
+        sysm = _OFFICE_RULES + " ROLE: data analyst. From the measurements below state which topic TYPES (searched places vs news vs abstract) and which structures performed best and which are just noise. Max 170 words. Give 3 numeric facts from the data, then 2 hypotheses to test next. " 
+        return _office_llm("Anthropic", sysm, ctx["live"] + "\\n\\nSYSTEM BRIEF:\\n" + brief[:3500])
+
+    def scout():
+        prompt = ("Find 8 specific candidate topics for the NEXT 20-28 s Short: real places, sites, scientific facilities or well-documented events that people actually SEARCH for "
+                  "(think TikTok/YouTube/Google searches), with a verifiable, surprising fact and a genuine open question or debate. Avoid politics, religion disputes, tragedies, news that is only company PR. "
+                  "For each: name, the one verifiable hook fact (with the source), why people search for it (evidence), and which of our existing 3D sets fits (or 'needs new set'). "
+                  f"Already covered (do NOT repeat): {ctx['prior']}. Available 3D sets: {ctx['sets']}. Operator-supplied search hints: {ctx['extra'] or 'none'}.")
+        text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: topic scout. Use search results only.")
+        try:
+            _ai_usage_add("Gemini-grounded", len(prompt), len(text))
+        except Exception:
+            pass
+        return text + (("\\n\\nKAYNAKLAR:\\n" + "\\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:8])) if srcs else "\\n\\n(kaynak dönmedi: aday listesini DOĞRULANMIŞ sayma)")
+
+    def niche():
+        prompt = ("Validate these candidate topics for a faceless/AI-character Shorts channel. For each give: demand (rising/flat/spike) with evidence, saturation (who already covers it, how big), "
+                  "an obvious gap we could own, and a verdict GREEN / YELLOW / RED plus the single strongest reason and the single biggest risk. If you cannot find evidence write UNKNOWN. "
+                  "Finish by ranking the top 3.\\n\\nCANDIDATES:\\n" + results.get("scout", "")[:5000])
+        text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: niche validator. Judge demand through search interest and competition; do not invent numbers.")
+        try:
+            _ai_usage_add("Gemini-grounded", len(prompt), len(text))
+        except Exception:
+            pass
+        return text + (("\\n\\nKAYNAKLAR:\\n" + "\\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:6])) if srcs else "")
+
+    def hook():
+        sysm = _OFFICE_RULES + " ROLE: hook writer. Take the TOP-ranked GREEN/YELLOW topic only. Write 3 first sentences (<=8 words each) with DIFFERENT structures: number-first, question, 'Come inside X with me'-style invitation. Use ONLY facts present in the text below; mark any fact that still needs verification. Then say how to A/B them (hold topic, set and length constant; one variable)."
+        return _office_llm("Anthropic", sysm, "CANDIDATES:\\n" + results.get("scout", "")[:3500] + "\\n\\nVALIDATION:\\n" + results.get("niche", "")[:3500])
+
+    def visual():
+        sysm = _OFFICE_RULES + (" ROLE: visual director. The attached contact sheet shows the FIRST FRAMES of our latest videos (same robot, same pose, only background color and a big number change)." if sheet else " ROLE: visual director (no image available).") + \
+              " For the top topic propose: (1) first-frame framing that differs from the last 6 videos (close-up face, side view, object-first, etc.), (2) which existing 3D set to use or what NEW set is needed, (3) the big-number box text (<=12 chars) and label, (4) one thing to keep consistent so viewers recognize Aura. Only our own 3D renders: no stock, no real photos. Max 160 words."
+        return _office_llm("Gemini", sysm, f"Available sets: {ctx['sets']}\\n\\nTOP TOPICS:\\n" + results.get("niche", "")[:3000], image=sheet)
+
+    def director():
+        sysm = _OFFICE_RULES + " ROLE: director (synthesis). Using the reports below choose ONE topic and give: the pick + why (2 lines), the winning hook (one of the 3) and the A/B alternative, the visual plan in 2 lines, a verification checklist of every fact/number with where to confirm it, and the exact sentence to tell the studio assistant to create the draft. Mention clearly what the evidence cannot prove. Max 220 words."
+        body = "\\n\\n".join(f"[{k.upper()}]\\n{v[:2600]}" for k, v in results.items())
+        return _office_llm("Anthropic", sysm, body)
+
+    for key, fn in (("analyst", analyst), ("scout", scout), ("niche", niche), ("hook", hook), ("visual", visual), ("director", director)):
+        run(key, fn)
+    lines = [f"# Ajan Ofisi raporu - {time.strftime('%Y-%m-%d %H:%M')}", "", f"Operatör notu: {ctx['extra'] or '-'}", ""]
+    for x in st["stages"]:
+        lines += [f"## {x['name']} ({x['status']}, {x.get('secs', '?')} sn)", x.get("text", ""), ""]
+    lines.append("_Ajanlar danışmandır; çoğunluk ya da özgüven doğruluk demek değildir. Kaynaksız hiçbir olgu pakete girmez; yayın kararı operatöredir._")
+    rep = "\\n".join(lines)
+    try:
+        d = os.path.join(STUDIO_DIR, "reports")
+        os.makedirs(d, exist_ok=True)
+        fp = os.path.join(d, time.strftime("ajan_%Y%m%d-%H%M.md"))
+        open(fp, "w", encoding="utf-8").write(rep)
+        st["path"] = fp
+    except Exception:
+        pass
+    st["report"] = rep
+
+
+def _office_start(extra=""):
+    with _OFFICE_LOCK:
+        if _OFFICE["running"]:
+            return {"ok": False, "error": "Ajan ofisi zaten çalışıyor."}
+        _OFFICE.update({"running": True, "started": time.time(), "report": None, "path": None, "error": None,
+                        "stages": [{"key": k, "name": n, "task": t, "status": "bekliyor", "text": "", "secs": None} for k, n, t in _OFFICE_STAGES]})
+
+    def job():
+        try:
+            _office_pipeline(extra)
+        except Exception as e:
+            _OFFICE["error"] = f"{type(e).__name__}: {str(e)[:200]}"
+        finally:
+            _OFFICE["running"] = False
+    threading.Thread(target=job, daemon=True).start()
+    return {"ok": True}
+
+
+def _office_status():
+    return {"ok": True, "running": _OFFICE["running"], "error": _OFFICE["error"], "report": _OFFICE["report"], "path": _OFFICE["path"],
+            "elapsed": round(time.time() - _OFFICE["started"], 0) if _OFFICE["started"] else 0,
+            "stages": [{k: x[k] for k in ("key", "name", "task", "status", "text", "secs")} for x in _OFFICE["stages"]]}
+
+
 def _council_run(mode, question, context=""):
     import concurrent.futures as cf
     if mode not in _COUNCIL_MODES:
@@ -1189,7 +1356,8 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 <div id="viewport">
 <div id="view-daily" class="view active-view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
 <div class="dp-head"><div><div class="dp-kicker">AURA TOUR · STÜDYO</div><h1 class="dp-h1">Günlük Üretim</h1><div class="sub" style="margin:2px 0 0" id="dp_stamp">yukleniyor...</div></div>
-<div class="dp-row"><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="var a=document.getElementById(&#39;dpa_log&#39;);if(a){a.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;center&#39;});document.getElementById(&#39;dpa_in&#39;).focus();}">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
+<div class="dp-row"><button class="dp-btn pri" id="dp_office" onclick="ofStart()">&#129517; Yarının konusunu bul</button><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="var a=document.getElementById(&#39;dpa_log&#39;);if(a){a.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;center&#39;});document.getElementById(&#39;dpa_in&#39;).focus();}">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
+<div id="dp_office_out"></div>
 <div id="dp_scanout"></div>
 <div class="dp-grid"><div class="dp-list" id="dp_list"></div><div class="dp-main" id="dp_main"></div></div>
 </div>
@@ -2036,6 +2204,42 @@ function dpScanCouncil(){
   const sel = document.getElementById('dpc_mode'); if(sel) sel.value = 'scan';
   const a = document.getElementById('dpa_log'); if(a) a.scrollIntoView({behavior: 'smooth', block: 'center'});
   dpcAsk();
+}
+
+// ---- Ajan Ofisi (konu / nis / kanca / gorsel ajanlari) ----
+let OF = {timer: null, extra: ''};
+async function ofStart(){
+  const hint = prompt('İstersen ekle: TikTok’ta gördüğün arama ifadeleri, aklındaki konular, kaçınılacak şeyler (boş bırakabilirsin):', OF.extra || '');
+  if(hint === null) return;
+  OF.extra = hint;
+  const out = document.getElementById('dp_office_out');
+  out.innerHTML = '<div class="dp-card sub">Ajanlar başlatılıyor…</div>';
+  const j = await codeApi('/api/office/start', {extra: hint});
+  if(!j.ok){ out.innerHTML = '<div class="dp-card" style="color:#f85149">' + esc(j.error || 'başlatılamadı') + (j.pin ? ' (PIN gerekli: aşağıdaki Stüdyo Asistanı kutusuna bir kez gir)' : '') + '</div>'; return; }
+  ofPoll();
+}
+async function ofPoll(){
+  clearTimeout(OF.timer);
+  let j;
+  try { j = await (await fetch('/api/office/status')).json(); } catch(e) { return; }
+  const out = document.getElementById('dp_office_out'); if(!out) return;
+  const ic = {bekliyor: '&#9675;', running: '&#9203;', done: '&#10003;', error: '&#9888;'};
+  const col = {bekliyor: '#8b98b4', running: '#cbbcff', done: '#3fb950', error: '#f0c24b'};
+  out.innerHTML = '<div class="dp-card"><div class="dp-row" style="justify-content:space-between"><b style="font-size:16px">&#129517; Ajan Ofisi</b><span class="sub" style="margin:0">' + (j.running ? 'çalışıyor · ' + j.elapsed + ' sn' : 'bitti') + '</span></div>' +
+    '<div class="dp-prog" style="margin:10px 0">' + j.stages.map((x, i) => '<div class="dp-pg ' + (x.status === 'done' ? 'done' : (x.status === 'running' ? 'act cur' : '')) + '"><span>' + (x.status === 'done' ? '✓' : (i + 1)) + '</span>' + esc(x.name) + '</div>').join('<div class="dp-pl"></div>') + '</div>' +
+    (j.error ? '<div style="color:#f85149">Hata: ' + esc(j.error) + '</div>' : '') +
+    j.stages.filter(x => x.text).map(x => '<details ' + (x.key === 'director' ? 'open ' : '') + 'style="margin:6px 0"><summary style="cursor:pointer;font-size:14px;color:' + (col[x.status] || '#8b98b4') + '">' + (ic[x.status] || '') + ' <b>' + esc(x.name) + '</b> <span class="sub" style="margin:0">' + esc(x.task) + (x.secs ? ' · ' + x.secs + ' sn' : '') + '</span></summary><div style="white-space:pre-wrap;font-size:13px;margin:6px 0 4px 18px">' + esc(x.text) + '</div></details>').join('') +
+    (!j.running && j.report ? '<div class="dp-row" style="margin-top:8px"><button class="dp-btn pri" onclick="ofToAssistant()">Yönetmen önerisinden taslak hazırlat</button><span class="sub" style="margin:0">Taslak yalnız KAYDEDİLİR; render ve yayın senin onayınla.' + (j.path ? ' Rapor: ' + esc(j.path) : '') + '</span></div>' : '') + '</div>';
+  window.OF_LAST = j;
+  if(j.running) OF.timer = setTimeout(ofPoll, 3000);
+}
+function ofToAssistant(){
+  const j = window.OF_LAST; if(!j) return;
+  const dr = (j.stages.find(x => x.key === 'director') || {}).text || '';
+  const NL = String.fromCharCode(10);
+  document.getElementById('dpa_in').value = 'Ajan Ofisi’nin Yönetmen önerisi aşağıda. Konudaki her olguyu web_search ile ayrıca doğrula, Petra/Ayasofya paketleriyle aynı yapıda (yakın plan ilk kare, A/B oy kartı, tek set) bir paket hazırla, create_draft ile TASLAK olarak kaydet ve bana İngilizce metni + Türkçe anlamını tablo halinde göster; onayımı bekle.' + NL + NL + dr;
+  const a = document.getElementById('dpa_log'); if(a) a.scrollIntoView({behavior: 'smooth', block: 'center'});
+  dpaSend();
 }
 let DPC = null;
 function dpcSynth(){
@@ -4573,7 +4777,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"usage": _ai_usage_get(), "code_prefer": _ai_settings()["code_prefer"]})
         elif u.path.startswith("/download/"):
             _serve_download(self, u.path[len("/download/"):])
-        elif u.path.startswith(("/api/insights/", "/api/growth/", "/api/tr_cc/", "/api/learn/", "/api/longform/")) or u.path in ("/api/today", "/api/trends", "/api/daily", "/api/measure", "/api/scan"):
+        elif u.path.startswith(("/api/insights/", "/api/growth/", "/api/tr_cc/", "/api/learn/", "/api/longform/")) or u.path in ("/api/today", "/api/trends", "/api/daily", "/api/measure", "/api/scan", "/api/office/status"):
             q = parse_qs(u.query)
             try:
                 import insights
@@ -4600,6 +4804,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._json(_daily_state())
                 elif u.path == "/api/measure":
                     self._json(_measure_state())
+                elif u.path == "/api/office/status":
+                    self._json(_office_status())
                 elif u.path == "/api/scan":
                     rep = _scan_run(force=bool(q.get("force")))
                     self._json({"ok": True, **{k: v for k, v in rep.items()}})
@@ -5020,6 +5226,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.end_headers()
             except Exception as e:
                 self._json({"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"})
+        elif u.path == "/api/office/start":
+            if not self._code_allowed():
+                return self._json({"ok": False, "error": "Ajan ofisi reddedildi: PIN yanlis/eksik veya acik tunel."}, 403)
+            self._json(_office_start(str(body.get("extra", ""))))
         elif u.path == "/api/council":
             if not self._code_allowed():
                 return self._json({"ok": False, "error": "Konsey reddedildi: PIN yanlis/eksik veya acik tunel."}, 403)
