@@ -1810,3 +1810,9 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 - Sebep (kendi hatam): asistan kutusunu Üretim sekmesinin üstüne taşırken sohbet `dpDraw` içinde her yenilemede silinip yeniden kuruluyordu; sohbet geçmişinde "TASLAK KAYDEDILDI" satırı varsa bu satır her yeniden oynatmada `dpLoad` → `dpDraw` → yeniden kurma döngüsü tetikliyordu (≈1,5 sn'de bir titreme).
 - Düzeltme: sohbet kalıcı `#dp_chat` kabında bir kez kurulur (`dpChatEnsure`), yeniden çizilmez; ilk geçmiş oynatmasında dpLoad tetiklenmez. Doğrulama: Chromium'da sohbet+taslak alanı 6 sn'de 0 yeniden çizim (`_tests/flicker_check.py`, elle çalıştırılır).
 - Ayrıca: asistan aynı taslağı ("Eye of the Sahara: Dome or Atlantis") 4 kez kaydetmiş görünüyor (kopya taslaklar) → operatör "Eskileri temizle"/"Taslağı sil" ile gereksizleri silsin; yeni set (richat) hazır olmadan render önerilmedi.
+
+### 2026-11-29 — Asistan kopya taslak üretiyordu (Sahara) → create_draft artık aynı başlıklı RENDER'SIZ taslağı değiştirir
+- Olay: asistan "Eye of the Sahara" için aynı başlığı düzeltmek isterken taslak düzenleme aracı olmadığından 5 taslak üretti; sonunda "temiz" dediği 72f848c7 (25,4 sn) yerine operatör başka bir taslağı (Sahara's Eye, 28,5 sn, 14/17) tuttu → asistanın raporu ile listedeki kayıt uyuşmadı. Asistanın "olgular doğrulandı" demesi yeterli kanıt değil (web_search çıktısı operatöre gösterilmedi).
+- Düzeltme: `_agent_create_draft`: aynı başlık + status taslak → eskiyi siler, yeniyi kaydeder ("yerine gecti"); render edilmiş/yayınlanmış ise reddeder. Test: agent_tools_unit 11/11.
+- Richat (Eye of the Sahara): richat 3B seti YOK, preflight kırmızıları (süre 28,5 sn, benzer konu), "magma itti/rüzgar oydu" ve "100 milyon yıl" iddiaları kaynakla doğrulanmadı → render EDİLMEMELİ. Bugünün işi Nazca (onaylı).
+- Konsey (tüm sistem taraması, 5 üye): ortak: ses kısık (LUFS), etkileşim ~0, konu tipi kazanıyor; uyuşmayanlar: kanca (soru mu sayı mı), kaynak yok. n küçük, hipotez.

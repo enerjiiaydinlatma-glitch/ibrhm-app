@@ -11,6 +11,7 @@ def fake_add(d):
     row = {"id": "t%d" % (len(store) + 1), "status": "taslak", "created": "2026-11-27 10:00", **d}
     store.append(row); return row
 growth.draft_add = fake_add
+growth.draft_delete = lambda did: store.__setitem__(slice(None), [d for d in store if d["id"] != did])
 EN = "Who hid inside Derinkuyu? I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: levels open since 1969. Send this to someone curious. Vote below."
 TR = "Derinkuyu'nun icinde kim saklandi? Ben Aura, yapay zekayim; 3B yapimimdayim, gercek goruntu degil. Birinci durak: 1969'dan beri acik katlar. Bunu merakli birine gonder. Asagidan oy ver."
 a = {"title": "Inside Test: Who Hid?", "en_script": EN, "tr_script": TR, "description": "Test desc. I'm Aura, an AI; not real footage. #AuraAI", "tags": "AuraAI", "rationale": "test"}
@@ -18,7 +19,11 @@ r = agent.exec_tool("create_draft", a)
 ck("create_draft: taslak kaydeder, YAYINLANMADI der", "TASLAK KAYDEDILDI" in r and "YAYINLANMADI" in r and len(store) == 1, r)
 ck("create_draft: on kontrol sonucu doner", "On kontrol" in r, r)
 r2 = agent.exec_tool("create_draft", a)
-ck("create_draft: ayni baslik reddedilir", "OLUSTURULMADI" in r2 and len(store) == 1, r2)
+ck("create_draft: ayni baslikli RENDER'SIZ taslak kopya uretmez, yenisiyle degisir", "TASLAK KAYDEDILDI" in r2 and "yerine gecti" in r2 and len(store) == 1, r2)
+store[0]["status"] = "render edildi"
+r2b = agent.exec_tool("create_draft", a)
+ck("create_draft: ayni baslikli RENDER EDILMIS taslak asla ezilmez", "OLUSTURULMADI" in r2b and len(store) == 1 and store[0]["status"] == "render edildi", r2b)
+store[0]["status"] = "taslak"
 r3 = agent.exec_tool("create_draft", {"title": "X"})
 ck("create_draft: eksik alan reddedilir", "OLUSTURULMADI" in r3, r3)
 b = dict(a, title="Turkce Karakter Testi", en_script="Bu Türkçe bir metin. I'm Aura, an AI.")

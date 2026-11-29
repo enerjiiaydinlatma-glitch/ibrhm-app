@@ -4687,8 +4687,12 @@ def _agent_list_drafts():
 def _agent_create_draft(a):
     import growth
     title = str(a.get("title", "")).strip()
-    if any(d.get("title", "").strip().lower() == title.lower() for d in growth.drafts_list()):
-        return "OLUSTURULMADI: ayni baslikli taslak zaten var."
+    same = [d for d in growth.drafts_list() if d.get("title", "").strip().lower() == title.lower()]
+    if any(d.get("status") != "taslak" for d in same):
+        return "OLUSTURULMADI: ayni baslikli taslak zaten render edilmis/yayinlanmis; baska baslik kullan."
+    replaced = len(same)
+    for d in same:          # henuz render edilmemis ayni baslikli taslak: kopya uretme, YENIYLE degistir
+        growth.draft_delete(d["id"])
     en, tr, desc = str(a["en_script"]).strip(), str(a["tr_script"]).strip(), str(a["description"]).strip()
     existing = [d.get("title", "") for d in growth.drafts_list()]
     pf = growth.preflight(title, en, tr, desc, existing)
@@ -4697,7 +4701,7 @@ def _agent_create_draft(a):
                             "rationale": str(a.get("rationale", ""))[:300], "preflight": pf, "format": "other", "video_spec": spec,
                             "tiktok_description": str(a.get("tiktok_description", "")).strip()})
     bad = [f"{c['label']}: {c.get('detail','')}" for c in pf.get("checks", []) if c.get("ok") is False]
-    return (f"TASLAK KAYDEDILDI (id {row['id']}, YAYINLANMADI). On kontrol {pf.get('score')}/{pf.get('of')}, tahmini {pf.get('est_seconds')} sn. "
+    return (f"TASLAK KAYDEDILDI (id {row['id']}, YAYINLANMADI" + (f"; ayni basliktaki {replaced} eski render'siz taslagin yerine gecti" if replaced else "") + f"). On kontrol {pf.get('score')}/{pf.get('of')}, tahmini {pf.get('est_seconds')} sn. "
             + ("KIRMIZI: " + " | ".join(bad) if bad else "Kirmizi madde yok.") + " Uretim sekmesinde gorunur; operator onay + render + yayin yapar.")
 
 
