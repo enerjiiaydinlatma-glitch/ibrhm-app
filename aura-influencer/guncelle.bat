@@ -11,7 +11,17 @@ cd /d C:\AuraProject\aura_yeni
 git fetch origin claude/dreamy-curie-t7jckk
 git checkout --detach origin/claude/dreamy-curie-t7jckk
 git log --oneline -1
-robocopy "C:\AuraProject\aura_yeni\aura-influencer" "C:\AuraProject\ibrhm_app\aura-influencer" /E /NFL /NDL /NJH /XF drafts.json day_status.json tiktok_meta.json conversation.json ai_usage.json snapshots.json token.json token_analytics.json client_secret.json access_token.txt code_pin.txt tiktok_client.json tiktok_token.json trends_cache.json pinned_comments.json video_tags.json experiments.json actions.json /XD _backups output uploads _video_work reports
+setlocal enabledelayedexpansion
+set "XFLOCAL="
+set "LE=C:\AuraProject\ibrhm_app\aura-influencer\_studio\local_edits.txt"
+if exist "!LE!" (
+  echo Asistanla yerelde degistirilen dosyalar KORUNUYOR ^(GitHub surumu bunlari ezmez^):
+  for /f "usebackq delims=" %%f in ("!LE!") do (
+    echo   %%f
+    set XFLOCAL=!XFLOCAL! "%%f"
+  )
+)
+robocopy "C:\AuraProject\aura_yeni\aura-influencer" "C:\AuraProject\ibrhm_app\aura-influencer" /E /NFL /NDL /NJH /XF drafts.json day_status.json tiktok_meta.json conversation.json ai_usage.json snapshots.json token.json token_analytics.json client_secret.json access_token.txt code_pin.txt tiktok_client.json tiktok_token.json trends_cache.json pinned_comments.json video_tags.json experiments.json actions.json local_edits.txt agent_session.json agent_roles.json !XFLOCAL! /XD _backups output uploads _video_work reports
 rem Arsivlenen/silinen paket dosyalari PC'de de kalksin (yalniz live_packages klasoru aynalanir; baska hicbir klasor silinmez)
 robocopy "C:\AuraProject\aura_yeni\aura-influencer\_studio\live_packages" "C:\AuraProject\ibrhm_app\aura-influencer\_studio\live_packages" /MIR /NFL /NDL /NJH
 echo.

@@ -1402,6 +1402,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
  .tdcard b{color:#e6edf3}
  #topbar{overflow-x:auto}
  .tab-btn{white-space:nowrap}
+ #view-chat #dpa_log{max-height:calc(100vh - 380px);min-height:260px}
  .tab-more{display:none}
  #topbar.more-open .tab-more,.tab-more.active-tab{display:inline-block}
  .tdcard h3{margin:0 0 10px;font-size:14px;color:#e6edf3;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -1445,7 +1446,8 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 </style></head><body>
 <div id="topbar">
 <span class="brand">&#127917; Aura Command Center</span>
-<button class="tab-btn active-tab" id="btn-tab-daily" onclick="showTab('daily');dpLoad()">&#127916; Üretim</button>
+<button class="tab-btn active-tab" id="btn-tab-chat" onclick="showTab('chat');dpChatFocus()">&#128172; Asistan</button>
+<button class="tab-btn" id="btn-tab-daily" onclick="showTab('daily');dpLoad()">&#127916; Üretim</button>
 <button class="tab-btn" id="btn-tab-agents" onclick="showTab('agents');agLoadRoles();ofPoll()">&#129517; Ajanlar</button>
 <button class="tab-btn" id="btn-tab-measure" onclick="showTab('measure');msLoad()">&#128202; Ölçüm</button>
 <button class="tab-btn" id="btn-tab-more" onclick="document.getElementById(&#39;topbar&#39;).classList.toggle(&#39;more-open&#39;)">&#8943; Diğer</button>
@@ -1457,17 +1459,20 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 <button class="tab-btn tab-more" id="btn-tab-code" onclick="showTab('code');codeInit();agInit()">&#128187; Kod</button>
 </div>
 <div id="viewport">
+<div id="view-chat" class="view active-view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:12px;background:#0b0f17">
+<div class="dp-head"><div><div class="dp-kicker">AURA TOUR · ÇALIŞMA ALANI</div><h1 class="dp-h1">Asistan</h1><div class="sub" style="margin:2px 0 0">Benimle konuşur gibi yaz: konu kararı, paket hazırlama, veri yorumu, sistemde değişiklik (dosya düzenleme + test). Render ve yayın düğmeleri Üretim sayfasında, onay sende.</div></div></div>
+<div id="dp_chat"></div>
+</div>
 <div id="view-agents" class="view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
 <div class="dp-head"><div><div class="dp-kicker">AURA TOUR · AJANLAR</div><h1 class="dp-h1">Ajan Ofisi ve Konu Kararı</h1><div class="sub" style="margin:2px 0 0">Her ajanın bir görev tanımı var (aşağıda düzenlenir). Günde bir kendiliğinden çalışır. Ajanlar danışmandır; sert kurallar kodda kalır, yayın kararı sende.</div></div>
 <div class="dp-row"><button class="dp-btn pri" onclick="ofStart()">&#9654; Tüm ajanları şimdi çalıştır</button></div></div>
 <div id="dp_office_out"></div>
 <div class="dp-card"><h3 style="margin:0 0 6px;font-size:15px">Görev tanımları</h3><div class="sub" style="margin:0 0 8px">Metni değiştirip Kaydet’e bas: ajan bir sonraki turda bunu da görev olarak alır. “Varsayılana dön” boş bırakır. Sert kurallar (uydurma yok, kaynak şart, “not real footage”, onay sende) değiştirilemez. PIN gerekir.</div><div id="ag_roles"></div></div>
 </div>
-<div id="view-daily" class="view active-view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
+<div id="view-daily" class="view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
 <div class="dp-head"><div><div class="dp-kicker">AURA TOUR · STÜDYO</div><h1 class="dp-h1">Günlük Üretim</h1><div class="sub" style="margin:2px 0 0" id="dp_stamp">yukleniyor...</div></div>
 <div class="dp-row"><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="dpChatOpen();var i=document.getElementById(&#39;dpa_in&#39;);if(i)i.focus();">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
 <div id="dp_scanout"></div>
-<div id="dp_chat"></div>
 <div class="dp-grid"><div class="dp-list" id="dp_list"></div><div class="dp-main" id="dp_main"></div></div>
 </div>
 <div id="view-measure" class="view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
@@ -1707,7 +1712,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 </div>
 <script>
 function showTab(name){
-  ['agents','today','daily','measure','home','insights','growth','comments','code'].forEach(t=>{
+  ['chat','agents','today','daily','measure','home','insights','growth','comments','code'].forEach(t=>{
     document.getElementById('view-'+t).classList.toggle('active-view', t===name);
     document.getElementById('btn-tab-'+t).classList.toggle('active-tab', t===name);
   });
@@ -2131,8 +2136,9 @@ function dpPinned(d){
 }
 function dpChatEnsure(){
   const c = document.getElementById('dp_chat');
-  if(c && !document.getElementById('dpa_log')){ c.innerHTML = '<details id="dp_chat_d"><summary class="dp-btn pri" style="display:inline-block;cursor:pointer;margin:0 0 8px">&#128172; Asistana sor / paket hazırlat</summary>' + dpChatHtml(null) + '</details>'; dpaInit(); }
+  if(c && !document.getElementById('dpa_log')){ c.innerHTML = dpChatHtml(null); dpaInit(); }
 }
+function dpChatFocus(){ const i = document.getElementById('dpa_in'); if(i) i.focus(); }
 async function dpLoad(){
   dpChatEnsure();
   try {
@@ -2235,7 +2241,7 @@ const DPQ = [
   ['Son 7 günü yorumla', 'get_data ile son videoları yorumla: neyin işe yaradığı, neyin yaramadığı, örneklem küçüklüğü uyarısıyla. Sayıları uydurma.'],
   ['Sıradaki paketi hazırla', 'Ajan Ofisi önerisinden veya bekleyen taslaklardan sıradaki Tour paketini hazırla: olguları web_search ile doğrula, create_draft ile kaydet, İngilizce metin + Türkçe anlamını tablo olarak göster, onayımı bekle.']
 ];
-function dpChatOpen(){ const x = document.getElementById('dp_chat_d'); if(x){ x.open = true; x.scrollIntoView({behavior: 'smooth', block: 'start'}); } }
+function dpChatOpen(){ showTab('chat'); dpChatFocus(); }
 function dpaQuick(i){
   dpChatOpen();
   const el = document.getElementById('dpa_in'); if(!el) return;
@@ -2266,7 +2272,7 @@ function dpaAdd(ev){
   log.appendChild(d); log.scrollTop = log.scrollHeight;
 }
 async function dpaTick(){
-  if(!document.getElementById('view-daily').classList.contains('active-view')) return;
+  if(!document.getElementById('view-chat').classList.contains('active-view') && !document.getElementById('view-daily').classList.contains('active-view')) return;
   try {
     if(DPA.needpin) return;
     const j = await codeApi('/api/agent/poll?since=' + DPA.last, undefined, false, true);
@@ -2328,6 +2334,7 @@ async function dpScan(btn){
   btn.disabled = false;
 }
 function dpScanCouncil(){
+  showTab('chat');
   const sel = document.getElementById('dpc_mode'); if(sel) sel.value = 'scan';
   const a = document.getElementById('dpa_log'); if(a) a.scrollIntoView({behavior: 'smooth', block: 'center'});
   dpcAsk();
@@ -2379,8 +2386,8 @@ async function ofPoll(){
 }
 function ofToAssistant(){
   const j = window.OF_LAST; if(!j) return;
-  showTab('daily'); dpLoad();
-  setTimeout(ofToAssistant2, 1200);
+  showTab('chat'); dpChatEnsure();
+  setTimeout(ofToAssistant2, 300);
 }
 function ofToAssistant2(){
   const j = window.OF_LAST; if(!j) return;

@@ -1821,3 +1821,8 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 - Üst çubuk: yalnız **Üretim · Ajanlar · Ölçüm** + "⋯ Diğer" (Bugün, Ana Panel, Analiz, Gelişmiş, Yorumlar, Kod orada). İki sekmenin birden vurgulu görünmesi hatası düzeltildi (Ajanlar'a yanlışlıkla active-tab verilmişti).
 - Üretim: Stüdyo Asistanı varsayılan KAPALI ("💬 Asistana sor / paket hazırlat" düğmesi açar; gönderince/hızlı düğmede kendiliğinden açılır). "Ajanlar / konu kararı" kısayol düğmesi kaldırıldı (sekme var).
 - Doğrulama: Chromium'da kapalı=4 düğme, "Diğer" ile 10, titreme yok (0 yeniden çizim). Basitleştirmenin devamı operatörle: hangi sayfalar hiç kullanılmıyorsa kaldırılabilir.
+
+### 2026-11-29 — "Sayfayı seninle konuştuğum gibi konuşabileceğim, sistemi güncelleyip geliştireceğim uygulama olsun" (operatör: Claude Code kotası doluyor)
+- Açılış ekranı artık **💬 Asistan** (sohbet tam sayfa, Stüdyo Asistanı; Üretim/Ajanlar/Ölçüm/⋯Diğer). Quick düğmeler, ajan önerisi→taslak, konsey burada. Titreme yok (Chromium: 0 yeniden çizim).
+- **Veri kaybı riski kapatıldı:** Aura Guncelle, asistanın PC'de düzenlediği dosyaları GitHub sürümüyle EZİYORDU. Artık asistanın her `edit_file`'ı `_studio/local_edits.txt`'ye yazılır; `guncelle.bat` bu dosyaları `robocopy /XF` ile atlar ve ekranda listeler. Bedeli: o dosyalara benim (Claude Code) yaptığım yeni değişiklikler PC'ye inmez; kaydı serbest bırakmak için `local_edits.txt`'den satır sil. `agent_session.json`/`agent_roles.json` de güncellemeden muaf.
+- Sınır (dürüst): asistan Anthropic API kredisiyle çalışır (Claude Code kotasından ayrı), büyük yeniden yazımlarda benden zayıf; render/yayın/silme yetkisi yok. guncelle.bat'taki yeni kısım Windows'ta CANLI test edilmedi (Linux'ta çalıştırılamaz).

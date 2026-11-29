@@ -77,6 +77,7 @@ CALISMA KURALLARI
 - Duzenlemeden once ilgili kismi read_file/search ile OKU. edit_file tam ve benzersiz eslesme ister; kucuk, hedefli degisiklik yap.
 - Python dosyasini degistirdikten sonra (basit metin/dokuman degilse) run_tests ile dogrula (quick=true). Basarisizsa dur, sebebi acikla, duzelt; asla "gecti" deme eger gecmediyse.
 - Degisiklikler otomatik yedeklenir; operator "geri al" diyebilir. Panel kodu degistiyse operatore "Paneli yeniden baslat" gerektigini soyle (sen baslatamazsin).
+- Duzenledigin her dosya _studio/local_edits.txt'ye yazilir: 'Aura Guncelle' o dosyalari GitHub surumuyle EZMEZ (yerel surum kazanir). Buyuk degisiklikten sonra operatore bunu ve 'Paneli yeniden baslat' gerektigini soyle. Sistem gelistirme isteklerinde once kucuk, test edilebilir bir adim yap; buyuk yeniden yazim onerisinde operatore uyar (bu sohbet Claude Code kadar guclu degil).
 - Cevaplar kisa, net, Turkce. Kod parcalarini uzun uzun yapistirma; ne degistirdigini 2-5 maddeyle ozetle.
 - Buyume/strateji sorularinda get_data ile GERCEK sayilari al; veride olmayan metrik uydurma (CTR, gelir...). Orneklem cok kucuk: sonuclari hipotez olarak sun.
 
@@ -180,8 +181,23 @@ def t_search(a):
     return "\n".join(hits) or "Eslesme yok."
 
 
+def _local_edit_record(rel):
+    """Asistanin duzenledigi dosyayi _studio/local_edits.txt'ye yazar: guncelle.bat bu dosyalari GitHub surumuyle EZMEZ (robocopy /XF)."""
+    try:
+        full = os.path.normpath(os.path.join(D["here"], rel))
+        fp = os.path.join(D["studio_dir"], "local_edits.txt")
+        cur = open(fp, encoding="utf-8").read().splitlines() if os.path.exists(fp) else []
+        if full not in cur:
+            cur.append(full)
+            with open(fp, "w", encoding="utf-8") as f:
+                f.write("\n".join(cur) + "\n")
+    except Exception:
+        pass
+
+
 def _track(rel, res):
     if res.get("ok"):
+        _local_edit_record(rel)
         STATE["changes"].append({"rel": rel, "backup": res.get("backup")})
         if rel.endswith(".py"):
             STATE["needs_restart"] = True
