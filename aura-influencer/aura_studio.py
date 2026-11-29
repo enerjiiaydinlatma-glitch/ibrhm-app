@@ -799,8 +799,8 @@ def _office_pipeline(extra=""):
     sets = _available_sets()
     try:
         meas = _measure_state()
-        rows = "\\n".join(f"- {r['title']}: {r['views']} views, avg view {r['avg_pct']}%, likes {r['likes']}, comments {r['comments']}, TikTok {r['tt_views']}" for r in meas["rows"][:14])
-        live = f"Subscribers {meas['subs']}, channel median {meas['median_views']} views/video.\\n" + rows
+        rows = "\n".join(f"- {r['title']}: {r['views']} views, avg view {r['avg_pct']}%, likes {r['likes']}, comments {r['comments']}, TikTok {r['tt_views']}" for r in meas["rows"][:14])
+        live = f"Subscribers {meas['subs']}, channel median {meas['median_views']} views/video.\n" + rows
     except Exception as e:
         live = f"(measurements unavailable: {type(e).__name__})"
     brief = _system_brief()
@@ -826,7 +826,7 @@ def _office_pipeline(extra=""):
 
     def analyst():
         sysm = _OFFICE_RULES + " ROLE: data analyst. From the measurements below state which topic TYPES (searched places vs news vs abstract) and which structures performed best and which are just noise. Max 170 words. Give 3 numeric facts from the data, then 2 hypotheses to test next. " 
-        return _office_llm("Anthropic", sysm, ctx["live"] + "\\n\\nSYSTEM BRIEF:\\n" + brief[:3500])
+        return _office_llm("Anthropic", sysm, ctx["live"] + "\n\nSYSTEM BRIEF:\n" + brief[:3500])
 
     def scout():
         prompt = ("Find 8 specific candidate topics for the NEXT 20-28 s Short: real places, sites, scientific facilities or well-documented events that people actually SEARCH for "
@@ -838,31 +838,31 @@ def _office_pipeline(extra=""):
             _ai_usage_add("Gemini-grounded", len(prompt), len(text))
         except Exception:
             pass
-        return text + (("\\n\\nKAYNAKLAR:\\n" + "\\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:8])) if srcs else "\\n\\n(kaynak dönmedi: aday listesini DOĞRULANMIŞ sayma)")
+        return text + (("\n\nKAYNAKLAR:\n" + "\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:8])) if srcs else "\n\n(kaynak dönmedi: aday listesini DOĞRULANMIŞ sayma)")
 
     def niche():
         prompt = ("Validate these candidate topics for a faceless/AI-character Shorts channel. For each give: demand (rising/flat/spike) with evidence, saturation (who already covers it, how big), "
                   "an obvious gap we could own, and a verdict GREEN / YELLOW / RED plus the single strongest reason and the single biggest risk. If you cannot find evidence write UNKNOWN. "
-                  "Finish by ranking the top 3.\\n\\nCANDIDATES:\\n" + results.get("scout", "")[:5000])
+                  "Finish by ranking the top 3.\n\nCANDIDATES:\n" + results.get("scout", "")[:5000])
         text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: niche validator. Judge demand through search interest and competition; do not invent numbers.")
         try:
             _ai_usage_add("Gemini-grounded", len(prompt), len(text))
         except Exception:
             pass
-        return text + (("\\n\\nKAYNAKLAR:\\n" + "\\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:6])) if srcs else "")
+        return text + (("\n\nKAYNAKLAR:\n" + "\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:6])) if srcs else "")
 
     def hook():
         sysm = _OFFICE_RULES + " ROLE: hook writer. Take the TOP-ranked GREEN/YELLOW topic only. Write 3 first sentences (<=8 words each) with DIFFERENT structures: number-first, question, 'Come inside X with me'-style invitation. Use ONLY facts present in the text below; mark any fact that still needs verification. Then say how to A/B them (hold topic, set and length constant; one variable)."
-        return _office_llm("Anthropic", sysm, "CANDIDATES:\\n" + results.get("scout", "")[:3500] + "\\n\\nVALIDATION:\\n" + results.get("niche", "")[:3500])
+        return _office_llm("Anthropic", sysm, "CANDIDATES:\n" + results.get("scout", "")[:3500] + "\n\nVALIDATION:\n" + results.get("niche", "")[:3500])
 
     def visual():
         sysm = _OFFICE_RULES + (" ROLE: visual director. The attached contact sheet shows the FIRST FRAMES of our latest videos (same robot, same pose, only background color and a big number change)." if sheet else " ROLE: visual director (no image available).") + \
               " For the top topic propose: (1) first-frame framing that differs from the last 6 videos (close-up face, side view, object-first, etc.), (2) which existing 3D set to use or what NEW set is needed, (3) the big-number box text (<=12 chars) and label, (4) one thing to keep consistent so viewers recognize Aura. Only our own 3D renders: no stock, no real photos. Max 160 words."
-        return _office_llm("Gemini", sysm, f"Available sets: {ctx['sets']}\\n\\nTOP TOPICS:\\n" + results.get("niche", "")[:3000], image=sheet)
+        return _office_llm("Gemini", sysm, f"Available sets: {ctx['sets']}\n\nTOP TOPICS:\n" + results.get("niche", "")[:3000], image=sheet)
 
     def director():
         sysm = _OFFICE_RULES + " ROLE: director (synthesis). Using the reports below choose ONE topic and give: the pick + why (2 lines), the winning hook (one of the 3) and the A/B alternative, the visual plan in 2 lines, a verification checklist of every fact/number with where to confirm it, and the exact sentence to tell the studio assistant to create the draft. Mention clearly what the evidence cannot prove. Max 220 words."
-        body = "\\n\\n".join(f"[{k.upper()}]\\n{v[:2600]}" for k, v in results.items())
+        body = "\n\n".join(f"[{k.upper()}]\n{v[:2600]}" for k, v in results.items())
         return _office_llm("Anthropic", sysm, body)
 
     for key, fn in (("analyst", analyst), ("scout", scout), ("niche", niche), ("hook", hook), ("visual", visual), ("director", director)):
@@ -871,7 +871,7 @@ def _office_pipeline(extra=""):
     for x in st["stages"]:
         lines += [f"## {x['name']} ({x['status']}, {x.get('secs', '?')} sn)", x.get("text", ""), ""]
     lines.append("_Ajanlar danışmandır; çoğunluk ya da özgüven doğruluk demek değildir. Kaynaksız hiçbir olgu pakete girmez; yayın kararı operatöredir._")
-    rep = "\\n".join(lines)
+    rep = "\n".join(lines)
     try:
         d = os.path.join(STUDIO_DIR, "reports")
         os.makedirs(d, exist_ok=True)
@@ -901,10 +901,61 @@ def _office_start(extra=""):
     return {"ok": True}
 
 
+def _office_latest_from_disk():
+    """Panel yeniden basladiktan sonra da son ajan raporunu gosterir: reports/ajan_*.md -> (asamalar, yol, yas_saat)."""
+    d = os.path.join(STUDIO_DIR, "reports")
+    try:
+        fs = sorted(f for f in os.listdir(d) if f.startswith("ajan_") and f.endswith(".md"))
+    except OSError:
+        return None
+    if not fs:
+        return None
+    fp = os.path.join(d, fs[-1])
+    try:
+        txt = open(fp, encoding="utf-8").read()
+        age = round((time.time() - os.path.getmtime(fp)) / 3600.0, 1)
+    except OSError:
+        return None
+    nl = chr(10)
+    names = {n: (k, t) for k, n, t in _OFFICE_STAGES}
+    stages = []
+    for blk in txt.split(nl + "## ")[1:]:
+        head, _, body = blk.partition(nl)
+        nm = head.split(" (")[0].strip()
+        if nm in names:
+            k, t = names[nm]
+            st = "error" if "error" in head else "done"
+            stages.append({"key": k, "name": nm, "task": t, "status": st, "text": body.split(nl + "_Ajanlar dan")[0].strip(), "secs": None})
+    return (stages, fp, age, txt) if stages else None
+
+
 def _office_status():
-    return {"ok": True, "running": _OFFICE["running"], "error": _OFFICE["error"], "report": _OFFICE["report"], "path": _OFFICE["path"],
-            "elapsed": round(time.time() - _OFFICE["started"], 0) if _OFFICE["started"] else 0,
-            "stages": [{k: x[k] for k in ("key", "name", "task", "status", "text", "secs")} for x in _OFFICE["stages"]]}
+    stages = [{k: x[k] for k in ("key", "name", "task", "status", "text", "secs")} for x in _OFFICE["stages"]]
+    report, path, age = _OFFICE["report"], _OFFICE["path"], 0.0
+    if not stages and not _OFFICE["running"]:
+        lt = _office_latest_from_disk()
+        if lt:
+            stages, path, age, report = lt
+    elif path:
+        try:
+            age = round((time.time() - os.path.getmtime(path)) / 3600.0, 1)
+        except OSError:
+            age = 0.0
+    return {"ok": True, "running": _OFFICE["running"], "error": _OFFICE["error"], "report": report, "path": path, "age_hours": age,
+            "elapsed": round(time.time() - _OFFICE["started"], 0) if _OFFICE["started"] else 0, "stages": stages}
+
+
+def _office_auto_check():
+    """Gunde bir kez ajan turunu KENDILIGINDEN baslatir (rapor >=20 sa eskiyse). Sadece danisma uretir; hicbir sey yayinlamaz/render etmez."""
+    try:
+        if _OFFICE["running"]:
+            return
+        lt = _office_latest_from_disk()
+        if lt is None or lt[2] >= 20:
+            r = _office_start("(otomatik gunluk tur: operator notu yok)")
+            print(f"  [ajan ofisi otomatik tur] {'basladi' if r.get('ok') else r.get('error')}")
+    except Exception as e:
+        print(f"  [ajan ofisi otomatik tur basarisiz: {type(e).__name__}]")
 
 
 def _council_run(mode, question, context=""):
@@ -2227,7 +2278,7 @@ async function ofPoll(){
   const out = document.getElementById('dp_office_out'); if(!out) return;
   const ic = {bekliyor: '&#9675;', running: '&#9203;', done: '&#10003;', error: '&#9888;'};
   const col = {bekliyor: '#8b98b4', running: '#cbbcff', done: '#3fb950', error: '#f0c24b'};
-  out.innerHTML = '<div class="dp-card"><div class="dp-row" style="justify-content:space-between"><b style="font-size:16px">&#129517; Ajan Ofisi</b><span class="sub" style="margin:0">' + (j.running ? 'çalışıyor · ' + j.elapsed + ' sn' : 'bitti') + '</span></div>' +
+  out.innerHTML = '<div class="dp-card"><div class="dp-row" style="justify-content:space-between"><b style="font-size:16px">&#129517; Ajan Ofisi</b><span class="sub" style="margin:0">' + (j.running ? 'çalışıyor · ' + j.elapsed + ' sn' : (j.stages.length ? ('son tur: ' + (j.age_hours < 1 ? 'az önce' : j.age_hours + ' saat önce') + ' · günde bir kendiliğinden çalışır') : 'henüz tur yok')) + '</span></div>' +
     '<div class="dp-prog" style="margin:10px 0">' + j.stages.map((x, i) => '<div class="dp-pg ' + (x.status === 'done' ? 'done' : (x.status === 'running' ? 'act cur' : '')) + '"><span>' + (x.status === 'done' ? '✓' : (i + 1)) + '</span>' + esc(x.name) + '</div>').join('<div class="dp-pl"></div>') + '</div>' +
     (j.error ? '<div style="color:#f85149">Hata: ' + esc(j.error) + '</div>' : '') +
     j.stages.filter(x => x.text).map(x => '<details ' + (x.key === 'director' ? 'open ' : '') + 'style="margin:6px 0"><summary style="cursor:pointer;font-size:14px;color:' + (col[x.status] || '#8b98b4') + '">' + (ic[x.status] || '') + ' <b>' + esc(x.name) + '</b> <span class="sub" style="margin:0">' + esc(x.task) + (x.secs ? ' · ' + x.secs + ' sn' : '') + '</span></summary><div style="white-space:pre-wrap;font-size:13px;margin:6px 0 4px 18px">' + esc(x.text) + '</div></details>').join('') +
@@ -2766,6 +2817,7 @@ async function tdMake(btn){
 }
 tdLoad();
 dpLoad();
+ofPoll();
 setInterval(() => { const v = document.getElementById('view-today'); if(v && v.classList.contains('active-view')) tdLoad(true); }, 300000);
 
 // ---- UZUN VIDEO paneli (JS'te ters egik cizgi YOK) ----
@@ -5322,6 +5374,7 @@ def _snapshot_loop():
                     print(f"  [tiktok sync] {r['matched']} video eslesti / {r['total_tiktok_videos']} toplam")
         except Exception as e:
             print(f"  [tiktok sync basarisiz: {type(e).__name__}]")
+        _office_auto_check()
         _tr_restore_check()
         for _ in range(6):  # saatte bir: bekleyen Turkce altyazi onarimi (kota yenilenince tamamlanir)
             time.sleep(3600)

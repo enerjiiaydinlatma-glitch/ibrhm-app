@@ -1782,3 +1782,9 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 
 ### 2026-11-29 — Aura Tour #9 "Inside Nazca: AI Found 303 More" paketi hazır (YAYINLANMADI, onay bekliyor)
 `live_packages/tour_009.json`: 13 cümle, preflight 16/16, tahmini 27,3 sn, TR ≤63 karakter. Kaynaklar (WebSearch özetleri): PNAS 2024 (PMC11459208) + Yamagata Univ.: YZ destekli taramayla 303 yeni figür, bilinen sayı "neredeyse ikiye katlandı", 968 aday taranmadı; amaç tartışmalı (takvim vs su ritüeli). Kullanılmayan: "733 toplam", "430" sınıflaması, 370 m, UNESCO, kuram sahibi isimleri. Dosya adı: aura_insidenazcaaifound303mor.mp4. Operatör onayı + Aura Guncelle → `uret.py nazca`.
+
+### 2026-11-29 — Ajanlar artık KENDİLİĞİNDEN çalışır (operatör: "analizi ben değil o yapsın, bana öneri sunsun")
+- `_snapshot_loop` her turda `_office_auto_check()`: son ajan raporu ≥20 sa eskiyse Ajan Ofisi'ni kendisi başlatır (analist→konu avcısı→niş→kanca→görsel→yönetmen; ~6 AI çağrısı/gün, API kredisi harcar). Yalnız danışma üretir; render/yayın/yorum YOK.
+- `_office_status` panel yeniden başlasa da son raporu diskten (`reports/ajan_*.md`) okur; Üretim sekmesi açılışta `ofPoll()` ile "son tur: X saat önce" + Yönetmen önerisini gösterir. "Yönetmen önerisinden taslak hazırlat" düğmesi mevcut.
+- Hata düzeltildi: ajan raporu satır sonu yerine harfi harfine `\n` yazıyordu (eski raporlar PC'de bu yüzden diskten okunamaz; yeni tur düzeltir).
+- Testler: office_unit 17/17. Pro görünüm (Üretim yüzü) bu turda DEĞİŞMEDİ, sonraki adım.

@@ -50,6 +50,18 @@ for _ in range(100):
 st2 = m._office_status()
 bad_ = [x for x in st2["stages"] if x["status"] == "error"]
 ck("bir ajan hata verirse digerleri calisir, hata gorunur (analist)", len(bad_) == 1 and bad_[0]["key"] == "analyst" and "çalışamadı" in bad_[0]["text"] and st2["stages"][-1]["status"] == "done", [(x["key"], x["status"]) for x in st2["stages"]])
+# yeniden baslatma sonrasi: son rapor diskten okunur + otomatik gunluk tur
+m._OFFICE.update({"running": False, "stages": [], "report": None, "path": None})
+stx = m._office_status()
+ck("panel yeniden basladiktan sonra son rapor diskten gelir (6 ajan, yas bilgisi)", len(stx["stages"]) == 6 and stx["report"] and stx["age_hours"] is not None and stx["age_hours"] < 1, [x["key"] for x in stx["stages"]])
+started = []
+m._office_start = lambda extra="": (started.append(extra), {"ok": True})[1]
+m._office_auto_check()
+ck("rapor tazeyse otomatik tur BASLAMAZ", not started)
+import os as _os
+_fp = stx["path"]; _os.utime(_fp, (time.time() - 30 * 3600,) * 2)
+m._office_auto_check()
+ck("rapor 20+ saat eskiyse otomatik tur baslar", len(started) == 1, started)
 from http.server import ThreadingHTTPServer
 srv = ThreadingHTTPServer(("127.0.0.1", 0), m.Handler); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
