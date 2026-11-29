@@ -118,3 +118,12 @@ def test_check_clean_and_detects_faults(tmp_path):
     assert any(i["status"] == "fail" for i in check_frame(("US", "AAPL"), f))
     L.ledger.db.execute("UPDATE decisions SET rationale='kurcalandi' WHERE id=1"); L.ledger.db.commit()
     assert any(i["name"] == "hash zinciri" and i["status"] == "fail" for i in run_checks(L)["items"])
+
+def test_check_marks_market_wide_moves_not_as_symbol_errors():
+    from trader.check import check_frame, market_wide_dates
+    d = {("BIST", s): P.ohlcv("BIST", s) for s in ("A", "B", "C", "D")}
+    for f in d.values(): f.iloc[300:, :4] *= 1.0; f.iloc[300:, :4] = f.iloc[300:, :4] * 1.3   # ayni gun %30 siçrama
+    d = {k: prepare(f) for k, f in d.items()}
+    mw = market_wide_dates(d); assert any(m == "BIST" for m, _ in mw)
+    st = [i["status"] for i in check_frame(("BIST", "A"), d[("BIST", "A")], mw)]
+    assert "warn" not in st

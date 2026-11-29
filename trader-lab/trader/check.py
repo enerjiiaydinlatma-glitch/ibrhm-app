@@ -8,7 +8,18 @@ OK, WARN, FAIL = "ok", "warn", "fail"
 def _bd_stale(last):
     return int(np.busday_count(pd.Timestamp(last).date(), date.today()))
 
-def check_frame(key, f):
+def _thr(market): return 0.15 if market == "BIST" else 0.30
+
+def market_wide_dates(data):
+    """Ayni piyasada >=3 hissede ayni gun asiri hareket = hisse hatasi degil, piyasa olayi (seans kapanisi sonrasi acilis vb.)."""
+    from collections import Counter
+    c = Counter()
+    for (m, _), f in data.items():
+        r = f["close"].pct_change().abs()
+        for d in r[r > _thr(m)].index: c[(m, d)] += 1
+    return {k for k, n in c.items() if n >= 3}
+
+def check_frame(key, f, skip=frozenset()):
     out = []; name = f"{key[0]}:{key[1]}"
     def add(st, detail): out.append(dict(area="veri", name=name, status=st, detail=detail))
     if len(f) < 260: add(FAIL, f"yetersiz gecmis: {len(f)} gun (en az ~260 gerekir)"); return out
@@ -21,7 +32,8 @@ def check_frame(key, f):
     zv = float((f["volume"] <= 0).mean())
     if zv > 0.2: add(WARN, f"hacim %{zv*100:.0f} gunde 0 - likidite hesabi guvenilmez")
     ret = f["close"].pct_change().abs()
-    big = ret[ret > (0.15 if key[0] == "BIST" else 0.30)]
+    big = ret[ret > _thr(key[0])]
+    big = big[[(key[0], d) not in skip for d in big.index]]
     if len(big): add(WARN, f"{len(big)} asiri gunluk hareket (ornegin {big.index[-1].date()}: {big.iloc[-1]*100:.0f}%) - bolunme/veri hatasi olabilir")
     st = _bd_stale(f.index[-1])
     if st > 3: add(WARN, f"veri {st} is gunu eski (son: {f.index[-1].date()})")
@@ -85,7 +97,11 @@ def run_checks(lab):
         has = any("mkt_up" in f and f["mkt_up"].nunique() > 1 for k, f in data.items() if k[0] == m)
         items.append(dict(area="sistem", name=f"piyasa filtresi {m}", status=OK if has else WARN,
                           detail=f"{MARKETS[m].benchmark} endeksi kullaniliyor" if has else f"{MARKETS[m].benchmark} verisi yok veya sabit - filtre pasif"))
-    for k, f in data.items(): items += check_frame(k, f)
+    mw = market_wide_dates(data)
+    for m, d in sorted(mw):
+        items.append(dict(area="veri", name=f"{m} piyasa olayi", status=OK,
+                          detail=f"{d.date()}: birden fazla hissede ayni gun asiri hareket - hisse hatasi degil, piyasa geneli olay (gercek olma ihtimali yuksek)"))
+    for k, f in data.items(): items += check_frame(k, f, mw)
     lasts = {k: f.index[-1] for k, f in data.items()}
     if lasts:
         newest = max(lasts.values()); lag = [f"{k[0]}:{k[1]}" for k, d in lasts.items() if int(np.busday_count(d.date(), newest.date())) > 2]
