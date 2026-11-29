@@ -127,3 +127,10 @@ def test_check_marks_market_wide_moves_not_as_symbol_errors():
     mw = market_wide_dates(d); assert any(m == "BIST" for m, _ in mw)
     st = [i["status"] for i in check_frame(("BIST", "A"), d[("BIST", "A")], mw)]
     assert "warn" not in st
+
+def test_walkforward_is_deterministic_and_reports_fingerprint(tmp_path):
+    L = Lab(str(tmp_path / "w.db"), provider=P); L.configure(markets=["US"], per_market=3)
+    a = L.walkforward("trend"); b = L.walkforward("trend")
+    assert a["data_hash"] == b["data_hash"]
+    for k in ("off", "on"):
+        assert [f["oos"].get("total_return") for f in a[k]["folds"]] == [f["oos"].get("total_return") for f in b[k]["folds"]]

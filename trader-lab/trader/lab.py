@@ -129,5 +129,10 @@ class Lab:
         """Piyasa filtresi KAPALI ve ACIK ayni veriyle yan yana (meanrev filtre kullanmaz)."""
         data, fx = self._data()
         kw = dict(base=self.cfg["base"], capital=self.cfg["capital"], funding=self.cfg["funding"], markets=self.cfg["markets"])
+        import hashlib
+        h = hashlib.sha1()
+        for k in sorted(data): h.update(f"{k}{data[k]['close'].round(4).tolist()}".encode())
+        last = max(f.index[-1] for f in data.values())
         return {"off": walk_forward(data, fx, strategy, fixed={"mkt_filter": False}, **kw),
-                "on": walk_forward(data, fx, strategy, fixed={"mkt_filter": True}, **kw)}
+                "on": walk_forward(data, fx, strategy, fixed={"mkt_filter": True}, **kw),
+                "data_hash": h.hexdigest()[:10], "data_last": str(last.date()), "symbols": len(data)}
