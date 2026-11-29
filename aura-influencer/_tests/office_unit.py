@@ -62,6 +62,13 @@ import os as _os
 _fp = stx["path"]; _os.utime(_fp, (time.time() - 30 * 3600,) * 2)
 m._office_auto_check()
 ck("rapor 20+ saat eskiyse otomatik tur baslar", len(started) == 1, started)
+# gorev tanimlari: duzenlenebilir, sert kurallari asmaz, istemlere girer
+m._ROLES_PATH = os.path.join(m.STUDIO_DIR, "agent_roles.json")
+r_ = m._roles_set("hook", "Her kanca 6 kelimeyi gecmesin.")
+ck("gorev tanimi kaydedilir + listede 'edited'", r_["ok"] and next(x for x in r_["roles"] if x["key"] == "hook")["edited"], r_)
+ck("kayitli tanim ajan istemine girer, sert kurallar once gelir", "Her kanca 6 kelimeyi" in m._rx("hook") and m._rx("analyst") == "")
+ck("varsayilana donus (bos metin) tanimi siler", not m._roles_set("hook", "")["roles"][3]["edited"])
+ck("bilinmeyen ajan reddedilir", not m._roles_set("hacker", "x")["ok"])
 from http.server import ThreadingHTTPServer
 srv = ThreadingHTTPServer(("127.0.0.1", 0), m.Handler); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()

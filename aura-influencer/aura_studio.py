@@ -793,6 +793,49 @@ def _office_llm(prefer, system, user, image=None):
     return call_aura([msg], system, prefer=prefer, timeout=90)
 
 
+_ROLES_PATH = os.path.join(STUDIO_DIR, "agent_roles.json")
+_ROLE_DEFAULTS = {
+    "analyst": "Ölçüm verimizden hangi konu TÜRÜ (aranan yer, haber, soyut) ve hangi yapı kazanıyor, hangisi gürültü? 3 sayısal olgu + 2 test hipotezi ver.",
+    "scout": "Önümüzdeki Short için, insanların gerçekten ARADIĞI, doğrulanabilir ve gerçek bir açık soru taşıyan 8 konu adayı bul (kaynaklı). Siyaset, din tartışması, trajedi ve sadece şirket PR'ı olan haberleri alma.",
+    "niche": "Adayların talebini, doygunluğunu ve boşluğunu kontrol et; her biri için YEŞİL/SARI/KIRMIZI + en güçlü neden + en büyük risk; kanıt yoksa UNKNOWN. İlk 3'ü sırala.",
+    "hook": "İlk sıradaki konu için 3 farklı yapıda (rakam, soru, davet) ilk cümle yaz; yalnız metinde geçen olguları kullan; A/B nasıl yapılacağını söyle (tek değişken).",
+    "visual": "İlk kare kadrajı (son 6 videodan farklı), hangi 3B set, büyük rakam kutusu metni ve Aura'nın tanınması için sabit tutulacak tek şeyi öner.",
+    "director": "Tüm raporları birleştir: TEK konu seç, kazanan kanca + A/B alternatifi, görsel plan, her olgu için doğrulama listesi ve stüdyo asistanına verilecek taslak cümlesi. Kanıtın neyi kanıtlayamadığını yaz.",
+}
+
+
+def _roles_load():
+    try:
+        d = json.load(open(_ROLES_PATH, encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _roles_get():
+    cur = _roles_load()
+    return [{"key": k, "name": n, "task": t, "default": _ROLE_DEFAULTS.get(k, ""), "custom": cur.get(k, ""), "edited": bool(cur.get(k, "").strip())} for k, n, t in _OFFICE_STAGES]
+
+
+def _roles_set(key, text):
+    if key not in _ROLE_DEFAULTS:
+        return {"ok": False, "error": "Bilinmeyen ajan."}
+    cur = _roles_load()
+    text = (text or "").strip()[:1200]
+    if text and text != _ROLE_DEFAULTS[key]:
+        cur[key] = text
+    else:
+        cur.pop(key, None)
+    json.dump(cur, open(_ROLES_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return {"ok": True, "roles": _roles_get()}
+
+
+def _rx(key):
+    """Operatorun duzenledigi gorev tanimi (sert kurallari ASLA gecersiz kilamaz: _OFFICE_RULES her zaman once gelir)."""
+    t = _roles_load().get(key, "").strip()
+    return (" OPERATOR TASK DEFINITION for this role (follow it unless it conflicts with the HARD RULES above): " + t + " ") if t else ""
+
+
 def _office_pipeline(extra=""):
     st = _OFFICE
     prior = _office_prior_titles()
@@ -825,7 +868,7 @@ def _office_pipeline(extra=""):
         results[key] = stage["text"]
 
     def analyst():
-        sysm = _OFFICE_RULES + " ROLE: data analyst. From the measurements below state which topic TYPES (searched places vs news vs abstract) and which structures performed best and which are just noise. Max 170 words. Give 3 numeric facts from the data, then 2 hypotheses to test next. " 
+        sysm = _OFFICE_RULES + " ROLE: data analyst." + _rx("analyst") + " From the measurements below state which topic TYPES (searched places vs news vs abstract) and which structures performed best and which are just noise. Max 170 words. Give 3 numeric facts from the data, then 2 hypotheses to test next. " 
         return _office_llm("Anthropic", sysm, ctx["live"] + "\n\nSYSTEM BRIEF:\n" + brief[:3500])
 
     def scout():
@@ -833,7 +876,7 @@ def _office_pipeline(extra=""):
                   "(think TikTok/YouTube/Google searches), with a verifiable, surprising fact and a genuine open question or debate. Avoid politics, religion disputes, tragedies, news that is only company PR. "
                   "For each: name, the one verifiable hook fact (with the source), why people search for it (evidence), and which of our existing 3D sets fits (or 'needs new set'). "
                   f"Already covered (do NOT repeat): {ctx['prior']}. Available 3D sets: {ctx['sets']}. Operator-supplied search hints: {ctx['extra'] or 'none'}.")
-        text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: topic scout. Use search results only.")
+        text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: topic scout. Use search results only." + _rx("scout"))
         try:
             _ai_usage_add("Gemini-grounded", len(prompt), len(text))
         except Exception:
@@ -844,7 +887,7 @@ def _office_pipeline(extra=""):
         prompt = ("Validate these candidate topics for a faceless/AI-character Shorts channel. For each give: demand (rising/flat/spike) with evidence, saturation (who already covers it, how big), "
                   "an obvious gap we could own, and a verdict GREEN / YELLOW / RED plus the single strongest reason and the single biggest risk. If you cannot find evidence write UNKNOWN. "
                   "Finish by ranking the top 3.\n\nCANDIDATES:\n" + results.get("scout", "")[:5000])
-        text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: niche validator. Judge demand through search interest and competition; do not invent numbers.")
+        text, srcs = _call_gemini_grounded(prompt, _OFFICE_RULES + " ROLE: niche validator. Judge demand through search interest and competition; do not invent numbers." + _rx("niche"))
         try:
             _ai_usage_add("Gemini-grounded", len(prompt), len(text))
         except Exception:
@@ -852,16 +895,16 @@ def _office_pipeline(extra=""):
         return text + (("\n\nKAYNAKLAR:\n" + "\n".join(f"- {x['title']}: {x['uri']}" for x in srcs[:6])) if srcs else "")
 
     def hook():
-        sysm = _OFFICE_RULES + " ROLE: hook writer. Take the TOP-ranked GREEN/YELLOW topic only. Write 3 first sentences (<=8 words each) with DIFFERENT structures: number-first, question, 'Come inside X with me'-style invitation. Use ONLY facts present in the text below; mark any fact that still needs verification. Then say how to A/B them (hold topic, set and length constant; one variable)."
+        sysm = _OFFICE_RULES + _rx("hook") + " ROLE: hook writer. Take the TOP-ranked GREEN/YELLOW topic only. Write 3 first sentences (<=8 words each) with DIFFERENT structures: number-first, question, 'Come inside X with me'-style invitation. Use ONLY facts present in the text below; mark any fact that still needs verification. Then say how to A/B them (hold topic, set and length constant; one variable)."
         return _office_llm("Anthropic", sysm, "CANDIDATES:\n" + results.get("scout", "")[:3500] + "\n\nVALIDATION:\n" + results.get("niche", "")[:3500])
 
     def visual():
         sysm = _OFFICE_RULES + (" ROLE: visual director. The attached contact sheet shows the FIRST FRAMES of our latest videos (same robot, same pose, only background color and a big number change)." if sheet else " ROLE: visual director (no image available).") + \
-              " For the top topic propose: (1) first-frame framing that differs from the last 6 videos (close-up face, side view, object-first, etc.), (2) which existing 3D set to use or what NEW set is needed, (3) the big-number box text (<=12 chars) and label, (4) one thing to keep consistent so viewers recognize Aura. Only our own 3D renders: no stock, no real photos. Max 160 words."
+              _rx("visual") + " For the top topic propose: (1) first-frame framing that differs from the last 6 videos (close-up face, side view, object-first, etc.), (2) which existing 3D set to use or what NEW set is needed, (3) the big-number box text (<=12 chars) and label, (4) one thing to keep consistent so viewers recognize Aura. Only our own 3D renders: no stock, no real photos. Max 160 words."
         return _office_llm("Gemini", sysm, f"Available sets: {ctx['sets']}\n\nTOP TOPICS:\n" + results.get("niche", "")[:3000], image=sheet)
 
     def director():
-        sysm = _OFFICE_RULES + " ROLE: director (synthesis). Using the reports below choose ONE topic and give: the pick + why (2 lines), the winning hook (one of the 3) and the A/B alternative, the visual plan in 2 lines, a verification checklist of every fact/number with where to confirm it, and the exact sentence to tell the studio assistant to create the draft. Mention clearly what the evidence cannot prove. Max 220 words."
+        sysm = _OFFICE_RULES + _rx("director") + " ROLE: director (synthesis). Using the reports below choose ONE topic and give: the pick + why (2 lines), the winning hook (one of the 3) and the A/B alternative, the visual plan in 2 lines, a verification checklist of every fact/number with where to confirm it, and the exact sentence to tell the studio assistant to create the draft. Mention clearly what the evidence cannot prove. Max 220 words."
         body = "\n\n".join(f"[{k.upper()}]\n{v[:2600]}" for k, v in results.items())
         return _office_llm("Anthropic", sysm, body)
 
@@ -1395,6 +1438,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 </style></head><body>
 <div id="topbar">
 <span class="brand">&#127917; Aura Command Center</span>
+<button class="tab-btn active-tab" id="btn-tab-agents" onclick="showTab('agents');agLoadRoles();ofPoll()">&#129517; Ajanlar</button>
 <button class="tab-btn active-tab" id="btn-tab-daily" onclick="showTab('daily');dpLoad()">&#127916; Üretim</button>
 <button class="tab-btn" id="btn-tab-measure" onclick="showTab('measure');msLoad()">&#128202; Ölçüm</button>
 <button class="tab-btn" id="btn-tab-today" onclick="showTab('today');tdLoad()">&#127968; Bugün</button>
@@ -1405,10 +1449,15 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 <button class="tab-btn" id="btn-tab-code" onclick="showTab('code');codeInit();agInit()">&#128187; Kod</button>
 </div>
 <div id="viewport">
+<div id="view-agents" class="view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
+<div class="dp-head"><div><div class="dp-kicker">AURA TOUR · AJANLAR</div><h1 class="dp-h1">Ajan Ofisi ve Konu Kararı</h1><div class="sub" style="margin:2px 0 0">Her ajanın bir görev tanımı var (aşağıda düzenlenir). Günde bir kendiliğinden çalışır. Ajanlar danışmandır; sert kurallar kodda kalır, yayın kararı sende.</div></div>
+<div class="dp-row"><button class="dp-btn pri" onclick="ofStart()">&#9654; Tüm ajanları şimdi çalıştır</button></div></div>
+<div id="dp_office_out"></div>
+<div class="dp-card"><h3 style="margin:0 0 6px;font-size:15px">Görev tanımları</h3><div class="sub" style="margin:0 0 8px">Metni değiştirip Kaydet’e bas: ajan bir sonraki turda bunu da görev olarak alır. “Varsayılana dön” boş bırakır. Sert kurallar (uydurma yok, kaynak şart, “not real footage”, onay sende) değiştirilemez. PIN gerekir.</div><div id="ag_roles"></div></div>
+</div>
 <div id="view-daily" class="view active-view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
 <div class="dp-head"><div><div class="dp-kicker">AURA TOUR · STÜDYO</div><h1 class="dp-h1">Günlük Üretim</h1><div class="sub" style="margin:2px 0 0" id="dp_stamp">yukleniyor...</div></div>
-<div class="dp-row"><button class="dp-btn pri" id="dp_office" onclick="ofStart()">&#129517; Yarının konusunu bul</button><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="var a=document.getElementById(&#39;dpa_log&#39;);if(a){a.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;center&#39;});document.getElementById(&#39;dpa_in&#39;).focus();}">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
-<div id="dp_office_out"></div>
+<div class="dp-row"><button class="dp-btn pri" id="dp_office" onclick="showTab(&#39;agents&#39;);agLoadRoles();ofPoll()">&#129517; Ajanlar / konu kararı</button><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="var a=document.getElementById(&#39;dpa_log&#39;);if(a){a.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;center&#39;});document.getElementById(&#39;dpa_in&#39;).focus();}">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
 <div id="dp_scanout"></div>
 <div class="dp-grid"><div class="dp-list" id="dp_list"></div><div class="dp-main" id="dp_main"></div></div>
 </div>
@@ -1649,7 +1698,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 </div>
 <script>
 function showTab(name){
-  ['today','daily','measure','home','insights','growth','comments','code'].forEach(t=>{
+  ['agents','today','daily','measure','home','insights','growth','comments','code'].forEach(t=>{
     document.getElementById('view-'+t).classList.toggle('active-view', t===name);
     document.getElementById('btn-tab-'+t).classList.toggle('active-tab', t===name);
   });
@@ -2270,6 +2319,23 @@ function dpScanCouncil(){
   dpcAsk();
 }
 
+async function agLoadRoles(){
+  const box = document.getElementById('ag_roles'); if(!box) return;
+  let j; try { j = await (await fetch('/api/office/roles')).json(); } catch(e) { box.textContent = 'Yüklenemedi'; return; }
+  box.innerHTML = j.roles.map(r => '<div style="border:1px solid var(--dp-line);border-radius:10px;padding:10px;margin:0 0 8px"><b>' + esc(r.name) + '</b> <span class="dp-pill ' + (r.edited ? 'y' : 't') + '">' + (r.edited ? 'senin tanımın' : 'varsayılan') + '</span>' +
+    '<textarea id="agr_' + r.key + '" rows="3" style="width:100%;box-sizing:border-box;margin-top:6px;background:#0a0e17;color:#e6edf3;border:1px solid var(--dp-line);border-radius:8px;padding:8px;font-family:inherit;font-size:13px">' + esc(r.custom || r.default) + '</textarea>' +
+    '<div class="dp-row" style="margin-top:4px"><button class="dp-btn pri" style="padding:3px 10px;font-size:12px" onclick="agSaveRole(&#39;' + r.key + '&#39;)">Kaydet</button><button class="dp-btn" style="padding:3px 10px;font-size:12px" onclick="agResetRole(&#39;' + r.key + '&#39;)">Varsayılana dön</button></div></div>').join('');
+}
+async function agSaveRole(key){
+  const el = document.getElementById('agr_' + key); if(!el) return;
+  const j = await codeApi('/api/office/roles', {key: key, text: el.value});
+  if(!j.ok){ alert(j.error || 'kaydedilemedi' + (j.pin ? ' (PIN gerekli: Kod sekmesinde bir kez gir)' : '')); return; }
+  agLoadRoles();
+}
+async function agResetRole(key){
+  const j = await codeApi('/api/office/roles', {key: key, text: ''});
+  if(j.ok) agLoadRoles(); else alert(j.error || 'olmadı');
+}
 // ---- Ajan Ofisi (konu / nis / kanca / gorsel ajanlari) ----
 let OF = {timer: null, extra: ''};
 async function ofStart(){
@@ -2299,6 +2365,12 @@ async function ofPoll(){
 }
 function ofToAssistant(){
   const j = window.OF_LAST; if(!j) return;
+  showTab('daily'); dpLoad();
+  setTimeout(ofToAssistant2, 1200);
+}
+function ofToAssistant2(){
+  const j = window.OF_LAST; if(!j) return;
+  if(!document.getElementById('dpa_in')){ alert('Asistan kutusu açılmadı: Üretim sekmesinde bir taslak seç, sonra tekrar dene.'); return; }
   const dr = (j.stages.find(x => x.key === 'director') || {}).text || '';
   const NL = String.fromCharCode(10);
   document.getElementById('dpa_in').value = 'Ajan Ofisi’nin Yönetmen önerisi aşağıda. Konudaki her olguyu web_search ile ayrıca doğrula, Petra/Ayasofya paketleriyle aynı yapıda (yakın plan ilk kare, A/B oy kartı, tek set) bir paket hazırla, create_draft ile TASLAK olarak kaydet ve bana İngilizce metni + Türkçe anlamını tablo halinde göster; onayımı bekle.' + NL + NL + dr;
@@ -4874,7 +4946,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"usage": _ai_usage_get(), "code_prefer": _ai_settings()["code_prefer"]})
         elif u.path.startswith("/download/"):
             _serve_download(self, u.path[len("/download/"):])
-        elif u.path.startswith(("/api/insights/", "/api/growth/", "/api/tr_cc/", "/api/learn/", "/api/longform/")) or u.path in ("/api/today", "/api/trends", "/api/daily", "/api/measure", "/api/scan", "/api/office/status"):
+        elif u.path.startswith(("/api/insights/", "/api/growth/", "/api/tr_cc/", "/api/learn/", "/api/longform/")) or u.path in ("/api/today", "/api/trends", "/api/daily", "/api/measure", "/api/scan", "/api/office/status", "/api/office/roles"):
             q = parse_qs(u.query)
             try:
                 import insights
@@ -4901,6 +4973,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._json(_daily_state())
                 elif u.path == "/api/measure":
                     self._json(_measure_state())
+                elif u.path == "/api/office/roles":
+                    self._json({"ok": True, "roles": _roles_get()})
                 elif u.path == "/api/office/status":
                     self._json(_office_status())
                 elif u.path == "/api/scan":
@@ -5327,6 +5401,10 @@ class Handler(BaseHTTPRequestHandler):
             if not self._code_allowed():
                 return self._json({"ok": False, "error": "Ajan ofisi reddedildi: PIN yanlis/eksik veya acik tunel."}, 403)
             self._json(_office_start(str(body.get("extra", ""))))
+        elif u.path == "/api/office/roles":
+            if not self._code_allowed():
+                return self._json({"ok": False, "error": "Gorev tanimi reddedildi: PIN yanlis/eksik veya acik tunel."}, 403)
+            self._json(_roles_set(str(body.get("key", "")), str(body.get("text", ""))))
         elif u.path == "/api/council":
             if not self._code_allowed():
                 return self._json({"ok": False, "error": "Konsey reddedildi: PIN yanlis/eksik veya acik tunel."}, 403)

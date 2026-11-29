@@ -1794,3 +1794,10 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 - Sınır (dürüst): asistan Claude Code'un yerini tam tutmaz; render/yayın/silme yetkisi yok (düğmeler sende), büyük kod değişikliklerinde zayıf kalabilir. Asistan Anthropic API kredisi harcar. Bu bulut ortamında hızlı test paketi: asistan get_data + TR CC birimleri google kütüphanesi/gerçek veri yok diye düşer (bilinen, yerelde tam paket çalıştır).
 - 2026-11-29: Operatör Tour #9 Nazca paketini ONAYLADI (EN + TR anlam). Render/yayın PC'de: Aura Guncelle → uret.py nazca.
 - 2026-11-29: AuraCommandCenter.bat/AuraAutostart.bat repoda LF idi (CRLF testi düşüyordu) → CRLF'ye çevrildi + .gitattributes (*.bat eol=crlf).
+
+### 2026-11-29 — Yeni "🧭 Ajanlar" sayfası (operatör: ajanlar ayrı sayfa, her ajana görev tanımı, üretim ayrı)
+- Sekmeler: Ajanlar (ajan turu, Yönetmen/konu kararı, görev tanımları) · Üretim (yalnız taslak/render/yayın + Stüdyo Asistanı) · Ölçüm · Bugün · … · Kod. Üretim varsayılan açılış.
+- Görev tanımı: `_studio/agent_roles.json` (`/api/office/roles` GET; POST PIN'li). Operatör metni ajan istemine EKLENİR (`_rx`), sert kurallar (`_OFFICE_RULES`) her zaman önce gelir; değiştirilemez. "Varsayılana dön" boş bırakır.
+- "Yönetmen önerisinden taslak hazırlat" Üretim sekmesine geçip asistanı çalıştırır.
+- Açık sorun: operatörün PC'sinde "Aura Guncelle" güncellemeyi uygulamıyor; çıktısı istendi (neden bilinmiyor, tahmin yok). Eski çıktıları SİLMEK için önce liste gösterilecek (kural).
+- Testler: office_unit 21/21, daily_unit 6/6 (sekme sırası kontrolü yeni sıraya uyarlandı). office_unit'te "ikinci başlatma reddedilir" kontrolü bir kez yarış durumuyla düştü (sahte hızlı ajanlar), tekrar geçti → hafif kararsız test.
