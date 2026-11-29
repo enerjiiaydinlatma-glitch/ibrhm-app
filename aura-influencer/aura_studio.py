@@ -1402,6 +1402,8 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
  .tdcard b{color:#e6edf3}
  #topbar{overflow-x:auto}
  .tab-btn{white-space:nowrap}
+ .tab-more{display:none}
+ #topbar.more-open .tab-more,.tab-more.active-tab{display:inline-block}
  .tdcard h3{margin:0 0 10px;font-size:14px;color:#e6edf3;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
  .tdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
  .tdrow{display:flex;gap:12px;flex-wrap:wrap}
@@ -1443,15 +1445,16 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 </style></head><body>
 <div id="topbar">
 <span class="brand">&#127917; Aura Command Center</span>
-<button class="tab-btn active-tab" id="btn-tab-agents" onclick="showTab('agents');agLoadRoles();ofPoll()">&#129517; Ajanlar</button>
 <button class="tab-btn active-tab" id="btn-tab-daily" onclick="showTab('daily');dpLoad()">&#127916; Üretim</button>
+<button class="tab-btn" id="btn-tab-agents" onclick="showTab('agents');agLoadRoles();ofPoll()">&#129517; Ajanlar</button>
 <button class="tab-btn" id="btn-tab-measure" onclick="showTab('measure');msLoad()">&#128202; Ölçüm</button>
-<button class="tab-btn" id="btn-tab-today" onclick="showTab('today');tdLoad()">&#127968; Bugün</button>
-<button class="tab-btn" id="btn-tab-home" onclick="showTab('home')">&#128172; Ana Panel</button>
-<button class="tab-btn" id="btn-tab-insights" onclick="showTab('insights');insLoad(false)">&#128200; Analiz</button>
-<button class="tab-btn" id="btn-tab-growth" onclick="showTab('growth');gmLoad()">&#128640; Gelişmiş</button>
-<button class="tab-btn" id="btn-tab-comments" onclick="showTab('comments');cmInit()">&#128483; Yorumlar</button>
-<button class="tab-btn" id="btn-tab-code" onclick="showTab('code');codeInit();agInit()">&#128187; Kod</button>
+<button class="tab-btn" id="btn-tab-more" onclick="document.getElementById(&#39;topbar&#39;).classList.toggle(&#39;more-open&#39;)">&#8943; Diğer</button>
+<button class="tab-btn tab-more" id="btn-tab-today" onclick="showTab('today');tdLoad()">&#127968; Bugün</button>
+<button class="tab-btn tab-more" id="btn-tab-home" onclick="showTab('home')">&#128172; Ana Panel</button>
+<button class="tab-btn tab-more" id="btn-tab-insights" onclick="showTab('insights');insLoad(false)">&#128200; Analiz</button>
+<button class="tab-btn tab-more" id="btn-tab-growth" onclick="showTab('growth');gmLoad()">&#128640; Gelişmiş</button>
+<button class="tab-btn tab-more" id="btn-tab-comments" onclick="showTab('comments');cmInit()">&#128483; Yorumlar</button>
+<button class="tab-btn tab-more" id="btn-tab-code" onclick="showTab('code');codeInit();agInit()">&#128187; Kod</button>
 </div>
 <div id="viewport">
 <div id="view-agents" class="view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
@@ -1462,7 +1465,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 </div>
 <div id="view-daily" class="view active-view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
 <div class="dp-head"><div><div class="dp-kicker">AURA TOUR · STÜDYO</div><h1 class="dp-h1">Günlük Üretim</h1><div class="sub" style="margin:2px 0 0" id="dp_stamp">yukleniyor...</div></div>
-<div class="dp-row"><button class="dp-btn pri" id="dp_office" onclick="showTab(&#39;agents&#39;);agLoadRoles();ofPoll()">&#129517; Ajanlar / konu kararı</button><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="var a=document.getElementById(&#39;dpa_log&#39;);if(a){a.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;center&#39;});document.getElementById(&#39;dpa_in&#39;).focus();}">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
+<div class="dp-row"><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="dpChatOpen();var i=document.getElementById(&#39;dpa_in&#39;);if(i)i.focus();">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
 <div id="dp_scanout"></div>
 <div id="dp_chat"></div>
 <div class="dp-grid"><div class="dp-list" id="dp_list"></div><div class="dp-main" id="dp_main"></div></div>
@@ -2128,7 +2131,7 @@ function dpPinned(d){
 }
 function dpChatEnsure(){
   const c = document.getElementById('dp_chat');
-  if(c && !document.getElementById('dpa_log')){ c.innerHTML = dpChatHtml(null); dpaInit(); }
+  if(c && !document.getElementById('dpa_log')){ c.innerHTML = '<details id="dp_chat_d"><summary class="dp-btn pri" style="display:inline-block;cursor:pointer;margin:0 0 8px">&#128172; Asistana sor / paket hazırlat</summary>' + dpChatHtml(null) + '</details>'; dpaInit(); }
 }
 async function dpLoad(){
   dpChatEnsure();
@@ -2232,7 +2235,9 @@ const DPQ = [
   ['Son 7 günü yorumla', 'get_data ile son videoları yorumla: neyin işe yaradığı, neyin yaramadığı, örneklem küçüklüğü uyarısıyla. Sayıları uydurma.'],
   ['Sıradaki paketi hazırla', 'Ajan Ofisi önerisinden veya bekleyen taslaklardan sıradaki Tour paketini hazırla: olguları web_search ile doğrula, create_draft ile kaydet, İngilizce metin + Türkçe anlamını tablo olarak göster, onayımı bekle.']
 ];
+function dpChatOpen(){ const x = document.getElementById('dp_chat_d'); if(x){ x.open = true; x.scrollIntoView({behavior: 'smooth', block: 'start'}); } }
 function dpaQuick(i){
+  dpChatOpen();
   const el = document.getElementById('dpa_in'); if(!el) return;
   el.value = DPQ[i][1]; dpaSend();
 }
@@ -2291,6 +2296,7 @@ function dpaImg(f){
   rd.readAsDataURL(f);
 }
 async function dpaSend(){
+  dpChatOpen();
   const inp = document.getElementById('dpa_in'); let text = (inp.value || '').trim();
   if(!text || DPA.run) return;
   const d = dpCur(), cx = document.getElementById('dpa_ctx');

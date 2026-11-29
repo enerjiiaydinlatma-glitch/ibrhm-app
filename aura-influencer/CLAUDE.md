@@ -1816,3 +1816,8 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 - Düzeltme: `_agent_create_draft`: aynı başlık + status taslak → eskiyi siler, yeniyi kaydeder ("yerine gecti"); render edilmiş/yayınlanmış ise reddeder. Test: agent_tools_unit 11/11.
 - Richat (Eye of the Sahara): richat 3B seti YOK, preflight kırmızıları (süre 28,5 sn, benzer konu), "magma itti/rüzgar oydu" ve "100 milyon yıl" iddiaları kaynakla doğrulanmadı → render EDİLMEMELİ. Bugünün işi Nazca (onaylı).
 - Konsey (tüm sistem taraması, 5 üye): ortak: ses kısık (LUFS), etkileşim ~0, konu tipi kazanıyor; uyuşmayanlar: kanca (soru mu sayı mı), kaynak yok. n küçük, hipotez.
+
+### 2026-11-29 — Sadeleştirme (operatör: "çok karışık, benim bile kafam karışıyor")
+- Üst çubuk: yalnız **Üretim · Ajanlar · Ölçüm** + "⋯ Diğer" (Bugün, Ana Panel, Analiz, Gelişmiş, Yorumlar, Kod orada). İki sekmenin birden vurgulu görünmesi hatası düzeltildi (Ajanlar'a yanlışlıkla active-tab verilmişti).
+- Üretim: Stüdyo Asistanı varsayılan KAPALI ("💬 Asistana sor / paket hazırlat" düğmesi açar; gönderince/hızlı düğmede kendiliğinden açılır). "Ajanlar / konu kararı" kısayol düğmesi kaldırıldı (sekme var).
+- Doğrulama: Chromium'da kapalı=4 düğme, "Diğer" ile 10, titreme yok (0 yeniden çizim). Basitleştirmenin devamı operatörle: hangi sayfalar hiç kullanılmıyorsa kaldırılabilir.
