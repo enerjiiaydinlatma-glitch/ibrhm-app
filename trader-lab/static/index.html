@@ -34,8 +34,8 @@ canvas{width:100%;height:220px}.tab{display:none}.tab.on{display:block}label{mar
  <label>Strateji <select id="ws"><option>trend</option><option>meanrev</option><option>breakout</option></select></label><button class="a" onclick="wf()">Walk-forward kapisi</button>
  <div id="res"></div><canvas id="ch2"></canvas></div></section>
 <section class="tab" id="t3"><div class="card" id="an"></div></section>
-<section class="tab" id="t5"><div class="card"><button class="a" onclick="chk()">Sistemi kontrol et</button><span class="k"> veri kalitesi, kurlar, defter ve hesap mutabakati</span><div id="chk"></div></div></section>
 <section class="tab" id="t4"><div class="card" id="cfg"></div></section>
+<section class="tab" id="t5"><div class="card"><button class="a" onclick="chk()">Sistemi kontrol et</button><span class="k"> veri kalitesi, kurlar, defter ve hesap mutabakati</span><div id="chk"></div></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id),fmt=(x,d=0)=>x==null?'-':Number(x).toLocaleString('tr-TR',{maximumFractionDigits:d}),pc=x=>x==null?'-':(x*100).toFixed(1)+'%';
