@@ -96,7 +96,7 @@ def main(argv, inp=input, opener=None, out=print):
         api("POST", "/api/growth/load_packages", {})
         state = api("GET", "/api/growth/state")
     except (urllib.error.URLError, ConnectionError, OSError) as e:
-        out("Panele ulasilamadi (%s). Once guncelle.bat ile paneli baslat." % e)
+        out("Panele ulasilamadi (%s). Once Aura.bat ile paneli baslat." % e)
         return 2
     drafts = state.get("drafts", [])
     pend = [d for d in drafts if d.get("status") != "yayinlandi"]

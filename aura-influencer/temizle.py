@@ -12,6 +12,7 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+TMPBATS = ("aura_guncelle_run.bat", "aura_run.bat")
 LOGS = ("_panel_run_log.txt", "_tunnel_log.txt", "_safe_restart_log.txt", "_voice_mesh_restart_log.txt", "_pub_desc_tmp.txt")
 
 
@@ -51,9 +52,10 @@ def collect(root=ROOT, temp=None, now=None, backup_days=30):
                     items.append((f"yedek ({backup_days}+ gun)", p))
     t = temp if temp is not None else os.environ.get("TEMP")
     if t:
-        p = os.path.join(t, "aura_guncelle_run.bat")
-        if os.path.isfile(p):
-            items.append(("guncelle gecici kopya", p))
+        for nm in TMPBATS:
+            p = os.path.join(t, nm)
+            if os.path.isfile(p):
+                items.append(("guncelle gecici kopya", p))
     return items
 
 
@@ -100,7 +102,7 @@ def main(argv, root=ROOT, temp=None, out=print):
         return 0
     ok = bad = 0
     for cat, p in items:
-        if not (_inside(root, p) or (temp is not None and _inside(temp, p)) or os.path.basename(p) == "aura_guncelle_run.bat"):
+        if not (_inside(root, p) or (temp is not None and _inside(temp, p)) or os.path.basename(p) in TMPBATS):
             bad += 1
             continue
         try:

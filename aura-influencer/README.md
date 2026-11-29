@@ -38,7 +38,7 @@ tespiti nedeniyle otomatikleştirilemiyor) — panel video+caption'ı hazırlar,
 
 ## Dosyalar
 - `aura_studio.py` — sunucu + sohbet mantığı + render/yayın API'leri
-- `AuraCommandCenter.bat` — masaüstü kısayolunun hedefi
+- `Aura.bat` — TEK komut dosyası: `Aura.bat` (tüm sistemi çalıştır), `Aura.bat guncelle`, `Aura.bat uret <kelime>`, `Aura.bat temizle`, `Aura.bat sessiz`, `Aura.bat pencere`. Eski `AuraCommandCenter.bat`/`AuraAutostart.bat`/`guncelle.bat` yalnızca bunu çağıran ince kabuklardır (eski kısayollar bozulmasın diye)
 - `_studio/conversation.json` — sohbet geçmişi (kalıcı)
 - `_studio/documents/*.md` — kaydedilen planlama belgeleri
 - `_studio/day_status.json` — Gün 1-30 yayın durumu takibi

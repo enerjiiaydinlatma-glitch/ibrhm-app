@@ -48,8 +48,8 @@ agent.D["here"] = _d; agent.D["studio_dir"] = _d
 agent._track("aura_studio.py", {"ok": True, "backup": "x"}); agent._track("aura_studio.py", {"ok": True, "backup": "y"})
 _le = open(os.path.join(_d, "local_edits.txt"), encoding="utf-8").read().splitlines()
 ck("asistanin duzenledigi dosya local_edits.txt'ye TEK kez yazilir", _le == [os.path.normpath(os.path.join(_d, "aura_studio.py"))], _le)
-_bat = open("guncelle.bat", "rb").read().decode("utf-8")
-ck("guncelle.bat local_edits.txt'yi robocopy /XF'e verir + CRLF", "!XFLOCAL!" in _bat and "local_edits.txt" in _bat and _bat.count("\r\n") == _bat.count("\n"), _bat[:80])
+_bat = open("Aura.bat", "rb").read().decode("utf-8")
+ck("Aura.bat (guncelle) local_edits.txt'yi robocopy /XF'e verir + CRLF", "!XFLOCAL!" in _bat and "local_edits.txt" in _bat and _bat.count("\r\n") == _bat.count("\n"), _bat[:80])
 bad = [n for n, ok, d in res if not ok]
 for n, ok, d in res: print(("OK  " if ok else "FAIL"), n, "" if ok else d)
 print(json.dumps({"total": len(res), "bad": bad}))
