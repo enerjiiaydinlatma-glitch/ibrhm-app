@@ -1788,3 +1788,7 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 - `_office_status` panel yeniden başlasa da son raporu diskten (`reports/ajan_*.md`) okur; Üretim sekmesi açılışta `ofPoll()` ile "son tur: X saat önce" + Yönetmen önerisini gösterir. "Yönetmen önerisinden taslak hazırlat" düğmesi mevcut.
 - Hata düzeltildi: ajan raporu satır sonu yerine harfi harfine `\n` yazıyordu (eski raporlar PC'de bu yüzden diskten okunamaz; yeni tur düzeltir).
 - Testler: office_unit 17/17. Pro görünüm (Üretim yüzü) bu turda DEĞİŞMEDİ, sonraki adım.
+
+### 2026-11-29 — Operatör: "tüm konuşmalar masaüstü uygulamada olsun" → Stüdyo Asistanı Üretim sekmesinin ÜSTÜNE taşındı
+- Asistan her turda otomatik taze bağlam alır (`_agent_context`: CLAUDE.md son ~5,5K karakter, ajan yönetmen önerisi, bekleyen taslaklar) → operatör bağlamı bastan anlatmaz. Yeni araçlar: `office_report`, `start_office`. Hızlı düğmeler: Bugünün brifingi / Ajanları çalıştır / Son 7 günü yorumla / Sıradaki paketi hazırla.
+- Sınır (dürüst): asistan Claude Code'un yerini tam tutmaz; render/yayın/silme yetkisi yok (düğmeler sende), büyük kod değişikliklerinde zayıf kalabilir. Asistan Anthropic API kredisi harcar. Bu bulut ortamında hızlı test paketi: asistan get_data + TR CC birimleri google kütüphanesi/gerçek veri yok diye düşer (bilinen, yerelde tam paket çalıştır).

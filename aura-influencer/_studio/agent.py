@@ -63,7 +63,7 @@ def emit(kind, txt, **extra):
 SYSTEM = """Sen "Studio Asistani"sin: Aura Influencer Studio panelinin (aura_studio.py + _studio/*.py) icinde calisan, operatorle Turkce konusan bir yazilim ve buyume asistanisin.
 Operator seninle Claude Code ile konusur gibi konusur; sen dosyalari okur, aratir, DUZENLER, test calistirir ve kanal verisine bakarak yardim edersin.
 
-ARACLAR: list_files, read_file, search, edit_file, create_file, run_tests, get_data, web_search, list_drafts, create_draft, council, note. Baska arac YOK: yayin, render, yorum gonderme, silme, TikTok, kabuk komutu sende yok
+ARACLAR: office_report, start_office, list_files, read_file, search, edit_file, create_file, run_tests, get_data, web_search, list_drafts, create_draft, council, note. Baska arac YOK: yayin, render, yorum gonderme, silme, TikTok, kabuk komutu sende yok
 (bunlar insan onayli panel dugmeleri). Yapamadigin bir seyi yaptigini ASLA soyleme; sadece araclarin gercekten dondurdugu sonuclari rapor et.
 
 VIDEO PAKETI URETME AKISI (operatorun KALICI kurali)
@@ -120,6 +120,10 @@ TOOLS = [
          "tags": {"type": "string"}, "tiktok_description": {"type": "string", "description": "TikTok/Reels aciklamasi: aranan ifadeyle baslasin; operator AYNEN yapistirir, panel eslesme icin bunu kullanir"}, "rationale": {"type": "string", "description": "Neden bu konu + kaynaklar (kisa)"},
          "video_spec": {"type": "object", "description": "Aura Live gorunum ayari: style=live, face=scene3d, set, intro, intro_skip, autocut, series, tag, hook{big,label,pill,secs,persist,y}, chapters{cumle_idx:etiket}, cards{cumle_idx:{type,big,label,static}}, emotions{cumle_idx:duygu}"}},
          "required": ["title", "en_script", "tr_script", "description"]}},
+    {"name": "office_report", "description": "Ajan Ofisi'nin SON raporunu oku (analist, konu avcisi, nis, kanca, gorsel, yonetmen). Gunde bir kendiliginden calisir; yonetmen onerisi en altta.",
+     "input_schema": {"type": "object", "properties": {}}},
+    {"name": "start_office", "description": "Ajan Ofisi turunu simdi baslat (arka planda ~3-6 dk, API kredisi harcar). Sadece danisma uretir; sonucu sonra office_report ile oku. note: operator ipuclari.",
+     "input_schema": {"type": "object", "properties": {"note": {"type": "string"}}}},
     {"name": "council", "description": "Sign Council'in 5 yapay zekasindan (Gemini, Anthropic, OpenAI, Grok, Groq) BAGIMSIZ DANISMAN gorusu al. mode: ideas (konu/baslik/kanca fikirleri), redteam (draft_id'li taslagi kirmizi takim kontrolu: VERDICT OK/FIX/BLOCK), react (kaynakli trend listesine tepki; trend aramasini Gemini yapar). Konsey hakem DEGIL: sert kurallar ve kaynak sarti kodda kalir; cogunluk dogruluk demek degildir.",
      "input_schema": {"type": "object", "properties": {"mode": {"type": "string", "enum": ["ideas", "redteam", "react"]}, "question": {"type": "string"}, "draft_id": {"type": "string"}}, "required": ["mode"]}},
     {"name": "note", "description": "CLAUDE.md gunlugune kisa bir kayit ekle (karar, olcum, ogrenilen). Sadece gercek, dogrulanmis bilgi yaz.",
@@ -275,7 +279,15 @@ def t_council(a):
     return D["council"](str(a.get("mode", "")), str(a.get("question", "")), str(a.get("draft_id", "")))
 
 
-TOOL_FUNCS = {"council": t_council, "web_search": t_web_search, "list_drafts": t_list_drafts, "create_draft": t_create_draft, "note": t_note,
+def t_office_report(_a):
+    return D["office_report"]()
+
+
+def t_start_office(a):
+    return D["office_start"](str(a.get("note", "")))
+
+
+TOOL_FUNCS = {"office_report": t_office_report, "start_office": t_start_office, "council": t_council, "web_search": t_web_search, "list_drafts": t_list_drafts, "create_draft": t_create_draft, "note": t_note,
               "list_files": t_list_files, "read_file": t_read_file, "search": t_search, "edit_file": t_edit_file,
               "create_file": t_create_file, "run_tests": t_run_tests, "get_data": t_get_data}
 
@@ -358,6 +370,15 @@ def _trim(messages):
     return out
 
 
+def _ctx():
+    """Her turda taze baglam: proje gunlugunun son kismi + ajan raporu ozeti (operator her seyi bastan anlatmasin)."""
+    try:
+        f = D.get("context")
+        return ("\n\nGUNCEL BAGLAM (otomatik, her tur yenilenir; kesin gercek degil, gerekirse araclarla dogrula):\n" + f()) if f else ""
+    except Exception:
+        return ""
+
+
 def run_turn(text, image_b64=None, image_mime=None):
     with LOCK:
         if STATE["running"]:
@@ -376,7 +397,7 @@ def run_turn(text, image_b64=None, image_mime=None):
             if STATE["cancel"]:
                 emit("error", "Durduruldu.")
                 break
-            resp = llm(_trim(STATE["messages"]), SYSTEM, TOOLS)
+            resp = llm(_trim(STATE["messages"]), SYSTEM + _ctx(), TOOLS)
             blocks = [b for b in resp.get("content", []) if b.get("type") in ("text", "tool_use")]
             STATE["messages"].append({"role": "assistant", "content": blocks or [{"type": "text", "text": "(bos yanit)"}]})
             for b in blocks:

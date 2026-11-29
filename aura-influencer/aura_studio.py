@@ -2164,17 +2164,28 @@ function dpDraw(){
     '<div class="sub" style="margin:0 0 4px">3) Sabit yorum</div><div class="dp-code" id="dp_c3">' + esc(dpPinned(d)) + '</div><div class="dp-row" style="margin:4px 0"><button class="dp-btn" onclick="dpCopy(&#39;dp_c3&#39;,this)">Kopyala</button></div>' +
     '<div class="sub" style="margin:6px 0 0">“AI ile üretildi” etiketini aç. İlk saatte gelen her yoruma cevap ver. Takip ya da canlı yayın gibi yapay etkileşim yapma.</div>', done);
   const keepTxt = (document.getElementById('dpa_in') || {}).value || '';
-  h += dpChatHtml(d);
+  h = dpChatHtml(d) + h;
   box.innerHTML = h;
   dpaInit();
   const kin = document.getElementById('dpa_in'); if(kin && keepTxt) kin.value = keepTxt;
   if(done && !d.tiktok_description && !DP.pack[d.id] && info.video){ fetch('/api/tiktok_pack?video=' + encodeURIComponent(info.video)).then(r => r.json()).then(j => { if(j.ok && j.description){ DP.pack[d.id] = j.description; const el = document.getElementById('dp_c2'); if(el) el.textContent = j.description; } }).catch(() => {}); }
 }
+const DPQ = [
+  ['Bugünün brifingi', 'Bugünün brifingini ver: son ajan raporu, get_data ile gerçek sayılar, bekleyen taslaklar ve bana TEK net öneri. Kısa yaz.'],
+  ['Ajanları çalıştır', 'start_office ile ajan turunu başlat, bitince office_report ile oku ve bana yönetmen önerisini özetle.'],
+  ['Son 7 günü yorumla', 'get_data ile son videoları yorumla: neyin işe yaradığı, neyin yaramadığı, örneklem küçüklüğü uyarısıyla. Sayıları uydurma.'],
+  ['Sıradaki paketi hazırla', 'Ajan Ofisi önerisinden veya bekleyen taslaklardan sıradaki Tour paketini hazırla: olguları web_search ile doğrula, create_draft ile kaydet, İngilizce metin + Türkçe anlamını tablo olarak göster, onayımı bekle.']
+];
+function dpaQuick(i){
+  const el = document.getElementById('dpa_in'); if(!el) return;
+  el.value = DPQ[i][1]; dpaSend();
+}
 function dpChatHtml(d){
   return '<div class="dp-card"><div class="dp-row" style="justify-content:space-between"><h3 style="margin:0;font-size:15px">Stüdyo Asistanı <span class="dp-pill y" id="dpa_state">hazır</span></h3><div class="dp-row"><button class="dp-btn" style="padding:3px 9px;font-size:11px" onclick="dpaCancel()">Durdur</button><button class="dp-btn" style="padding:3px 9px;font-size:11px" onclick="dpaReset()">Sohbeti temizle</button></div></div>' +
     '<div class="sub" style="margin:2px 0 0">Claude Code gibi: veriye bakar, web araması yapar, taslak yazar, dosya düzenler. Yayın, render ve yorum gönderme yapamaz (onu sen yaparsın). Ana Panel’deki Aura sohbetinden ayrıdır.</div>' +
     '<div id="dpa_pin" style="display:none;margin:6px 0"><span class="sub">PIN gerekli (Kod sekmesindeki 8 haneli kod):</span> <input id="dpa_pin_in" type="password" style="width:120px"> <button class="dp-btn" onclick="dpaSavePin()">Kaydet</button></div>' +
-    '<div class="dp-chat" id="dpa_log" style="max-height:420px"></div>' +
+    '<div class="dp-row" style="margin:4px 0 6px;flex-wrap:wrap">' + DPQ.map((q, i) => '<button class="dp-btn" style="padding:3px 9px;font-size:11px" onclick="dpaQuick(' + i + ')">' + q[0] + '</button>').join('') + '</div>' +
+    '<div class="dp-chat" id="dpa_log" style="max-height:300px"></div>' +
     '<div id="dpa_img" class="sub" style="display:none;margin:0 0 4px"></div>' +
     '<textarea id="dpa_in" rows="3" placeholder="Örn: yarın için Petra paketi hazırla / bu ekran görüntüsünü analiz et (Ctrl+V ile yapıştır) / son 7 günü yorumla" style="width:100%;box-sizing:border-box;background:#0a0e17;color:#e6edf3;border:1px solid var(--dp-line);border-radius:10px;padding:9px;font-family:inherit;font-size:13px"></textarea>' +
     '<div class="dp-row" style="margin-top:6px"><select id="dpc_mode" class="dp-btn" style="padding:8px"><option value="scan">Konsey: TÜM SİSTEM TARAMASI (görselli)</option><option value="system">Konsey: SİSTEM ANALİZİ</option><option value="ideas">Konsey: fikir</option><option value="redteam">Konsey: kırmızı takım (seçili taslak)</option><option value="react">Konsey: trend (kaynaklı)</option></select><button class="dp-btn" id="dpc_btn" onclick="dpcAsk()">&#129504; Konsey’e sor</button></div><div id="dpc_out"></div>' +
@@ -4640,7 +4651,39 @@ def _agent_note(text):
     return "CLAUDE.md gunlugune eklendi."
 
 
-_agent.configure(studio_dir=STUDIO_DIR, here=HERE, code_list=_code_list, code_read=_code_read, code_write=_code_write,
+def _agent_context():
+    nl = chr(10)
+    out = []
+    try:
+        md = open(CLAUDE_MD_PATH, encoding="utf-8").read()
+        out.append("[CLAUDE.md SON KISIM]" + nl + md[-5500:])
+    except OSError:
+        pass
+    try:
+        st = _office_status()
+        dr = next((x["text"] for x in st["stages"] if x["key"] == "director"), "")
+        if dr:
+            out.append("[AJAN OFISI YONETMEN - " + str(st.get("age_hours")) + " saat once]" + nl + dr[:2200])
+    except Exception:
+        pass
+    try:
+        out.append("[Beklemedeki taslaklar]" + nl + _agent_list_drafts()[:1500])
+    except Exception:
+        pass
+    return (nl * 2).join(out)
+
+
+def _agent_office_report():
+    st = _office_status()
+    return (st.get("report") or "Henuz ajan raporu yok (start_office ile baslat).")[:9000]
+
+
+def _agent_office_start(note=""):
+    r = _office_start(note or "(asistan baslatti)")
+    return "Ajan turu basladi; ~3-6 dk sonra office_report ile oku." if r.get("ok") else str(r.get("error"))
+
+
+_agent.configure(context=_agent_context, office_report=_agent_office_report, office_start=_agent_office_start, studio_dir=STUDIO_DIR, here=HERE, code_list=_code_list, code_read=_code_read, code_write=_code_write,
                  code_restore=_code_restore, code_check=_code_check, skip_dirs=_CODE_SKIP_DIRS, deny_names=_CODE_DENY_NAMES,
                  data=_agent_data, api_key=lambda: ANTHROPIC_API_KEY, usage_add=_ai_usage_add,
                  web_search=_agent_web_search, list_drafts=_agent_list_drafts, create_draft=_agent_create_draft, note=_agent_note,
