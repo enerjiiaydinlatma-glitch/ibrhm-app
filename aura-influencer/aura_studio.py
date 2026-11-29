@@ -2067,7 +2067,7 @@ function dpDraw(){
   const info = dpInfo(d);
   const done = d.status === 'yayinlandi', rend = d.status === 'render edildi' || done;
   const chk = DP.chk[d.id] || {};
-  const ok = !!(chk.a && chk.b) || rend;      // render edilmis taslak zaten onaylanmistir (onay kutulari sayfa yenilenince sifirlaniyordu -> yayin dugmesi kilitli kaliyordu)
+  let ok = !!(chk.a && chk.b);
   const en = dpSplit(d.en_script), tr = dpSplit(d.tr_script || '');
   const allTxt = String(d.en_script || '') + ' ' + String(d.description || '');
   const footOk = /not real footage|3D rebuild/i.test(allTxt);
@@ -2075,10 +2075,12 @@ function dpDraw(){
   const promTerms = ['i will', 'i' + AP + 'll', 'every day', 'every week', 'every month', 'always', 'i promise', 'guarantee'];
   const promHit = promTerms.find(t => (' ' + lowEn.replace(/[^a-z0-9 ]/g, ' ') + ' ').indexOf(' ' + t.replace(AP, ' ') + ' ') >= 0 || lowEn.indexOf(t) >= 0);
   const promMatch = promHit ? [promHit] : null;
-  const st = {1: (ok || rend) ? 'done' : 'act', 2: (ok || rend) ? 'done' : 'act', 3: rend ? 'done' : (ok ? 'act' : 'lock'), 4: done ? 'done' : (rend ? 'act' : 'lock'), 5: done ? 'act' : 'lock'};
+  const warn = !footOk || !!promMatch;                  // otomatik kontrol uyarisi
+  ok = ok || (rend && !warn);                           // render edilmis + uyarisiz taslak onayli sayilir (yenilenince kutular sifirlaniyordu); UYARILI taslakta bilincli onay SART
+  const st = {1: (ok || rend) ? 'done' : 'act', 2: ok ? 'done' : 'act', 3: rend ? 'done' : (ok ? 'act' : 'lock'), 4: done ? 'done' : (rend ? 'act' : 'lock'), 5: done ? 'act' : 'lock'};
   const names = ['Metin', 'Onay', 'Render', 'YouTube', 'TikTok'];
   const cur = [1, 2, 3, 4, 5].find(i => st[i] === 'act') || 5;
-  const nextTxt = !ok && !rend ? 'Metni ve Türkçe anlamını oku, sonra onay kutusunu işaretle.' : (!rend ? 'Render et: gerçek Aura sesiyle video üretilir (1–3 dk).' : (!done ? 'Videoyu izle; beğendiysen YouTube’da yayınla.' : 'YouTube’da yayında. Şimdi TikTok ve Reels’e yükle.'));
+  const nextTxt = rend && !ok && !done ? 'Dikkat: otomatik kontrol uyarı verdi (2. adım). Yayın için iki onay kutusunu bilinçli işaretle ya da taslağı sil.' : !ok && !rend ? 'Metni ve Türkçe anlamını oku, sonra onay kutusunu işaretle.' : (!rend ? 'Render et: gerçek Aura sesiyle video üretilir (1–3 dk).' : (!done ? 'Videoyu izle; beğendiysen YouTube’da yayınla.' : 'YouTube’da yayında. Şimdi TikTok ve Reels’e yükle.'));
   // üst: ilerleme çubuğu + sıradaki adım
   let h = '<div class="dp-card" style="padding:14px 16px"><div class="dp-row" style="justify-content:space-between"><div><b style="font-size:18px">' + esc(d.title) + '</b> ' + dpPillOf(d) + (done ? '' : ' <button class="dp-btn" style="padding:2px 9px;font-size:11px" onclick="dpDel(&#39;' + d.id + '&#39;)">Taslağı sil</button>') + '</div>' + (d.preflight ? '<span class="dp-badge" title="Kurallara uyum özeti; izlenme tahmini değildir">Kural uyumu ' + d.preflight.score + '/' + d.preflight.of + ' · ~' + (d.preflight.est_seconds || '?') + ' sn</span>' : '') + '</div>' +
     '<div class="dp-prog">' + names.map((nm, i) => { const k = i + 1; return '<div class="dp-pg ' + st[k] + (k === cur ? ' cur' : '') + '"><span>' + (st[k] === 'done' ? '✓' : k) + '</span>' + nm + '</div>'; }).join('<div class="dp-pl"></div>') + '</div>' +
@@ -2089,11 +2091,11 @@ function dpDraw(){
     (en.length !== tr.length ? '<div class="sub" style="color:#f85149">Dikkat: EN ' + en.length + ' / TR ' + tr.length + ' cümle.</div>' : '') + (d.preflight ? '<div style="margin-top:8px">' + preHtml(d.preflight) + '</div>' : '') + (d.rationale ? '<div class="sub" style="margin-top:8px"><b>Neden bu konu:</b> ' + esc(String(d.rationale).slice(0, 400)) + '</div>' : ''), !(ok || rend));
   // 2 Onay (yayin oncesi kontrol listesi)
   h += dpStep(d, 2, 'Onay ve kontrol listesi', st[2], ok || rend ? '✓ onaylandı' : 'onay bekliyor',
-    '<label class="dp-row" style="cursor:pointer;font-size:14px;margin-bottom:6px"><input type="checkbox" ' + (ok || rend ? 'checked ' : (chk.a ? 'checked ' : '')) + (rend ? 'disabled ' : '') + 'onchange="dpChk(&#39;' + d.id + '&#39;,&#39;a&#39;,this.checked)"> <span>Türkçe anlamını okudum, metni onaylıyorum.</span></label>' +
-    '<label class="dp-row" style="cursor:pointer;font-size:14px;margin-bottom:8px"><input type="checkbox" ' + (ok || rend ? 'checked ' : (chk.b ? 'checked ' : '')) + (rend ? 'disabled ' : '') + 'onchange="dpChk(&#39;' + d.id + '&#39;,&#39;b&#39;,this.checked)"> <span>Videodaki her sayı ve iddianın kaynağı “Neden bu konu” notunda var.</span></label>' +
+    '<label class="dp-row" style="cursor:pointer;font-size:14px;margin-bottom:6px"><input type="checkbox" ' + (ok || chk.a ? 'checked ' : '') + (rend && !warn ? 'disabled ' : '') + 'onchange="dpChk(&#39;' + d.id + '&#39;,&#39;a&#39;,this.checked)"> <span>Türkçe anlamını okudum, metni onaylıyorum.</span></label>' +
+    '<label class="dp-row" style="cursor:pointer;font-size:14px;margin-bottom:8px"><input type="checkbox" ' + (ok || chk.b ? 'checked ' : '') + (rend && !warn ? 'disabled ' : '') + 'onchange="dpChk(&#39;' + d.id + '&#39;,&#39;b&#39;,this.checked)"> <span>Videodaki her sayı ve iddianın kaynağı “Neden bu konu” notunda var.</span></label>' +
     '<div class="sub" style="margin:0"><span style="color:' + (footOk ? '#3fb950' : '#f85149') + '">' + (footOk ? '✓' : '⚠') + '</span> ' + (footOk ? 'Yapay zekâ / “gerçek görüntü değil” ibaresi var (otomatik kontrol).' : 'Videoda ya da açıklamada “not real footage” ibaresi yok!') + '</div>' +
     '<div class="sub" style="margin:2px 0 0"><span style="color:' + (promMatch ? '#f0c24b' : '#3fb950') + '">' + (promMatch ? '⚠' : '✓') + '</span> ' + (promMatch ? 'Gelecek davranış vaadi olabilir: “' + esc(promMatch[0]) + '”. Her seferinde tutabilecek misin? Tutamayacaksan çıkar.' : 'Gelecek davranış vaadi bulunmadı (otomatik kontrol).') + '</div>' +
-    '<div class="sub" style="margin:6px 0 0">İki kutu işaretlenmeden render ve yayın düğmeleri kapalı kalır.</div>', !(ok || rend));
+    '<div class="sub" style="margin:6px 0 0">' + (warn ? 'Uyarı var: iki kutuyu bilinçli işaretlemeden yayın düğmesi açılmaz.' : 'İki kutu işaretlenmeden render ve yayın düğmeleri kapalı kalır.') + '</div>', !ok);
   // 3 Render
   h += dpStep(d, 3, 'Render ve izle', st[3], rend ? 'hazır' : (ok ? 'bekliyor' : 'önce onay'),
     '<div class="dp-row">' + (done ? '' : '<button class="dp-btn pri" ' + (ok && !DP.busy ? '' : 'disabled ') + 'onclick="dpRender(&#39;' + d.id + '&#39;)">' + (d.status === 'render edildi' ? 'Yeniden render et' : 'Sadece render et') + '</button>') + '<span class="sub" id="dp_rmsg" style="margin:0">' + (rend ? 'Render hazır.' : 'Gerçek Aura sesiyle 1–3 dk sürer.') + '</span></div>' +
