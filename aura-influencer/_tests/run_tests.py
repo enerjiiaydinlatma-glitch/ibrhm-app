@@ -205,6 +205,14 @@ def main():
             check(f"Ajan Ofisi birim testleri ({jr['total']} kontrol)", not jr["bad"], str(jr["bad"])[:300])
         except Exception as ex:
             check("Ajan Ofisi birim testleri", False, (oq.stderr[-400:] + oq.stdout[-300:]) or repr(ex))
+    if os.path.exists(os.path.join(ROOT, "_tests", "nowin_unit.py")):
+        shutil.copy2(os.path.join(ROOT, "_tests", "nowin_unit.py"), os.path.join(work, "_nowin_unit.py"))
+        nq = subprocess.run([sys.executable, "_nowin_unit.py"], cwd=work, capture_output=True, text=True, timeout=60, env=dict(os.environ, AURA_NO_OPEN="1"))
+        try:
+            jr = json.loads(nq.stdout.strip().splitlines()[-1])
+            check(f"Pencere acmama (nowin) birim testleri ({jr['total']} kontrol)", not jr["bad"], str(jr["bad"])[:300])
+        except Exception as ex:
+            check("Pencere acmama (nowin) birim testleri", False, (nq.stderr[-400:] + nq.stdout[-300:]) or repr(ex))
     if os.path.exists(os.path.join(ROOT, "_tests", "series_unit.py")):
         shutil.copy2(os.path.join(ROOT, "_tests", "series_unit.py"), os.path.join(work, "_series_unit.py"))
         su = subprocess.run([sys.executable, "_series_unit.py"], cwd=work, capture_output=True, text=True, timeout=300, env=dict(os.environ, AURA_NO_OPEN="1"))

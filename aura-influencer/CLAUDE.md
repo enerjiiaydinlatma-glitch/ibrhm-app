@@ -1801,3 +1801,7 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 - "Yönetmen önerisinden taslak hazırlat" Üretim sekmesine geçip asistanı çalıştırır.
 - Açık sorun: operatörün PC'sinde "Aura Guncelle" güncellemeyi uygulamıyor; çıktısı istendi (neden bilinmiyor, tahmin yok). Eski çıktıları SİLMEK için önce liste gösterilecek (kural).
 - Testler: office_unit 21/21, daily_unit 6/6 (sekme sırası kontrolü yeni sıraya uyarlandı). office_unit'te "ikinci başlatma reddedilir" kontrolü bir kez yarış durumuyla düştü (sahte hızlı ajanlar), tekrar geçti → hafif kararsız test.
+
+### 2026-11-29 — Terminal pencereleri açılıp kapanıyordu (operatör: "terminal açılıp kapanıp duruyor") → `_studio/nowin.py`
+- Olası kaynak (kodda doğrulandı, PC'de canlı doğrulanmadı): Windows'ta `subprocess` çağrıları (tailscale durumu, video işçi süreçleri, bazı ffmpeg çağrıları) CREATE_NO_WINDOW bayrağı olmadan konsol penceresi açıyordu. `nowin.py` Popen'a varsayılan bayrağı ekler (DETACHED_PROCESS'e dokunmaz; Linux'ta etkisiz); `aura_studio.py` ve `make_video_v2.py` en başta import eder. Test: `_tests/nowin_unit.py` (3).
+- Operatör sorun anında her şeyi elle kapattı (durdurma komutu çalıştırılamadı); neyin pencere açtığının komut satırı çıktısı alınamadı. Güncelleme sonrası devam ederse `Get-CimInstance Win32_Process` çıktısı istenecek.

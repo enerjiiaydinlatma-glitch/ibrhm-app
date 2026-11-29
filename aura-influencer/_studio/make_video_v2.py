@@ -23,6 +23,10 @@ import math
 import os
 import re
 import subprocess
+try:
+    import nowin  # noqa: F401  (Windows: alt surecler pencere acmasin)
+except Exception:
+    pass
 import sys
 import wave
 

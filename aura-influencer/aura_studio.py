@@ -25,6 +25,11 @@ import shutil
 import socket
 import subprocess
 import sys
+try:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_studio"))
+    import nowin  # noqa: F401  (Windows: alt surecler pencere acmasin)
+except Exception:
+    pass
 import time
 import uuid
 import threading
