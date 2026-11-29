@@ -1805,3 +1805,8 @@ Okuma: roast/öz-ironi YouTube'da TUTMAYI belirgin artırdı (%61,2 vs önceki %
 ### 2026-11-29 — Terminal pencereleri açılıp kapanıyordu (operatör: "terminal açılıp kapanıp duruyor") → `_studio/nowin.py`
 - Olası kaynak (kodda doğrulandı, PC'de canlı doğrulanmadı): Windows'ta `subprocess` çağrıları (tailscale durumu, video işçi süreçleri, bazı ffmpeg çağrıları) CREATE_NO_WINDOW bayrağı olmadan konsol penceresi açıyordu. `nowin.py` Popen'a varsayılan bayrağı ekler (DETACHED_PROCESS'e dokunmaz; Linux'ta etkisiz); `aura_studio.py` ve `make_video_v2.py` en başta import eder. Test: `_tests/nowin_unit.py` (3).
 - Operatör sorun anında her şeyi elle kapattı (durdurma komutu çalıştırılamadı); neyin pencere açtığının komut satırı çıktısı alınamadı. Güncelleme sonrası devam ederse `Get-CimInstance Win32_Process` çıktısı istenecek.
+
+### 2026-11-29 — Ekran titremesi (operatör ekran görüntüsü + güncelleme çıktısı: güncelleme ÇALIŞTI, a24a358)
+- Sebep (kendi hatam): asistan kutusunu Üretim sekmesinin üstüne taşırken sohbet `dpDraw` içinde her yenilemede silinip yeniden kuruluyordu; sohbet geçmişinde "TASLAK KAYDEDILDI" satırı varsa bu satır her yeniden oynatmada `dpLoad` → `dpDraw` → yeniden kurma döngüsü tetikliyordu (≈1,5 sn'de bir titreme).
+- Düzeltme: sohbet kalıcı `#dp_chat` kabında bir kez kurulur (`dpChatEnsure`), yeniden çizilmez; ilk geçmiş oynatmasında dpLoad tetiklenmez. Doğrulama: Chromium'da sohbet+taslak alanı 6 sn'de 0 yeniden çizim (`_tests/flicker_check.py`, elle çalıştırılır).
+- Ayrıca: asistan aynı taslağı ("Eye of the Sahara: Dome or Atlantis") 4 kez kaydetmiş görünüyor (kopya taslaklar) → operatör "Eskileri temizle"/"Taslağı sil" ile gereksizleri silsin; yeni set (richat) hazır olmadan render önerilmedi.

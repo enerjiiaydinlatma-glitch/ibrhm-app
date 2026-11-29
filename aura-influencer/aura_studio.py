@@ -1464,6 +1464,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 <div class="dp-head"><div><div class="dp-kicker">AURA TOUR · STÜDYO</div><h1 class="dp-h1">Günlük Üretim</h1><div class="sub" style="margin:2px 0 0" id="dp_stamp">yukleniyor...</div></div>
 <div class="dp-row"><button class="dp-btn pri" id="dp_office" onclick="showTab(&#39;agents&#39;);agLoadRoles();ofPoll()">&#129517; Ajanlar / konu kararı</button><button class="dp-btn" id="dp_scan" onclick="dpScan(this)">&#128270; Sistemi tara</button><button class="dp-btn pri" onclick="var a=document.getElementById(&#39;dpa_log&#39;);if(a){a.scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;center&#39;});document.getElementById(&#39;dpa_in&#39;).focus();}">&#128172; Asistana sor</button><button class="dp-btn" id="dp_pkg" onclick="dpPackages(this)">&#128230; Hazır Paketleri Yükle</button><button class="dp-btn" onclick="dpLoad()">&#8635; Yenile</button></div></div>
 <div id="dp_scanout"></div>
+<div id="dp_chat"></div>
 <div class="dp-grid"><div class="dp-list" id="dp_list"></div><div class="dp-main" id="dp_main"></div></div>
 </div>
 <div id="view-measure" class="view" style="padding:16px;overflow-y:auto;flex-direction:column;gap:14px;background:#0b0f17">
@@ -2125,7 +2126,12 @@ function dpPinned(d){
   const last = ss[ss.length - 1] || '';
   return (q.length ? q[q.length - 1] : '') + (last.toLowerCase().indexOf('one word') >= 0 ? ' ' + last : '');
 }
+function dpChatEnsure(){
+  const c = document.getElementById('dp_chat');
+  if(c && !document.getElementById('dpa_log')){ c.innerHTML = dpChatHtml(null); dpaInit(); }
+}
 async function dpLoad(){
+  dpChatEnsure();
   try {
     const rs = await Promise.all([fetch('/api/growth/state').then(r => r.json()), fetch('/api/daily').then(r => r.json())]);
     const g = rs[0]; DP.daily = rs[1];
@@ -2168,7 +2174,7 @@ function dpDraw(){
   }
   const d = dpCur();
   const box = document.getElementById('dp_main');
-  if(!d){ box.innerHTML = dpChatHtml(null); dpaInit(); return; }
+  if(!d){ box.innerHTML = '<div class="dp-card sub">Henüz taslak yok. Yukarıdaki asistana “sıradaki paketi hazırla” yazabilir ya da Hazır Paketleri Yükle’ye basabilirsin.</div>'; return; }
   const info = dpInfo(d);
   const done = d.status === 'yayinlandi', rend = d.status === 'render edildi' || done;
   const chk = DP.chk[d.id] || {};
@@ -2217,11 +2223,7 @@ function dpDraw(){
     '<div class="sub" style="margin:0 0 4px">2) Açıklama</div><div class="dp-code" id="dp_c2">' + esc(d.tiktok_description || DP.pack[d.id] || d.description || '') + '</div><div class="dp-row" style="margin:4px 0 8px"><button class="dp-btn" onclick="dpCopy(&#39;dp_c2&#39;,this)">Kopyala</button></div>' +
     '<div class="sub" style="margin:0 0 4px">3) Sabit yorum</div><div class="dp-code" id="dp_c3">' + esc(dpPinned(d)) + '</div><div class="dp-row" style="margin:4px 0"><button class="dp-btn" onclick="dpCopy(&#39;dp_c3&#39;,this)">Kopyala</button></div>' +
     '<div class="sub" style="margin:6px 0 0">“AI ile üretildi” etiketini aç. İlk saatte gelen her yoruma cevap ver. Takip ya da canlı yayın gibi yapay etkileşim yapma.</div>', done);
-  const keepTxt = (document.getElementById('dpa_in') || {}).value || '';
-  h = dpChatHtml(d) + h;
   box.innerHTML = h;
-  dpaInit();
-  const kin = document.getElementById('dpa_in'); if(kin && keepTxt) kin.value = keepTxt;
   if(done && !d.tiktok_description && !DP.pack[d.id] && info.video){ fetch('/api/tiktok_pack?video=' + encodeURIComponent(info.video)).then(r => r.json()).then(j => { if(j.ok && j.description){ DP.pack[d.id] = j.description; const el = document.getElementById('dp_c2'); if(el) el.textContent = j.description; } }).catch(() => {}); }
 }
 const DPQ = [
@@ -2243,7 +2245,7 @@ function dpChatHtml(d){
     '<div id="dpa_img" class="sub" style="display:none;margin:0 0 4px"></div>' +
     '<textarea id="dpa_in" rows="3" placeholder="Örn: yarın için Petra paketi hazırla / bu ekran görüntüsünü analiz et (Ctrl+V ile yapıştır) / son 7 günü yorumla" style="width:100%;box-sizing:border-box;background:#0a0e17;color:#e6edf3;border:1px solid var(--dp-line);border-radius:10px;padding:9px;font-family:inherit;font-size:13px"></textarea>' +
     '<div class="dp-row" style="margin-top:6px"><select id="dpc_mode" class="dp-btn" style="padding:8px"><option value="scan">Konsey: TÜM SİSTEM TARAMASI (görselli)</option><option value="system">Konsey: SİSTEM ANALİZİ</option><option value="ideas">Konsey: fikir</option><option value="redteam">Konsey: kırmızı takım (seçili taslak)</option><option value="react">Konsey: trend (kaynaklı)</option></select><button class="dp-btn" id="dpc_btn" onclick="dpcAsk()">&#129504; Konsey’e sor</button></div><div id="dpc_out"></div>' +
-    '<div class="dp-row" style="margin-top:6px"><button class="dp-btn pri" id="dpa_send" onclick="dpaSend()">Gönder</button><label class="dp-btn" style="cursor:pointer">&#128247; Görsel<input type="file" accept="image/*" style="display:none" onchange="dpaImg(this.files[0]);this.value=&#39;&#39;"></label>' + (d ? '<label class="sub dp-row" style="margin:0;cursor:pointer"><input type="checkbox" id="dpa_ctx"> seçili taslağı bağlama ekle</label>' : '') + '<span class="sub" id="dpa_msg" style="margin:0"></span></div></div>';
+    '<div class="dp-row" style="margin-top:6px"><button class="dp-btn pri" id="dpa_send" onclick="dpaSend()">Gönder</button><label class="dp-btn" style="cursor:pointer">&#128247; Görsel<input type="file" accept="image/*" style="display:none" onchange="dpaImg(this.files[0]);this.value=&#39;&#39;"></label>' + '<label class="sub dp-row" style="margin:0;cursor:pointer"><input type="checkbox" id="dpa_ctx"> seçili taslağı bağlama ekle</label>' + '<span class="sub" id="dpa_msg" style="margin:0"></span></div></div>';
 }
 // ---- Studio Asistani (Uretim sekmesi icinde; ayni ajan, ayni konusma) ----
 let DPA = {last: 0, run: false, needpin: false, img: null, init: false, shown: 0};
@@ -2264,11 +2266,12 @@ async function dpaTick(){
     if(DPA.needpin) return;
     const j = await codeApi('/api/agent/poll?since=' + DPA.last, undefined, false, true);
     if(!j.ok){ const m = document.getElementById('dpa_msg'); if(m) m.textContent = j.error || ''; if(j.pin){ DPA.needpin = true; const pb = document.getElementById('dpa_pin'); if(pb) pb.style.display = 'block'; } return; }
+    const firstBatch = (DPA.last === 0);
     j.events.forEach(dpaAdd);
     DPA.last = Math.max(DPA.last, j.last || 0); DPA.run = j.running;
     const st = document.getElementById('dpa_state'); if(st){ st.textContent = j.running ? 'çalışıyor...' : 'hazır'; st.className = 'dp-pill ' + (j.running ? 'r' : 'y'); }
     const sb = document.getElementById('dpa_send'); if(sb) sb.disabled = j.running;
-    if(j.events.some(e => e.t === 'result' && String(e.txt).indexOf('TASLAK KAYDEDILDI') >= 0)) dpLoad();
+    if(!firstBatch && j.events.some(e => e.t === 'result' && String(e.txt).indexOf('TASLAK KAYDEDILDI') >= 0)) dpLoad();
   } catch(e) {}
 }
 function dpaInit(){
