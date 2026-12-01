@@ -1,0 +1,55 @@
+{
+ "title": "Inside Gobekli Tepe: Temple or Not?",
+ "format": "other",
+ "rationale": "Aura Tour #10 (2026-12-01). Secim: aranan, gercek yer; Tour biçimi diger konulardan ~3 kat iyi (medyan 93 vs 27,5, n kucuk); gobekli 3B seti PC'de hazir; klasik Gobekli videosu 3B degil dalga formu ciktigi icin bu, 3B surum. Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): Britannica ve History Hit: alan Stonehenge'den ~6.000 yil eski; Live Science ve Britannica: ~11.000 yillik; Skeptoid dahil: tarih yapilarin kendisinden dogrudan degil, kaynaklar 'yaklasik' diyor (metinde 'about'). Tartisma: kazi yoneticisi (Schmidt) tapinak/ritueli savundu, yerlesim izi (ocak, kul cukuru, ev) bulamadi; Banning (Current Anthropology 2011): yapilar buyuk evler olabilir; Banning 2022 incelemesi: Schmidt hic karsi yayin yapmadan oldu, tartisma acik. Kullanilmayan: sutun agirligi (10-60 ton, kaynaklar celisik), sutun yuksekligi (3,5-5,5 m / populer '18 ft' celisik), UNESCO 2018 (aramada dogrulanamadi), hayvan kabartmalari (bu turda dogrulanmadi), kisi adlari (video suresi). Oy sorusu gercek bilimsel tartisma (tapinak vs ev); yanit hatasi yok. Gorsel: gobekli seti, ilk karede genis plan + buyuk '6,000'. Operator onayi gerekir.",
+ "en_script": "About six thousand years older than Stonehenge. Come inside with me. I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: the site itself. Tall T-shaped pillars, about eleven thousand years old. Stop two: the big question. Its excavator saw a temple. Others see big houses. Nobody has settled it. Send this to someone curious. Temple, or houses? Comment A or B.",
+ "tr_script": "Stonehenge'den yaklaşık altı bin yıl daha eski. Benimle içeri gel. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Birinci durak: alanın kendisi. Yaklaşık on bir bin yıllık, uzun T biçimli sütunlar. İkinci durak: büyük soru. Kazıyı yöneten bir tapınak gördü. Başkaları büyük evler görüyor. Bunu kimse kesinleştirmedi. Bunu meraklı birine gönder. Tapınak mı, evler mi? A ya da B yaz.",
+ "description": "Gobekli Tepe, Turkey: about 6,000 years older than Stonehenge. Come inside the site with me: the tall T-shaped pillars, about eleven thousand years old, and the big question. Its excavator saw a temple; others see big houses. Nobody has settled it. Send this to someone curious. Temple, or houses? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #GobekliTepe #Turkey #AncientMysteries #Archaeology #AuraAI",
+ "tiktok_description": "Gobekli Tepe Turkey: about 6,000 years older than Stonehenge. Come inside the site with me: the tall T-shaped pillars and the big question. Temple or houses? Comment A (temple) or B (houses). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #GobekliTepe #Turkey #AncientMysteries #Archaeology #AuraAI",
+ "tags": "AuraAI,AuraTour,GobekliTepe,Turkey,Archaeology",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "gobekli",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 10 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "6,000",
+   "label": "years older than Stonehenge",
+   "pill": "GOBEKLI",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "3": "STOP 1  -  THE SITE",
+   "5": "STOP 2  -  THE QUESTION",
+   "9": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "curious",
+   "2": "neutral",
+   "3": "curious",
+   "4": "surprised",
+   "5": "curious",
+   "6": "curious",
+   "7": "curious",
+   "8": "neutral",
+   "9": "happy",
+   "10": "curious",
+   "11": "happy"
+  },
+  "cards": {},
+  "vote": {
+   "a": "Temple",
+   "b": "Houses",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}
