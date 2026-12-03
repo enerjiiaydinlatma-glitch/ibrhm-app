@@ -1,0 +1,55 @@
+{
+ "title": "Inside Kola Borehole: Heat or Life?",
+ "format": "other",
+ "rationale": "Aura Tour #12 (2026-12-04, hedef yayin ~14:00 TSI: saat testi). Secim: 3 Ara 18:28 Ajan Ofisi Yonetmen karari (Kola Superdeep Borehole, GREEN). SET DEGISIKLIGI: Yonetmen derinkuyu onerdi ama o set kanalda en cok kullanilan (3 video); mavi-celik tup 'vault' seti hem yeni hem kuyu/saft goruntusune yakin secildi. Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): Wikipedia, EarthDate, Atlas Obscura, Simple Wikipedia: SG-3 1989'da 12.262 m (bir kaynak 12.261); taban sicakligi ~180 C, beklenen ~100 C; Atlas Obscura/Daily Kos/Wikipedia/Snopes: ~6 km (6-7 km kaynaga gore) derinlikte ~2 milyar yillik, 24 tur plankton mikrofosili; Wikipedia/Scientific American/Nautilus: delik capi ~23 cm (9 inc). Kullanilmayan: 'en derin delik' iddiasi (kaynaklar yatay kuyularla karistirabilir, metinde 'over twelve kilometers deep'), 'Sounds from hell' (cikarma, hoax), 'sivi su' (aramada dogrulanamadi), hidrojen cikisi (dogrulandi ama sure), 1992/1994 durdurma tarihleri (kaynaklar celisik), 24 tur sayisi (sure), Snopes: mikrofosil icin tiklama tuzagi iddialarina dikkat. Oy sorusu tercih ('Hangisi daha cilgin?'): yanit hatasi yok. Operator onayi gerekir.",
+ "en_script": "Over twelve kilometers deep, but only nine inches wide. Come inside with me. I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: the heat. The bottom hit about 180 degrees Celsius. That's far hotter than expected. Stop two: ancient life. Plankton fossils were found about six kilometers down. About two billion years old. Send this to someone curious. Which is wilder? Comment A or B.",
+ "tr_script": "On iki kilometreden derin, ama yalnızca dokuz inç genişliğinde. Benimle içeri gel. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Birinci durak: sıcaklık. Dip yaklaşık 180 derece Celsius'a ulaştı. Beklenenden çok daha sıcaktı. İkinci durak: eski yaşam. Yaklaşık altı kilometre derinde plankton fosilleri bulundu. Yaklaşık iki milyar yıllık. Bunu meraklı birine gönder. Hangisi daha çılgın? A ya da B yaz.",
+ "description": "Kola Superdeep Borehole, Russia: over twelve kilometers deep, but only nine inches wide. Come inside with me: the heat at the bottom, about 180 degrees Celsius and far hotter than expected, and plankton fossils found about six kilometers down, about two billion years old. Send this to someone curious. Which is wilder? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #KolaBorehole #DeepestHole #Science #Mystery #AuraAI",
+ "tiktok_description": "Kola Superdeep Borehole Russia: over twelve kilometers deep, but only nine inches wide. Come inside with me: the heat at the bottom and ancient plankton fossils. Comment A (the heat) or B (the fossils). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #KolaBorehole #DeepestHole #Science #Mystery #AuraAI",
+ "tags": "AuraAI,AuraTour,KolaBorehole,Science,Mystery",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "vault",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 12 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "12 KM+",
+   "label": "deep, 9 inches wide",
+   "pill": "KOLA",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "3": "STOP 1  -  THE HEAT",
+   "6": "STOP 2  -  ANCIENT LIFE",
+   "9": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "curious",
+   "2": "neutral",
+   "3": "curious",
+   "4": "surprised",
+   "5": "surprised",
+   "6": "curious",
+   "7": "surprised",
+   "8": "surprised",
+   "9": "happy",
+   "10": "curious",
+   "11": "happy"
+  },
+  "cards": {},
+  "vote": {
+   "a": "The heat",
+   "b": "The fossils",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}
