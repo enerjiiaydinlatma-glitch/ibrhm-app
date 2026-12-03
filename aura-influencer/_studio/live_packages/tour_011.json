@@ -1,0 +1,54 @@
+{
+ "title": "Inside Blood Falls: Red or Alive?",
+ "format": "other",
+ "rationale": "Aura Tour #11 (2026-12-03). Secim: 2 Ara 18:33 Ajan Ofisi Yonetmen karari (Blood Falls, GREEN, aranan yer); ice seti hazir (Lake Vostok'ta kullanildi, kadraj farkli olmali); sentetik-cikarim yok, sadece kaynakli olgular. Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): Wikipedia/Antarctic Sun/Harvard Gazette/NASA Astrobiology/NatGeo: Blood Falls Taylor Buzulu'ndan (McMurdo Dry Valleys) cikan demirli tuzlu su; demir havayla oksitlenince kirmizi; Schrag ve ark. Science 2009: tuzlu su en az ~1,5 milyon yildir izole (kaynaklar 1,5-2 My); Mikucki ve ark. Science 2009: karanlik, neredeyse oksijensiz ortamda demir ve kukurt bilesikleriyle enerji ureten mikroplar; tuzlu su muhtemelen eski deniz suyu. Kullanilmayan: '400 m buz' (kaynaklar celisik: buz kalinligi mi, golun derinligi mi), kesif tarihi/kisi adi (1911 Griffith Taylor vs JSTOR 1962 celiskili), '17 mikrop turu' (tek kaynak), tuzluluk karsilastirmasi ve 'oksijen yok' kesin ifadesi (aramada dogrulanamadi), 'Europa/Mars analogu' (bu turda aranmadi). Oy sorusu tercih ('Hangisi daha tuhaf?'): yanit hatasi yok. Operator onayi gerekir.",
+ "en_script": "Sealed off for over a million years. Come inside with me. I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: the red brine. Iron in the water turns red in the air. Stop two: the hidden life. Microbes live in that dark, salty water. They use iron and sulfur for energy. Send this to someone curious. Which is stranger? Comment A or B.",
+ "tr_script": "Bir milyon yıldan uzun süre mühürlenmiş. Benimle içeri gel. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Birinci durak: kırmızı tuzlu su. Sudaki demir havayla temas edince kırmızıya döner. İkinci durak: gizli yaşam. Mikroplar o karanlık, tuzlu suda yaşıyor. Enerji için demir ve kükürt kullanıyorlar. Bunu meraklı birine gönder. Hangisi daha tuhaf? A ya da B yaz.",
+ "description": "Blood Falls, Antarctica: a red brine flowing from Taylor Glacier, sealed off for over a million years. Come inside with me: the iron in the water turns red in the air, and microbes live in the dark, salty water, using iron and sulfur for energy. Send this to someone curious. Which is stranger? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #BloodFalls #Antarctica #Science #Mystery #AuraAI",
+ "tiktok_description": "Blood Falls Antarctica: red brine from Taylor Glacier, sealed off for over a million years. Come inside with me: iron turns the water red in the air, and microbes live in the dark, salty water. Comment A (red water) or B (microbes). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #BloodFalls #Antarctica #Science #Mystery #AuraAI",
+ "tags": "AuraAI,AuraTour,BloodFalls,Antarctica,Science",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "ice",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 11 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "1M+",
+   "label": "years sealed off",
+   "pill": "ANTARCTICA",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "3": "STOP 1  -  THE RED BRINE",
+   "5": "STOP 2  -  THE HIDDEN LIFE",
+   "8": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "curious",
+   "2": "neutral",
+   "3": "curious",
+   "4": "surprised",
+   "5": "curious",
+   "6": "surprised",
+   "7": "neutral",
+   "8": "happy",
+   "9": "curious",
+   "10": "happy"
+  },
+  "cards": {},
+  "vote": {
+   "a": "Red water",
+   "b": "Microbes",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}
