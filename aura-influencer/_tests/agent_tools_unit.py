@@ -50,6 +50,18 @@ _le = open(os.path.join(_d, "local_edits.txt"), encoding="utf-8").read().splitli
 ck("asistanin duzenledigi dosya local_edits.txt'ye TEK kez yazilir", _le == [os.path.normpath(os.path.join(_d, "aura_studio.py"))], _le)
 _bat = open("Aura.bat", "rb").read().decode("utf-8")
 ck("Aura.bat (guncelle) local_edits.txt'yi robocopy /XF'e verir + CRLF", "!XFLOCAL!" in _bat and "local_edits.txt" in _bat and _bat.count("\r\n") == _bat.count("\n"), _bat[:80])
+# yanit uzunluk sinirinda kesilen arac cagrisi CALISTIRILMAZ (eksik arguman = 'eksik alan' hatasi dongusu)
+import agent as _ag
+calls = []
+_ag.TOOL_FUNCS["list_drafts"] = lambda a: calls.append("ran") or "ok"
+resp_seq = [{"content": [{"type": "tool_use", "id": "t1", "name": "list_drafts", "input": {}}], "stop_reason": "max_tokens"},
+            {"content": [{"type": "text", "text": "tamam"}], "stop_reason": "end_turn"}]
+_ag.D["llm"] = lambda msgs, system, tools: resp_seq.pop(0)
+_ag.D["context"] = lambda: ""
+_ag.STATE["messages"] = []; _ag.STATE["events"] = []; _ag.STATE["running"] = False
+_ag.run_turn("x")
+_res = [e for e in _ag.STATE["events"] if e.get("t") == "result"]
+ck("max_tokens ile kesilen arac cagrisi calistirilmaz, model'e HATA doner", not calls and _res and "kesildi" in _res[0]["txt"], _res)
 bad = [n for n, ok, d in res if not ok]
 for n, ok, d in res: print(("OK  " if ok else "FAIL"), n, "" if ok else d)
 print(json.dumps({"total": len(res), "bad": bad}))

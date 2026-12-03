@@ -78,7 +78,7 @@ CALISMA KURALLARI
 - Python dosyasini degistirdikten sonra (basit metin/dokuman degilse) run_tests ile dogrula (quick=true). Basarisizsa dur, sebebi acikla, duzelt; asla "gecti" deme eger gecmediyse.
 - Degisiklikler otomatik yedeklenir; operator "geri al" diyebilir. Panel kodu degistiyse operatore "Paneli yeniden baslat" gerektigini soyle (sen baslatamazsin).
 - Duzenledigin her dosya _studio/local_edits.txt'ye yazilir: 'Aura Guncelle' o dosyalari GitHub surumuyle EZMEZ (yerel surum kazanir). Buyuk degisiklikten sonra operatore bunu ve 'Paneli yeniden baslat' gerektigini soyle. Sistem gelistirme isteklerinde once kucuk, test edilebilir bir adim yap; buyuk yeniden yazim onerisinde operatore uyar (bu sohbet Claude Code kadar guclu degil).
-- Cevaplar kisa, net, Turkce. Kod parcalarini uzun uzun yapistirma; ne degistirdigini 2-5 maddeyle ozetle.
+- create_draft cagrisindan ONCE uzun aciklama yazma: arac argumanlari uzundur, yanit siniri asilirsa arguman dusebilir (hata 'eksik alan'). Hata alirsan ayni cagriyi kucultup bir kez daha dene; 3 basarisiz denemeden sonra DUR ve operatore sebebi soyle (16 turu bosa harcama).\n- Cevaplar kisa, net, Turkce. Kod parcalarini uzun uzun yapistirma; ne degistirdigini 2-5 maddeyle ozetle.
 - Buyume/strateji sorularinda get_data ile GERCEK sayilari al; veride olmayan metrik uydurma (CTR, gelir...). Orneklem cok kucuk: sonuclari hipotez olarak sun.
 
 PROJE KURALLARI (asla esnetme)
@@ -343,7 +343,7 @@ def llm(messages, system, tools):
     if D.get("llm"):
         return D["llm"](messages, system, tools)
     import httpx
-    body = {"model": os.getenv("COUNCIL_ANTHROPIC_MODEL", "claude-sonnet-5"), "max_tokens": 4096, "system": system,
+    body = {"model": os.getenv("COUNCIL_ANTHROPIC_MODEL", "claude-sonnet-5"), "max_tokens": 8192, "system": system,
             "messages": messages, "tools": tools, "thinking": {"type": "disabled"}}
     last = None
     for attempt in range(3):
@@ -425,9 +425,15 @@ def run_turn(text, image_b64=None, image_mime=None):
                     emit("error", "Yanit uzunluk sinirinda kesildi; 'devam et' yazabilirsin.")
                 break
             results = []
+            truncated = resp.get("stop_reason") == "max_tokens"
             for tu in uses:
                 emit("tool", tu["name"] + " " + summarize_call(tu["name"], tu.get("input")))
-                out = exec_tool(tu["name"], tu.get("input"))
+                if truncated:
+                    # Yanit uzunluk sinirinda kesildi: arac argumanlari EKSIK olabilir (or. tr_script dusmus). Eksik argumanla CALISTIRMA.
+                    out = ("HATA: yanit uzunluk sinirinda kesildi; arac argumanlari eksik olabilir, calistirilmadi. "
+                           "Onceki metni kisalt (uzun aciklama yazma), video_spec'i sade tut ve araci TEK seferde tekrar cagir.")
+                else:
+                    out = exec_tool(tu["name"], tu.get("input"))
                 emit("result", _clip(out, 1500), tool=tu["name"], ok=not out.startswith(("HATA", "YAZILMADI", "OLUSTURULMADI", "ARAC HATASI")))
                 results.append({"type": "tool_result", "tool_use_id": tu["id"], "content": out})
             STATE["messages"].append({"role": "user", "content": results})
