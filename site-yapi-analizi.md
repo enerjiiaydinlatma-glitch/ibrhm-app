@@ -42,3 +42,10 @@ Kaynak: Shopify yönetim verisi (menüler, sayfalar, koleksiyonlar, temalar). Ca
 
 ## Doğrulanmadı
 Canlı sayfa hızı, mobil görünüm, JSON-LD şeması, canonical, sohbet modülü hatası. Bunun için sayfayı tarayıcıda açıp ekran görüntüsü ya da Search Console verisi lazım.
+
+## Uygulananlar (4 Aralık 2026)
+- "Footer Menü": İLETİŞİM bağlantısı /pages/iletisim → /pages/contact.
+- "Altbilgi menüsü": yayında olmayan "Gizlilik tercihleriniz" yerine Gizlilik Politikası bağlandı.
+- "Footer - Yasal": Gizlilik Politikası, İade ve İptal Politikası, Teslimat Politikası eklendi.
+- Düzeltme: iki KVKK sayfası kopya değil; biri "Politika", diğeri "Aydınlatma Metni". Tek menüde ikisi de bulunmalı (şu an "Aydınlatma Metni" menüde yok, eklenmeli).
+- Yasal sayfaların içeriği (adres, e-posta, 1 yıl garanti, 2 iş günü kargo, 1.000 TL/149 TL) tutarlı bulundu. Gizlilik Politikası Nisan 2026 tarihli Shopify şablonu.
