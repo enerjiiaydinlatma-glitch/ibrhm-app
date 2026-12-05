@@ -1,0 +1,54 @@
+{
+ "title": "Inside Stonehenge: 750+ km Away",
+ "format": "other",
+ "rationale": "Aura Tour #13 (2026-12-05 hazirlandi, hedef yayin 6 Ara ~14:00 TSI: temiz ogleden sonra saat testi). Secim: operator 'hazirla' dedi, Ajan Ofisi karti bu turda gorulmedi (konu benim secimim); klasik Stonehenge videosu %67,5 tutma (kanalin en yuksek tutmalarindan, 51 izlenme); stonehenge seti hazir, daha once Tour yapilmadi. Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): UCL/NatGeo/NPR/PBS (Nature 632, 570-575, 2024; Clarke, Kirkland, Bevins ve ark.): Sunak Tasi Orcadian Havzasi'na (kuzeydogu Iskocya) eslesti, Stonehenge'den en az ~750 km (UCL; NatGeo ~466 mil); kesin konum belirsiz, Eylul 2024 takibi Mainland Orkney'i eledi. Mavi taslar: Preseli Tepeleri (bati Galler); mesafe kaynaga gore ~140 mil (~225 km) ile ~180-200 mil arasi; metinde 'over 200 kilometers' (Conversation/UCL-uyumlu alt sinir). Nasil tasindigi: cogu arkeolog insan tasimasini destekliyor, buzul hipotezi tamamen elenmedi (zirkon calismasi buzul izi bulmadi) -> metinde 'how they were moved is still debated'. Kullanilmayan: sarsen kaynaklari (West Woods ~25 km), agirliklar (kaynaklar celisik), yapim tarihleri, gun donumu hizalamasi (bu turda aranmadi), 'sunak' adinin anlami, kisi adlari. Oy sorusu tercih ('Hangi yolculuk daha cilgin?'): yanit hatasi yok. Operator onayi gerekir.",
+ "en_script": "One Stonehenge stone came from at least 750 kilometers away. Come inside with me. I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: the Altar Stone. Scientists traced it to northeast Scotland. Stop two: the bluestones. They came from Wales, over 200 kilometers away. How they were moved is still debated. Send this to someone curious. Which journey is wilder? Comment A or B.",
+ "tr_script": "Stonehenge'in bir taşı en az 750 kilometre uzaktan geldi. Benimle içeri gel. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Birinci durak: Sunak Taşı. Bilim insanları onu kuzeydoğu İskoçya'ya kadar izledi. İkinci durak: mavi taşlar. Galler'den, 200 kilometreden fazla uzaktan geldiler. Nasıl taşındıkları hâlâ tartışılıyor. Bunu meraklı birine gönder. Hangi yolculuk daha çılgın? A ya da B yaz.",
+ "description": "Stonehenge, England: one stone came from at least 750 kilometers away. Come inside with me: the Altar Stone, traced to northeast Scotland, and the bluestones from Wales, over 200 kilometers away. How they were moved is still debated. Send this to someone curious. Which journey is wilder? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #Stonehenge #England #Archaeology #Mystery #AuraAI",
+ "tiktok_description": "Stonehenge England: one stone came from at least 750 kilometers away. Come inside with me: the Altar Stone from Scotland and the bluestones from Wales. Comment A (Scotland) or B (Wales). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #Stonehenge #England #Archaeology #Mystery #AuraAI",
+ "tags": "AuraAI,AuraTour,Stonehenge,England,Archaeology",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "stonehenge",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 13 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "750 KM+",
+   "label": "away: one Stonehenge stone",
+   "pill": "STONEHENGE",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "3": "STOP 1  -  THE ALTAR STONE",
+   "5": "STOP 2  -  THE BLUESTONES",
+   "8": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "curious",
+   "2": "neutral",
+   "3": "curious",
+   "4": "surprised",
+   "5": "curious",
+   "6": "surprised",
+   "7": "curious",
+   "8": "happy",
+   "9": "curious",
+   "10": "happy"
+  },
+  "cards": {},
+  "vote": {
+   "a": "Scotland",
+   "b": "Wales",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}
