@@ -205,6 +205,14 @@ def main():
             check(f"Ajan Ofisi birim testleri ({jr['total']} kontrol)", not jr["bad"], str(jr["bad"])[:300])
         except Exception as ex:
             check("Ajan Ofisi birim testleri", False, (oq.stderr[-400:] + oq.stdout[-300:]) or repr(ex))
+    if os.path.exists(os.path.join(ROOT, "_tests", "depth_card_unit.py")):
+        shutil.copy2(os.path.join(ROOT, "_tests", "depth_card_unit.py"), os.path.join(work, "_depth_card_unit.py"))
+        dq = subprocess.run([sys.executable, "_depth_card_unit.py"], cwd=work, capture_output=True, text=True, timeout=120, env=dict(os.environ, AURA_NO_OPEN="1"))
+        try:
+            jr = json.loads(dq.stdout.strip().splitlines()[-1])
+            check(f"Dikey olcek karti (depth) birim testleri ({jr['total']} kontrol)", not jr["bad"], str(jr["bad"])[:300])
+        except Exception as ex:
+            check("Dikey olcek karti (depth) birim testleri", False, (dq.stderr[-400:] + dq.stdout[-300:]) or repr(ex))
     if os.path.exists(os.path.join(ROOT, "_tests", "nowin_unit.py")):
         shutil.copy2(os.path.join(ROOT, "_tests", "nowin_unit.py"), os.path.join(work, "_nowin_unit.py"))
         nq = subprocess.run([sys.executable, "_nowin_unit.py"], cwd=work, capture_output=True, text=True, timeout=60, env=dict(os.environ, AURA_NO_OPEN="1"))

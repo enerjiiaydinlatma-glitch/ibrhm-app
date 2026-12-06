@@ -761,6 +761,8 @@ def _draw_card(card, local_t, p):
         fl = _font(58, bold=False)
         lab = str(card.get("label", ""))
         d.text(((W - fl.getlength(lab)) / 2, 450), lab, font=fl, fill=HILITE + (255,))
+    elif card["type"] == "depth":
+        _draw_depth(d, card, local_t)
     else:                                                    # bars
         rows = card.get("rows", [])
         title = card.get("title", "")
@@ -784,6 +786,50 @@ def _draw_card(card, local_t, p):
         a = lay.getchannel("A").point(lambda v: int(v * p))
         lay.putalpha(a)
     return lay
+
+
+def _draw_depth(d, card, local_t):
+    """Dikey OLCEK karsilastirmasi (arama sonuclarinda baskin gorsel): bir cukurun/derinligin icine bir nesne (Everest) konur.
+    card: depth_m (cukur derinligi), obj_m (nesne yuksekligi), obj_name, title, note. Rakamlar kartta METIN olarak da gorunur."""
+    depth = float(card.get("depth_m", 10935))
+    obj = float(card.get("obj_m", 8849))
+    name = str(card.get("obj_name", "Everest"))
+    top, bot = 100, 505                                     # kart icinde dikey aralik (px); alt altyazi alanina (y>=620) binmesin
+    scale = (bot - top) / max(depth, 1.0)
+    fill = _ease_out(local_t / 0.6)                         # su yukseklik animasyonu
+    ft, fl, fs = _font(46, bold=False), _font(40), _font(34, bold=False)
+    title = str(card.get("title", ""))
+    if title:
+        d.text(((W - ft.getlength(title)) / 2, 2), title, font=ft, fill=DIM + (255,))
+    x0, x1 = 100, 640
+    # su sutunu: ustten koyu maviye gradyan
+    h = int((bot - top) * fill)
+    for yy in range(h):
+        k = yy / max(bot - top, 1)
+        col = (int(30 - 20 * k), int(120 - 90 * k), int(190 - 130 * k), 255)
+        d.line([(x0, top + yy), (x1, top + yy)], fill=col)
+    d.line([(x0, top), (x1, top)], fill=(190, 235, 255, 255), width=4)          # yuzey
+    d.text((x1 + 18, top - 14), "SURFACE", font=fs, fill=DIM + (255,))
+    # dag: tabandan yukselir (ilk 0.5 sn sonra)
+    rise = _ease_out((local_t - 0.35) / 0.7)
+    oh = obj * scale * rise
+    apex_y = bot - oh
+    cx, bw = (x0 + x1) // 2, 300
+    d.polygon([(cx - bw // 2, bot), (cx + bw // 2, bot), (cx, apex_y)], fill=(128, 118, 108, 255), outline=(235, 230, 220, 255))
+    if oh > 60:
+        cap = min(70, oh * 0.18)
+        k = cap / max(oh, 1)
+        d.polygon([(cx, apex_y), (cx - int(bw / 2 * k), apex_y + cap), (cx + int(bw / 2 * k), apex_y + cap)], fill=(246, 246, 250, 255))
+    # etiketler (sayilar rakam olarak yazili)
+    if rise > 0.85:
+        d.text((x1 + 18, apex_y - 18), f"{name} {int(round(obj)):,} m", font=fl, fill=WHITE + (255,))
+        gap_m = depth - obj
+        mid = (top + apex_y) // 2
+        d.line([(x1 + 8, top + 8), (x1 + 8, apex_y - 8)], fill=HILITE + (255,), width=5)
+        note = str(card.get("note", f"+{int(round(gap_m)):,} m of water above"))
+        d.text((x1 + 26, mid - 18), note[:24], font=fs, fill=HILITE + (255,))
+    if fill > 0.9:
+        d.text((x1 + 26, bot - 44), "~%.1f km deep" % (depth / 1000.0), font=fl, fill=HILITE + (255,))
 
 
 # ---------------------------------------------------------------- ana
