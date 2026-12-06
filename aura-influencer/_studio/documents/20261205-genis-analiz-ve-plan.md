@@ -63,3 +63,25 @@ Kaçınılacak: komplo/sahte-gizem dili ("Hidden Truth", "bilim insanları çöz
 
 ## 7. Operatörden istenenler
 YouTube Studio → İçerik → Shorts: son 5 video için "izlemeyi seçenler / kaydırıp geçenler"; Blood Falls, Petra, Nazca için izleyici tutma grafiği; Kola ve Stonehenge 24 sa ölçümleri; Sistemi tara (LUFS).
+
+## 8. Ek (6 Aralık): Argun Badur kaydırmalı gönderisi + kanca analizi
+
+**Gönderi:** "Claude ile yüzünü göstermeden YouTube kanalı: 6 haneli gelir" (13 sayfa, 488 beğeni, 716 yorum, 24 yeniden paylaşım, 1.520 paylaşım; yorum kapısı: "TOOLS").
+- **Gelir iddiası:** başlık "6 haneli" diyor, kendi gösterdiği ekran ~$32.089 (5,6 Mn görüntüleme, 397,4 B saat, +30,9 B abone) ve altında "bağımsız olarak doğrulanmamıştır" notu var. Başlıkla kanıt çelişiyor; doğrulanamaz. Bizim sabit kuralımız (kazanç vaadi, sahte kanıt YOK) gereği bu ton ve kalıp KULLANILMAZ.
+- **10 istem:** niş puanlama (RPM odaklı), rakip DNA, başlık üretici, 60 sn giriş, tam senaryo, kapak brifi, 30 günlük plan, kanal kimliği, SEO anahtar kelime, 4.000 saat/1.000 abone planı. Çoğu UZUN videoya göre; Shorts izlenme saati YPP saatine sayılmıyor.
+- **Alınan (Shorts'a uyarlanmış):** (1) Giriş: ilk saniyede videonun en çarpıcı/beklenmedik olgusu, selamlama/tanıtım yok (Prompt 4, 0–5 sn); (2) başlık dağılımı: merak boşluğu, sayı, zıtlık (Prompt 3) ama "kayıp/risk" korku tonu değil; (3) SEO: soru kalıbı + aranan özel isim (Prompt 9). Alınmayan: gelir/RPM puanlaması, kapak (Shorts'ta otomatik kare), 4.000 saat planı.
+
+**Kancalarımız (tour_001-013, ilk cümle) ve bilinen görüntüleme (n çok küçük, hipotez)**
+| Kanca türü | Videolar (görüntüleme) | Medyan |
+|---|---|---|
+| Davet ("Come inside X with me") | Pyramid 82, Derinkuyu 41, Vostok 17, CERN 118, Easter 244 | 82 |
+| Soru | Derinkuyu "Who hid" 54, Petra 241 | ~147 |
+| İddia | Hagia "It fell once" 117 | 117 |
+| Sayı | Nazca 39, Gobekli 44, Blood Falls 162 (17 sa); Kola, Stonehenge bekleniyor | 44 |
+| ≤4 kelime ilk cümle | Petra 241, Hagia 117, Derinkuyu 54 | 117 |
+| ≥5 kelime ilk cümle | 8 video | ~63 |
+Sayı-önce kancası beklentimizi karşılamadı (şimdilik); en kısa (3-4 kelime) açılışlar önde. Bağımsız ikinci kaynak: konsey taraması (≤6 kelime 104 vs 40) aynı yönü gösteriyor. Hepsi n≤8.
+
+**CTR:** YouTube Analytics API'de gösterim/CTR YOK (platform kısıtı, 2 Eki doğrulandı); Studio'da "Keşfedilme yöntemleri: yeterli veri yok". Shorts'ta asıl ölçüt zaten "izlemeyi seçenler/kaydırıp geçenler". CTR için operatörden Studio → Analiz → "Erişim" sekmesi ekran görüntüsü istenecek (var mı yok mu görmek için).
+
+**Bugünün paketi (v3):** `live_packages/tour_014.json` — Challenger Deep (abyss), ilk cümle 4 kelime, davet cümlesi kaldırıldı, ilk olgu 2. cümlede, sözlü AI ibaresi 3. cümlede (üst bant+açıklama sabit).

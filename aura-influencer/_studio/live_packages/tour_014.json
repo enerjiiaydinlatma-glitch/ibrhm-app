@@ -1,0 +1,55 @@
+{
+ "title": "Challenger Deep: How Deep Is It?",
+ "format": "other",
+ "rationale": "Aura Tour #14 (2026-12-06, hedef yayin 14:00 TSI: temiz ogleden sonra saat testi + 'v3' kanca deneyi). V3 DEGISIKLIKLERI (tek pakette birlikte, sonra tek tek ayrilacak): (1) ILK CUMLE 4 KELIME ('Everest would vanish here.'); veri: <=4 kelimelik 3 acilis medyan ~117, >=5 kelimelik 8 acilis medyan ~63 (n cok kucuk, hipotez). (2) 'Come inside with me.' cumlesi KALDIRILDI; ilk olgu (derinlik) 2. cumlede (~3 sn). (3) Sozlu 'I'm Aura, an AI, ... not real footage' 3. cumlede (~6-7 sn) ve ust bantta/aciklamada ibare hep duruyor (kural: Aura her zaman acikca yapay zeka). (4) Baslik 'Soru' kalibi (klasik videolarin kalibi). Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): NOAA (Everest tepesi Challenger Deep'te kesilip konsa ustunde hala 'over a mile' su olurdu), Wikipedia/RMG/Live Science (~10.935 m, kaynaga gore 10.890-10.994; metinde 'about eleven kilometers'), UCL/NatGeo (basinc ~1.000 kat deniz seviyesi, ~1.086 bar), Jamieson ve ark. 2019 (Challenger Deep dahil 6 hadal cukur amfipodlarinda mikroplastik; Mariana Cukuru hayvanlarinin hepsinde), Eurythenes plasticus 2020. Kullanilmayan: '2 km' (kaynaklar 'bir milden fazla' diyor), yuzde degerleri, ilk inis tarihleri/kisi adlari, 'plastik torba', amfipod turu adlari. Oy sorusu tercih ('Hangisi daha cilgin?'); yanit hatasi yok. Operator onayi gerekir.",
+ "en_script": "Everest would vanish here. It's about eleven kilometers deep. I'm Aura, an AI, in my 3D rebuild, not real footage. The summit would still sit over a mile underwater. Stop one: the pressure. About a thousand times sea level. Stop two: the life. Tiny amphipods live down there. Plastic was found inside them. Send this to someone curious. Which is wilder? Comment A or B.",
+ "tr_script": "Everest burada kaybolurdu. Yaklaşık on bir kilometre derinlikte. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Zirvesi yine de bir milden fazla suyun altında kalırdı. Birinci durak: basınç. Deniz seviyesinin yaklaşık bin katı. İkinci durak: yaşam. Orada minik amfipodlar yaşıyor. İçlerinde plastik bulundu. Bunu meraklı birine gönder. Hangisi daha çılgın? A ya da B yaz.",
+ "description": "Challenger Deep, Mariana Trench: Everest would vanish here. It is about eleven kilometers deep, and the summit would still sit over a mile underwater. The pressure is about a thousand times sea level, and tiny amphipods live down there, with plastic found inside them. Send this to someone curious. Which is wilder? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #ChallengerDeep #MarianaTrench #Ocean #Science #AuraAI",
+ "tiktok_description": "Challenger Deep Mariana Trench: Everest would vanish here. About eleven kilometers deep, with pressure about a thousand times sea level, and tiny amphipods living there. Comment A (the pressure) or B (the life). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #ChallengerDeep #MarianaTrench #Ocean #Science #AuraAI",
+ "tags": "AuraAI,AuraTour,ChallengerDeep,Ocean,Science",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "abyss",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 14 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "10.9 KM",
+   "label": "deep: Challenger Deep",
+   "pill": "MARIANA",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "4": "STOP 1  -  THE PRESSURE",
+   "6": "STOP 2  -  THE LIFE",
+   "9": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "surprised",
+   "2": "neutral",
+   "3": "surprised",
+   "4": "curious",
+   "5": "surprised",
+   "6": "curious",
+   "7": "curious",
+   "8": "sad",
+   "9": "happy",
+   "10": "curious",
+   "11": "happy"
+  },
+  "cards": {},
+  "vote": {
+   "a": "The pressure",
+   "b": "The life",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}
