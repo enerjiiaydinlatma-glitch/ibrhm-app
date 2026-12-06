@@ -1,0 +1,34 @@
+"""analiz.py: saat TSI'ye cevrilir, kanca turu/uzunluk, grup medyanlari, paket dosyasi, bos veri."""
+import json, os, sys, tempfile
+sys.path.insert(0, os.getcwd())
+import analiz as a
+res = []
+def ck(n, ok, d=""): res.append((n, bool(ok), str(d)[:200]))
+d, h = a.to_tsi("2026-12-04 14:04:00")
+ck("UTC 14:04 -> TSI 17:04, 12-04", d == "12-04" and abs(h - 17.0667) < 0.01, (d, h))
+d, h = a.to_tsi("2026-12-04 22:30")
+ck("gece yarisi gunu asar: 22:30 UTC -> 12-05 01:30 TSI", d == "12-05" and abs(h - 1.5) < 0.01, (d, h))
+ck("kanca turleri", [a.hook_kind(x) for x in ("Tomb or temple?", "Come inside X with me.", "Over twelve kilometers deep.", "It fell once.")] == ["soru", "davet", "sayi", "iddia"])
+root = tempfile.mkdtemp()
+os.makedirs(os.path.join(root, "live_packages"))
+json.dump({"title": "Inside Petra: Tomb or Temple?", "en_script": "Tomb or temple? I'm Aura. Send.", "video_spec": {"set": "petra"}}, open(os.path.join(root, "live_packages", "t7.json"), "w"))
+json.dump({"title": "Inside CERN: 2 Stops", "en_script": "Come inside CERN with me. Stop one.", "video_spec": {"set": "cern"}}, open(os.path.join(root, "live_packages", "t4.json"), "w"))
+data = [
+    {"title": "Inside Petra: Tomb or Temple?", "published": "2026-11-28 11:05", "views": 241, "views_48h": 241, "retention": 44.8, "likes": 0, "comments": 0},
+    {"title": "Inside CERN: 2 Stops", "published": "2026-11-24 14:35", "views": 118, "views_48h": None, "retention": 30.4, "likes": 1, "comments": 0, "tt_views": 118},
+    {"title": "Nazca Lines: Why Were They Drawn?", "published": "2026-11-10 12:00", "views": 1061, "retention": 46.6, "likes": 5, "comments": 1},
+]
+json.dump(data, open(os.path.join(root, "learn_data.json"), "w"))
+lines = []
+code = a.main([], studio=root, out=lambda *x: lines.append(" ".join(map(str, x))))
+txt = "\n".join(lines)
+ck("calisir, 3 satir + gruplar", code == 0 and "## Gruplar" in txt and txt.count("Inside") >= 2, txt[:200])
+ck("Petra: 3 kelime soru kancasi + set petra + 14:05 TSI", "11-28 14:05" in txt and "3/soru" in txt and "petra" in txt, txt[:600])
+ck("rapor dosyasi yazildi", os.path.exists(os.path.join(root, "reports", "analiz_paketi.md")))
+ck("Tour medyani: Tour (241,118)->179.5; Diger 1061", "Tour medyan 179.5 (n=2)" in txt and "Diger medyan 1061 (n=1)" in txt, txt[-700:])
+os.remove(os.path.join(root, "learn_data.json"))
+l2 = []
+ck("veri yoksa acik hata, kod 1", a.main([], studio=root, out=lambda *x: l2.append(" ".join(map(str, x)))) == 1 and "learn_data.json yok" in "\n".join(l2))
+bad = [n for n, ok, d in res if not ok]
+for n, ok, d in res: print(("OK  " if ok else "FAIL"), n, "" if ok else d)
+print(json.dumps({"total": len(res), "bad": bad})); sys.exit(1 if bad else 0)

@@ -6,6 +6,7 @@ rem    Aura.bat                  tum sistemi calistirir (panel + Voice Mesh + pe
 rem    Aura.bat guncelle         GitHub'dan en son kodu indirir, paneli yeniden baslatir
 rem    Aura.bat uret nazca       terminalde video uretimi (EN+TR goster, onay, render, yayin)
 rem    Aura.bat temizle [--sil]  eski kalintilari listeler / siler
+rem    Aura.bat analiz           tum videolarin gercek verisini tek tabloda panoya kopyalar (analize yapistir)
 rem    Aura.bat sessiz           pencere acmadan baslatir (Windows acilisi icin)
 rem    Aura.bat pencere          sadece uygulama penceresini acar
 rem ============================================================================
@@ -15,10 +16,11 @@ if /i "%CMD%"=="start" goto START
 if /i "%CMD%"=="guncelle" goto UPDATE
 if /i "%CMD%"=="uret" goto URET
 if /i "%CMD%"=="temizle" goto TEMIZLE
+if /i "%CMD%"=="analiz" goto ANALIZ
 if /i "%CMD%"=="sessiz" goto SILENT
 if /i "%CMD%"=="pencere" goto WINDOW
 echo Bilinmeyen komut: %CMD%
-echo Kullanim: Aura.bat [guncelle ^| uret ^<kelime^> ^| temizle [--sil] ^| sessiz ^| pencere]
+echo Kullanim: Aura.bat [guncelle ^| uret ^<kelime^> ^| analiz ^| temizle [--sil] ^| sessiz ^| pencere]
 exit /b 1
 
 :START
@@ -48,6 +50,11 @@ exit /b
 :URET
 cd /d "%~dp0"
 python uret.py %~2 %~3 %~4
+exit /b
+
+:ANALIZ
+cd /d "%~dp0"
+python analiz.py --pano %~2
 exit /b
 
 :TEMIZLE
