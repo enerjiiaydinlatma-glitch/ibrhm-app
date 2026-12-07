@@ -127,7 +127,33 @@ def group_lines(rows):
     return out
 
 
-def render_md(rows):
+def recent_reports(studio=STUDIO, hours=36, maxchars=3200):
+    """_studio/reports/ icinde son `hours` saatte yazilan raporlar (ajan, ogrenme, haftalik...): her biri kisaltilarak. analiz_paketi.md haric."""
+    d = os.path.join(studio, "reports")
+    out = []
+    try:
+        names = [n for n in os.listdir(d) if n.endswith(".md") and n != "analiz_paketi.md"]
+    except OSError:
+        return out
+    now = time.time()
+    seen_prefix = {}
+    for n in sorted(names, key=lambda x: os.path.getmtime(os.path.join(d, x)), reverse=True):
+        age_h = (now - os.path.getmtime(os.path.join(d, n))) / 3600.0
+        pref = n.split("_")[0]
+        if age_h > hours or seen_prefix.get(pref, 0) >= 1:
+            continue
+        seen_prefix[pref] = seen_prefix.get(pref, 0) + 1
+        try:
+            txt = open(os.path.join(d, n), encoding="utf-8").read()
+        except OSError:
+            continue
+        if len(txt) > maxchars:
+            txt = txt[:maxchars] + "\n...(kisaltildi; tam metin: " + os.path.join(d, n) + ")"
+        out.append((n, round(age_h, 1), txt))
+    return out
+
+
+def render_md(rows, reports=None):
     L = ["# Aura analiz paketi (gercek veri)", "", f"Uretildi: {time.strftime('%Y-%m-%d %H:%M')} | video: {len(rows)} | sonuc olcusu: 48. saat izlenmesi, yoksa toplam",
          "Uyari: n kucuk; hepsi HIPOTEZ. 'o' sutunu 48 saat (yoksa toplam) izlenme.", "",
          "tarih saat(TSI) | baslik | o | toplam | ret% | begeni | yorum | tiktok | kanca kelime/tur | set | ilk cumle", "---|---|---|---|---|---|---|---|---|---|---"]
@@ -137,6 +163,8 @@ def render_md(rows):
         L.append(f"{r['date']} {hh} | {r['title'][:38]} | {'-' if r['o'] is None else r['o']} | {r['views']} | {r['ret'] if r['ret'] is not None else '-'} | "
                  f"{r['likes']} | {r['comments']} | {r['tt'] if r['tt'] is not None else '-'} | {hk} | {r['set'] or '-'} | {r['hook'][:60]}")
     L += ["", "## Gruplar (medyan)", ""] + group_lines(rows)
+    for n, age, txt in (reports or []):
+        L += ["", f"## Son rapor: {n} ({age} saat once)", "", txt]
     return "\n".join(L) + "\n"
 
 
@@ -150,7 +178,7 @@ def main(argv, studio=STUDIO, out=print):
         out("learn_data.json yok ya da bos: once panel acikken bir 'Ogrenme Turu' calistir ya da: python analiz.py --yenile")
         return 1
     rows = build_rows(data, scripts_by_title(studio))
-    md = render_md(rows)
+    md = render_md(rows, recent_reports(studio))
     d = os.path.join(studio, "reports")
     os.makedirs(d, exist_ok=True)
     fp = os.path.join(d, "analiz_paketi.md")

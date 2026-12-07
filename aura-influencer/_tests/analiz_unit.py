@@ -29,6 +29,19 @@ ck("Tour medyani: Tour (241,118)->179.5; Diger 1061", "Tour medyan 179.5 (n=2)" 
 os.remove(os.path.join(root, "learn_data.json"))
 l2 = []
 ck("veri yoksa acik hata, kod 1", a.main([], studio=root, out=lambda *x: l2.append(" ".join(map(str, x)))) == 1 and "learn_data.json yok" in "\n".join(l2))
+import time
+json.dump(data, open(os.path.join(root, "learn_data.json"), "w"))
+os.makedirs(os.path.join(root, "reports"), exist_ok=True)
+open(os.path.join(root, "reports", "ajan_20261207-0830.md"), "w", encoding="utf-8").write("# Ajan\n## Yonetmen\nPICK: Test Konusu")
+open(os.path.join(root, "reports", "ogrenme_2026-12-07_0900.md"), "w", encoding="utf-8").write("# Ogrenme\nkanit esigi gecilmedi")
+old = os.path.join(root, "reports", "ajan_20251101-0830.md")
+open(old, "w", encoding="utf-8").write("ESKI RAPOR")
+os.utime(old, (time.time() - 10 * 86400,) * 2)
+l3 = []
+a.main([], studio=root, out=lambda *x: l3.append(" ".join(map(str, x))))
+t3 = "\n".join(l3)
+ck("bugunun ajan + ogrenme raporlari pakete girer", "PICK: Test Konusu" in t3 and "kanit esigi gecilmedi" in t3, t3[-400:])
+ck("10 gunluk eski rapor girmez", "ESKI RAPOR" not in t3)
 bad = [n for n, ok, d in res if not ok]
 for n, ok, d in res: print(("OK  " if ok else "FAIL"), n, "" if ok else d)
 print(json.dumps({"total": len(res), "bad": bad})); sys.exit(1 if bad else 0)
