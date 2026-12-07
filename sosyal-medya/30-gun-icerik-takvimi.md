@@ -75,7 +75,7 @@ Takvimde "tasarım kartı" yazan yerlerde elektrik bilgi kartları (Canva'da ya 
 - **"Fiyat?"** → Merhaba, hangi ürün ve kaç adet? Fiyatı hemen yazalım. Siteden de bakabilirsiniz: enerji-aydinlatma.com
 - **"Nerede?"** → Çorlu'dayız: Reşadiye Mah. Şehit İsmail Güler Sk. No:30-34/C. Pzt–Cum 08:30–18:00, Cmt 08:30–13:00.
 - **"Kargo var mı?"** → Evet, Yurtiçi Kargo ile. Siparişler onaydan itibaren 2 iş günü içinde kargoya verilir, 1.000 TL üzeri ücretsiz.
-- **"Montaj yapıyor musunuz?"** → Ürün satıyoruz. Montaj için yetkili elektrikçi öneriyoruz, ihtiyacınızı yazın, yardımcı olalım. *(Montaj hizmeti verdiğini teyit edersen cevabı güncelleriz.)*
+- **"Montaj yapıyor musunuz?"** → Çorlu ve yakın çevresinde montaj yapıyoruz. Konumunuzu ve ihtiyacınızı yazın, uygun olup olmadığını söyleyelim. Uzak bölgelere montaj hizmetimiz yok, ürünü kargoyla gönderiyoruz; kurulum için yetkili elektrikçi öneriyoruz.
 - **"Toptan fiyat?"** → Elektrikçi/bayi/proje teklifi için ürün listesi ve adetleri WhatsApp'tan gönderin: 0507 449 79 26.
 - **Olumsuz yorum** → Üzüldük, dönüş yapalım. Sipariş numaranızı ve telefonunuzu mesajla iletir misiniz? (Kamuya açık tartışma yapma.)
 
