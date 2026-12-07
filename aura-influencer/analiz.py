@@ -93,7 +93,7 @@ def build_rows(data, scripts):
         date, hr = to_tsi(r.get("published") or "")
         rows.append({
             "date": date, "hour": hr, "title": title, "views": r.get("views"), "o": outcome(r),
-            "ret": r.get("retention"), "likes": r.get("likes"), "comments": r.get("comments"), "tt": r.get("tt_views"),
+            "ret": r.get("retention"), "early": r.get("early_ret"), "likes": r.get("likes"), "comments": r.get("comments"), "tt": r.get("tt_views"),
             "hook_words": len(first.split()) if first else None, "hook_kind": hook_kind(first) if first else "?",
             "hook": first, "set": sc[1] if sc else "", "tour": title.lower().startswith("inside"),
             "q_title": title.strip().endswith("?"), "age": r.get("age_days"),
@@ -147,8 +147,12 @@ def recent_reports(studio=STUDIO, hours=36, maxchars=3200):
             txt = open(os.path.join(d, n), encoding="utf-8").read()
         except OSError:
             continue
-        if len(txt) > maxchars:
-            txt = txt[:maxchars] + "\n...(kisaltildi; tam metin: " + os.path.join(d, n) + ")"
+        if pref == "ajan" and "## Y" in txt:
+            i = txt.find("## Y")                      # '## Yonetmen' / '## Yönetmen': KARAR bolumu en sonda; once o
+            head = txt[:min(i, 1400)]
+            txt = head + "\n...\n" + txt[i:i + maxchars]
+        if len(txt) > maxchars + 1400:
+            txt = txt[:maxchars + 1400] + "\n...(kisaltildi; tam metin: " + os.path.join(d, n) + ")"
         out.append((n, round(age_h, 1), txt))
     return out
 
@@ -156,11 +160,11 @@ def recent_reports(studio=STUDIO, hours=36, maxchars=3200):
 def render_md(rows, reports=None):
     L = ["# Aura analiz paketi (gercek veri)", "", f"Uretildi: {time.strftime('%Y-%m-%d %H:%M')} | video: {len(rows)} | sonuc olcusu: 48. saat izlenmesi, yoksa toplam",
          "Uyari: n kucuk; hepsi HIPOTEZ. 'o' sutunu 48 saat (yoksa toplam) izlenme.", "",
-         "tarih saat(TSI) | baslik | o | toplam | ret% | begeni | yorum | tiktok | kanca kelime/tur | set | ilk cumle", "---|---|---|---|---|---|---|---|---|---|---"]
+         "tarih saat(TSI) | baslik | o | toplam | ret% | ilk%10 | begeni | yorum | tiktok | kanca kelime/tur | set | ilk cumle", "---|---|---|---|---|---|---|---|---|---|---|---"]
     for r in rows:
         hh = "?" if r["hour"] is None else "%02d:%02d" % (int(r["hour"]), int(round((r["hour"] % 1) * 60)))
         hk = "-" if r["hook_words"] is None else f"{r['hook_words']}/{r['hook_kind']}"
-        L.append(f"{r['date']} {hh} | {r['title'][:38]} | {'-' if r['o'] is None else r['o']} | {r['views']} | {r['ret'] if r['ret'] is not None else '-'} | "
+        L.append(f"{r['date']} {hh} | {r['title'][:38]} | {'-' if r['o'] is None else r['o']} | {r['views']} | {r['ret'] if r['ret'] is not None else '-'} | {r['early'] if r['early'] is not None else '-'} | "
                  f"{r['likes']} | {r['comments']} | {r['tt'] if r['tt'] is not None else '-'} | {hk} | {r['set'] or '-'} | {r['hook'][:60]}")
     L += ["", "## Gruplar (medyan)", ""] + group_lines(rows)
     for n, age, txt in (reports or []):

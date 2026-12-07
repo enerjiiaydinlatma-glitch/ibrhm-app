@@ -1,0 +1,66 @@
+{
+ "title": "Easter Island Heads Have Bodies",
+ "format": "other",
+ "rationale": "Aura Tour #15 (2026-12-07; hedef yayin 14:00-16:00 TSI). Secim: 49 videoluk veri analizi: tanınmis yer seti medyan 158 vs 35; moai seti medyan 224 (Easter klasik 204, Tour 244); 17:00 oncesi tanınmis konu medyan 227 (hipotez). Baslik YouTube arama bicimi ('Easter Island Heads Have Bodies'; UCSB makalesi de ayni ifade). Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): Easter Island Statue Project (eisp.org): Rano Raraku'da 90'dan fazla kazi cok sayida heykelin govdesini acigi cikardi; yaygin tanimlar 'omuzlara kadar gomulu' (cogu); Van Tilburg, UCLA, 1989 taramasi: 887 moai (288 dikilmis, 397 ocakta, 92 yolda); NatGeo: gercek sayi bilinmiyor, bircogu Rano Raraku'da gomulu; kaynaklar 'neredeyse yarisi' ocakta diyor (Wikipedia/EBSCO). Kullanilmayan: gomulu derinlik (kaynak yok), El Gigante boyu/agirligi (20-21,6 m, 150-200 ton celisik), tasima yontemi (tartisma), insan/tarih adlari. Oy tercih ('Hangisi daha cilgin?'), yanit hatasi yok. v3 kanca (4 kelime), davet yok, AI ibaresi 3. cumle. Operator onayi gerekir.",
+ "en_script": "Those heads have bodies. Many Easter Island statues are buried to their shoulders. I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: the quarry. Almost half of all known moai are still there. Stop two: the count. A 1989 survey counted 887. The true number is unknown. Send this to someone curious. Which is wilder? Comment A or B.",
+ "tr_script": "O başlar gövdeli. Paskalya Adası heykellerinin çoğu omuzlarına kadar gömülü. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Birinci durak: taş ocağı. Bilinen moai'lerin neredeyse yarısı hâlâ orada. İkinci durak: sayım. 1989 taraması 887 saydı. Gerçek sayı bilinmiyor. Bunu meraklı birine gönder. Hangisi daha çılgın? A ya da B yaz.",
+ "description": "Easter Island heads have bodies: many moai are buried to their shoulders. Come inside the quarry with me: almost half of all known moai are still there, and a 1989 survey counted 887. The true number is unknown. Send this to someone curious. Which is wilder? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #EasterIsland #Moai #RapaNui #Archaeology #AuraAI",
+ "tiktok_description": "Easter Island heads have bodies: many moai are buried to their shoulders. Almost half of all known moai are still in the quarry, and a 1989 survey counted 887. Comment A (the quarry) or B (the count). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #EasterIsland #Moai #RapaNui #Archaeology #AuraAI",
+ "tags": "AuraAI,AuraTour,EasterIsland,Moai,Archaeology",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "moai",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 15 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "BODIES",
+   "label": "under the heads",
+   "pill": "EASTER ISLAND",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "3": "STOP 1  -  THE QUARRY",
+   "5": "STOP 2  -  THE COUNT",
+   "8": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "surprised",
+   "2": "neutral",
+   "3": "curious",
+   "4": "surprised",
+   "5": "curious",
+   "6": "surprised",
+   "7": "curious",
+   "8": "happy",
+   "9": "curious",
+   "10": "happy"
+  },
+  "cards": {
+   "4": {
+    "type": "number",
+    "big": "~HALF",
+    "label": "of known moai: still in the quarry",
+    "static": true
+   },
+   "6": {
+    "type": "number",
+    "big": "887",
+    "label": "moai counted, 1989 survey"
+   }
+  },
+  "vote": {
+   "a": "The quarry",
+   "b": "The count",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}
