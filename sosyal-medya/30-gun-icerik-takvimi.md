@@ -90,3 +90,12 @@ Takvimde "tasarım kartı" yazan yerlerde elektrik bilgi kartları (Canva'da ya 
 ## Ölçüm
 Her Pazartesi Instagram ve Facebook "İçgörüler"inden yaz: erişim, gönderme, kaydetme, profil ziyareti, WhatsApp tıklaması, yeni takipçi. Ayrıca Shopify'da "Sosyal" kaynaklı oturum (şu an haftada yaklaşık 5). Hedef: ay sonunda 30+.
 İlk 10 gönderiden sonra en çok kaydedilen ve gönderilen biçimi çoğaltırız.
+
+## Ek: müşteri evi fotoğrafları (izin alındı, 7 Aralık)
+Kullanıcı bu karelerin paylaşım iznini onayladı. Yine de: kutudaki çocuk ismini, aynadaki yansımayı ve kişisel eşyaları kırp/bulandır; konum ve müşteri adı yazma ("Çorlu'da bir daire").
+Takvimde şu günlere yerleştir:
+- 17 Aralık (Per) → Karusel 4 "Dolabınızı aydınlatın": 54, 53, 58, 59 (iç şerit LED, cam kapılı gardırop)
+- 18 Aralık (Cum) → Reels 6 "Mutfağa ışık": 62 → 61 → 69 (tezgâh altı LED)
+- 19 Aralık (Cmt) → Tek gönderi: makyaj masası 56
+- 15 Aralık (Sal) Reels yerine isterse: gardırop odası 52→53→54→57 "Giyinme odası"
+Yatak odası kareleri (58, 59) ve çıplak sıva/kablo kareleri için kırpma gerekli.
