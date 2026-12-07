@@ -1,16 +1,23 @@
-# İsim ve bilgi standardı (7 Aralık 2026)
+# İsim ve bilgi standardı (güncel: 7 Aralık 2026, Seçenek A)
 
-**Standart ad: Enerji Aydınlatma** (Shopify, tabela ve Apple ile aynı).
+**Karar:** İki ad, düzenli yapı.
+- **Resmî ünvan ve fiziksel mağaza: Enerji Elektrik** (STB belgesi ve sağ tabela bununla uyumlu).
+- **Marka / internet sitesi / sosyal medya: Enerji Aydınlatma** (sol tabela, Shopify, Instagram, Apple).
+- Sitede ve sözleşmelerde satıcı: "Enerji Elektrik (İbrahim Uğur)", marka: Enerji Aydınlatma.
 
-| Platform | Şu an | Olması gereken |
+| Platform | Şu an | Hedef |
 |---|---|---|
-| Apple İşletme / Haritalar | Enerji Aydınlatma ✔ | Aynı |
-| Google İşletme Profili | Enerji Elektrik Aydınlatma Dekorasyon | **Enerji Aydınlatma** |
-| Instagram (ad) | ENERJİ AYDINLATMA & ELEKTRİK | **Enerji Aydınlatma** (kullanıcı adı enerjiaydinlatma kalır) |
-| Facebook sayfası | Enerji Elektrik | **Enerji Aydınlatma** (sayfa adı değişikliği Meta onayı ister, birkaç gün sürebilir) |
-| Shopify | Enerji Aydınlatma ✔ | Aynı |
+| Google İşletme Profili | Enerji Elektrik Aydınlatma Dekorasyon (Enerji Aydınlatma talebi 7 Kasım'da reddedildi) | **Enerji Elektrik** (belge + sağ tabela ile) |
+| Apple İşletme / Haritalar | Enerji Aydınlatma | Aynı kalsın (sol tabela) |
+| Instagram | Enerji Aydınlatma ✔ | Aynı |
+| Facebook sayfası | Enerji Elektrik | Aynı kalabilir; ad değişikliği gerekmez (60 gün kilidi yok) |
+| Shopify / site | Enerji Aydınlatma | Aynı; satıcı ünvanı sayfalarda "Enerji Elektrik" |
 
-"Elektrik" bilgisi ad yerine kategori ve açıklamada: Google'da ek kategori "Elektrik malzemeleri mağazası", Facebook kategorisi "Elektrikçi" yerine "Aydınlatma mağazası", açıklamalarda "kablo, anahtar-priz, sigorta".
+Not: Facebook'ta ad değişikliğine gerek kalmadı, şifre adımı iptal.
+
+## Belgeler (Google/Apple için kanıt)
+- STB Serbest Elektrik Tesisatçı Belgesi: ünvan "Enerji Elektrik", Çorlu Madeni Eşya Elek. Alet San. Esnaf Odası. Yüklerken TC ve vergi no kapatılır.
+- Numarataj belgesi (24.10.2025): Reşadiye Mah. Şehit İsmail Güler Sk. **30-34C**, UAVT 3815509215. Apple adres DB eksikliği için kullanılır.
 
 ## Ortak bilgi (hepsinde aynı yaz)
 - **Adres:** Reşadiye Mah. Şht. İsmail Güler Sk. No:30-34/C, 59860 Çorlu/Tekirdağ
@@ -20,19 +27,15 @@
 - **E-posta:** enerjiiaydinlatma@gmail.com
 
 ## Metinler
-**Instagram biyografi (125 karakter):**
-Çorlu'da LED aydınlatma • Elektrik malzemeleri • Proje / 📍 Reşadiye Mah. Çorlu / 📞 0507 449 79 26 / 🛒 1.000 TL üzeri ücretsiz kargo
-(Eski "Açılışa özel ücretsiz kargo" ifadesini kaldır.)
+**Instagram biyografi:** Çorlu'da LED aydınlatma • Elektrik malzemeleri • Proje / 📍 Reşadiye Mah. Çorlu / 📞 0507 449 79 26 / 🛒 1.000 TL üzeri ücretsiz kargo
 
-**Facebook açıklaması:**
-Çorlu'da LED aydınlatma, avize, kablo, anahtar-priz ve proje teklifi. Reşadiye Mah. Şht. İsmail Güler Sk. No:30-34/C · 0507 449 79 26. Pzt-Cum 08:30-18:00, Cmt 08:30-13:00.
-(Eski "Faturalarda %40 tasarruf" ve "2026 Enerji Devrimi" ifadelerini kaldır.)
+**Facebook açıklaması:** Çorlu'da LED aydınlatma, avize, kablo, anahtar-priz ve proje teklifi. Reşadiye Mah. Şht. İsmail Güler Sk. No:30-34/C · 0507 449 79 26. Pzt-Cum 08:30-18:00, Cmt 08:30-13:00.
 
 **Google işletme açıklaması (750 karakter içinde):**
-Enerji Aydınlatma Çorlu'da LED aydınlatma, avize, spot, şerit LED, kablo, anahtar-priz ve otomatik sigorta satar. Elektrikçiler, bayiler ve müteahhitler için toplu alım ve proje teklifi verir; Çorlu ve yakın çevresinde montaj hizmeti sunar. Ürünler 1 yıl garantilidir. Online siparişler Yurtiçi Kargo ile gönderilir.
+Enerji Elektrik (Enerji Aydınlatma markası) Çorlu'da LED aydınlatma, avize, spot, şerit LED, kablo, anahtar-priz ve otomatik sigorta satar. Elektrikçiler, bayiler ve müteahhitler için toplu alım ve proje teklifi verir; Çorlu ve yakın çevresinde montaj hizmeti sunar. Ürünler 1 yıl garantilidir. Online siparişler Yurtiçi Kargo ile gönderilir.
 
-## Sıra
-1. Google'da adı değiştir (Genel Bakış → Profili düzenle → İşletme adı). Google adı değişikliğini incelemeye alabilir.
-2. Instagram adı ve biyografisi (telefondan).
-3. Facebook sayfa adı (Ayarlar → Sayfa bilgileri). Meta inceler.
-4. Her yerde ortak bilgi bölümündeki adres, telefon ve saatler aynı olsun.
+## Google adım adım
+1. Eski "Enerji Aydınlatma" itirazı gönderilmesin (formu kapat).
+2. Profil → Profili düzenle → İşletme adı: **Enerji Elektrik** → Kaydet. Gerekçe istenirse STB belgesi + tabela fotoğrafı.
+3. Reddedilirse "İtirazda Bulunun" ile STB belgesi (TC/vergi no kapalı), numarataj ve tabela fotoğrafı.
+4. Onaydan sonra açıklamayı yukarıdaki metinle güncelle.
