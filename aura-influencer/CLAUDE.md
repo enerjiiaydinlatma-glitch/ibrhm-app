@@ -1910,3 +1910,6 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 
 ### 2026-12-08 18:16 TSİ — tour_016 "Nazca Lines: Seen Only From Above?" ONAYLANDI (operatör "onay")
 - Sıradaki: `.\Aura.bat guncelle` → `.\Aura.bat uret seen` (EVET, izle, yayınla). Hedef ~19:00 akşam kontrolü (`nazca_evening_48h`). Yayın sonrası: TikTok açıklaması/dosya yolu/sabit yorum, 24 sa (+48 sa) hatırlatma.
+
+### 2026-12-08 ~18:25 TSİ — tour_016 Nazca "Seen Only From Above?" YAYINDA (uret seen: evet + yayınla)
+- https://youtu.be/s00PbzEed-0 (terminal çıktısından; yayın ~18:20 TSİ = AKŞAM KONTROL, `nazca_evening_48h`). Kural uyumu 17/18 (1 bilinçli tekrar-yer kırmızısı), ~25,8 sn. TikTok yükleme operatörde (AI etiketi açık; açıklama panoya kopyalandı, sabit yorum "Which is wilder? Comment A or B."). Hatırlatmalar: 24 sa + 48 sa karar. Bekleyen: Mariana 48 sa / Easter 24-48 sa verisi (`analiz --yenile` → Tahmin kontrolü), Easter+Mariana TikTok "yüklendi" işareti.
