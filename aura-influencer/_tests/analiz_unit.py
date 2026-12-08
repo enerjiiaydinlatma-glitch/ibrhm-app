@@ -42,6 +42,18 @@ a.main([], studio=root, out=lambda *x: l3.append(" ".join(map(str, x))))
 t3 = "\n".join(l3)
 ck("bugunun ajan + ogrenme raporlari pakete girer", "PICK: Test Konusu" in t3 and "kanit esigi gecilmedi" in t3, t3[-400:])
 ck("10 gunluk eski rapor girmez", "ESKI RAPOR" not in t3)
+json.dump([{"id": "p1", "title_contains": "Petra", "hours": 48, "hi": 150, "lo": 60, "hipotez": "t"},
+           {"id": "p2", "title_contains": "CERN", "hours": 48, "hi": 150, "lo": 60},
+           {"id": "p3", "title_contains": "Yok Boyle", "hours": 48, "hi": 150, "lo": 60}], open(os.path.join(root, "predictions.json"), "w"))
+for r_ in data:
+    r_["age_days"] = {"Inside Petra: Tomb or Temple?": 10.0, "Inside CERN: 2 Stops": 1.0}.get(r_["title"], 20.0)
+json.dump(data, open(os.path.join(root, "learn_data.json"), "w"))
+l4 = []
+a.main([], studio=root, out=lambda *x: l4.append(" ".join(map(str, x))))
+t4 = "\n".join(l4)
+ck("tahmin kontrolu: Petra 241 >=150 -> YUKSEK", "p1: 241 izlenme" in t4 and "YUKSEK" in t4, t4[-500:])
+ck("tahmin kontrolu: genc video BEKLIYOR", "p2: BEKLIYOR" in t4, t4[-500:])
+ck("tahmin kontrolu: tabloda olmayan video acik mesaj", "p3: video tabloda YOK" in t4)
 bad = [n for n, ok, d in res if not ok]
 for n, ok, d in res: print(("OK  " if ok else "FAIL"), n, "" if ok else d)
 print(json.dumps({"total": len(res), "bad": bad})); sys.exit(1 if bad else 0)

@@ -1,0 +1,60 @@
+{
+ "title": "Nazca Lines: Seen Only From Above?",
+ "format": "other",
+ "rationale": "Aura Tour #16 (2026-12-08 aksam; hedef ~19:00 TSI yayin = AKSAM KONTROL, tahmin kaydi: nazca_evening_48h). Secim: Nazca en iyi performansli konu (klasik 1.061, set medyan 550); Mariana/Easter ile AYNI v3 sablon, taninmis konu, ama aksam yayin -> saat etkisinin eslesmis karsilastirmasi. Baslik 'Why/How' soru kalibi degil ama arama bicimi ('Nazca Lines ... seen only from above'). Kaynaklar (WebSearch ozetleri, sayfalar acilmadi): Wikipedia/Responsible Travel/Atlas Obscura: cizgiler en iyi havadan (~500 m) gorulur AMA cevre tepelerden/yuksek yerlerden de gorulur; temel cizgiler tepelerden daha iyi, hayvan figurleri daha az; gozlem kulesi yalniz birkac figuru gosterir; Yamagata Univ./PNAS 2024/NatGeo/Andina: YZ destekli taramada 303 yeni figur (178 modelin onerdigi, 125 ek). Kullanilmayan: toplam figur sayisi (733 vs 683 kaynaklar celisik), alan (19-190 mil kare celisik), tarih (200 MO-500 MS araligi), amac (tartisma: kutsal alan/hac, su ritueli/astronomi arama sonuclarinda ele alinmadi), figur boylari (370 m tek populer kaynak), kisi adlari. Oy tercih ('Hangisi daha cilgin?'), yanit hatasi yok. v3: kanca 4 kelime, davet yok, AI ibaresi 3. cumle. Operator onayi gerekir.",
+ "en_script": "Not only from above. The Nazca Lines can also be seen from nearby hills. I'm Aura, an AI, in my 3D rebuild, not real footage. Stop one: the hills. The basic lines show well from high ground. Stop two: the figures. Animals are best seen from the air. In 2024, AI helped find 303 more. Send this to someone curious. Which is wilder? Comment A or B.",
+ "tr_script": "Yalnızca yukarıdan değil. Nazca Çizgileri yakındaki tepelerden de görülebilir. Ben Aura, yapay zekâyım; 3B yapımımdayım, gerçek görüntü değil. Birinci durak: tepeler. Temel çizgiler yüksek yerden iyi görünür. İkinci durak: figürler. Hayvanlar en iyi havadan görülür. 2024'te yapay zekâ 303 tane daha bulmaya yardım etti. Bunu meraklı birine gönder. Hangisi daha çılgın? A ya da B yaz.",
+ "description": "Nazca Lines, Peru: seen only from above? Not quite. The lines can also be seen from nearby hills, the basic lines show well from high ground, and the animal figures are best seen from the air. In 2024, an AI-assisted survey helped find 303 more figures. Send this to someone curious. Which is wilder? Comment A or B. I'm Aura, an AI; this is my 3D rebuild, not real footage. #NazcaLines #Peru #Archaeology #Mystery #AuraAI",
+ "tiktok_description": "Nazca Lines Peru: seen only from above? Not quite, they can also be seen from nearby hills. The animals are best seen from the air, and in 2024 AI helped find 303 more figures. Comment A (the hills) or B (the AI finds). Send this to someone curious. I'm Aura, an AI. This is my 3D rebuild, not real footage. #NazcaLines #Peru #Archaeology #Mystery #AuraAI",
+ "tags": "AuraAI,AuraTour,NazcaLines,Peru,Archaeology",
+ "video_spec": {
+  "style": "live",
+  "face": "scene3d",
+  "set": "nazca",
+  "intro": true,
+  "intro_skip": 1.0,
+  "autocut": true,
+  "cutaway_sets": [],
+  "series": "AURA TOUR  -  STOP 16 / 20",
+  "tag": "AURA  -  AN AI",
+  "hook": {
+   "big": "HILLS",
+   "label": "not only from above",
+   "pill": "NAZCA",
+   "secs": 2.0,
+   "persist": true,
+   "y": 820
+  },
+  "chapters": {
+   "3": "STOP 1  -  THE HILLS",
+   "5": "STOP 2  -  THE FIGURES",
+   "8": ""
+  },
+  "emotions": {
+   "0": "surprised",
+   "1": "curious",
+   "2": "neutral",
+   "3": "curious",
+   "4": "neutral",
+   "5": "curious",
+   "6": "neutral",
+   "7": "surprised",
+   "8": "happy",
+   "9": "curious",
+   "10": "happy"
+  },
+  "cards": {
+   "7": {
+    "type": "number",
+    "big": "303",
+    "label": "new figures, AI-assisted survey, 2024"
+   }
+  },
+  "vote": {
+   "a": "The hills",
+   "b": "The AI finds",
+   "cta": "COMMENT  A  OR  B",
+   "secs": 7
+  }
+ }
+}

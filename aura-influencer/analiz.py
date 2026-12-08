@@ -157,7 +157,33 @@ def recent_reports(studio=STUDIO, hours=36, maxchars=3200):
     return out
 
 
-def render_md(rows, reports=None):
+def prediction_lines(rows, studio=STUDIO):
+    """Kayitli tahminleri (predictions.json) gercek veriyle karsilastirir: tuttu / tutmadi / belirsiz / bekliyor."""
+    preds = _jl(os.path.join(studio, "predictions.json"), [])
+    out = []
+    for p in preds if isinstance(preds, list) else []:
+        key = str(p.get("title_contains", "")).lower()
+        hrs = float(p.get("hours", 48))
+        r = next((x for x in rows if key and key in x["title"].lower()), None)
+        if not r:
+            out.append(f"- {p.get('id')}: video tabloda YOK (yeni yayinlandiysa --yenile ile veriyi guncelle)")
+            continue
+        age_h = (r["age"] or 0) * 24
+        v = r["o"]
+        if age_h < hrs - 2:
+            out.append(f"- {p.get('id')}: BEKLIYOR (yas {age_h:.0f} sa < {hrs:.0f} sa; simdilik {v} izlenme). {p.get('hipotez','')}")
+            continue
+        hi, lo = p.get("hi"), p.get("lo")
+        verdict = "belirsiz (arasi)"
+        if v is not None and hi is not None and v >= hi:
+            verdict = f"YUKSEK (>= {hi}): tahmin 'iyi' yonunde tuttu"
+        elif v is not None and lo is not None and v <= lo:
+            verdict = f"DUSUK (<= {lo}): tahmin 'iyi' yonunde TUTMADI"
+        out.append(f"- {p.get('id')}: {v} izlenme ({age_h:.0f} sa) -> {verdict}. {p.get('hipotez','')}")
+    return out
+
+
+def render_md(rows, reports=None, studio=STUDIO):
     L = ["# Aura analiz paketi (gercek veri)", "", f"Uretildi: {time.strftime('%Y-%m-%d %H:%M')} | video: {len(rows)} | sonuc olcusu: 48. saat izlenmesi, yoksa toplam",
          "Uyari: n kucuk; hepsi HIPOTEZ. 'o' sutunu 48 saat (yoksa toplam) izlenme.", "",
          "tarih saat(TSI) | baslik | o | toplam | ret% | ilk%10 | begeni | yorum | tiktok | kanca kelime/tur | set | ilk cumle", "---|---|---|---|---|---|---|---|---|---|---|---"]
@@ -167,6 +193,9 @@ def render_md(rows, reports=None):
         L.append(f"{r['date']} {hh} | {r['title'][:38]} | {'-' if r['o'] is None else r['o']} | {r['views']} | {r['ret'] if r['ret'] is not None else '-'} | {r['early'] if r['early'] is not None else '-'} | "
                  f"{r['likes']} | {r['comments']} | {r['tt'] if r['tt'] is not None else '-'} | {hk} | {r['set'] or '-'} | {r['hook'][:60]}")
     L += ["", "## Gruplar (medyan)", ""] + group_lines(rows)
+    pl = prediction_lines(rows, studio)
+    if pl:
+        L += ["", "## Tahmin kontrolu (kayitli tahminler, sonuctan ONCE yazildi)", ""] + pl
     for n, age, txt in (reports or []):
         L += ["", f"## Son rapor: {n} ({age} saat once)", "", txt]
     return "\n".join(L) + "\n"
@@ -182,7 +211,7 @@ def main(argv, studio=STUDIO, out=print):
         out("learn_data.json yok ya da bos: once panel acikken bir 'Ogrenme Turu' calistir ya da: python analiz.py --yenile")
         return 1
     rows = build_rows(data, scripts_by_title(studio))
-    md = render_md(rows, recent_reports(studio))
+    md = render_md(rows, recent_reports(studio), studio)
     d = os.path.join(studio, "reports")
     os.makedirs(d, exist_ok=True)
     fp = os.path.join(d, "analiz_paketi.md")
