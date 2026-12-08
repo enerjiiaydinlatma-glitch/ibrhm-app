@@ -1913,3 +1913,4 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 
 ### 2026-12-08 ~18:25 TSİ — tour_016 Nazca "Seen Only From Above?" YAYINDA (uret seen: evet + yayınla)
 - https://youtu.be/s00PbzEed-0 (terminal çıktısından; yayın ~18:20 TSİ = AKŞAM KONTROL, `nazca_evening_48h`). Kural uyumu 17/18 (1 bilinçli tekrar-yer kırmızısı), ~25,8 sn. TikTok yükleme operatörde (AI etiketi açık; açıklama panoya kopyalandı, sabit yorum "Which is wilder? Comment A or B."). Hatırlatmalar: 24 sa + 48 sa karar. Bekleyen: Mariana 48 sa / Easter 24-48 sa verisi (`analiz --yenile` → Tahmin kontrolü), Easter+Mariana TikTok "yüklendi" işareti.
+- 2026-12-08 (operatör "yüklendi"): tour_016 Nazca TikTok'a yüklendi (AI etiketi açık talimatı verildi; yükleme saati bildirilmedi, etkileşim durumu sorulmadı). Ölçüm 24/48 sa hatırlatmaları kurulu.
