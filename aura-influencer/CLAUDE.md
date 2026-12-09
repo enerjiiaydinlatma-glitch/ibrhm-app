@@ -1919,3 +1919,6 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 - petra seti, "STOP 17 / 20", hook TOP-DOWN/PETRA, 11 cümle, preflight kırmızı yok (~26,5 sn), kart "~40 m" (static), oy A "The Siq" / B "Top-down". Kaynaklar (WebSearch özetleri): ASME (Corbett: üstten aşağı oyma, ~3-4 yıl tahmini), Interesting Engineering, PDTRA (~39,5 m), Lonely Planet (Siq ~1,2 km). Kullanılmayan: Siq duvar yüksekliği, %15 kazı, tarih/amaç.
 - `predictions.json`: petra_topdown_48h (hi 150 / lo 60). Komut: `.\Aura.bat uret petra`. Dosya: aura_petratreasurycarvedtopdown.mp4 (slug kuralı: ilk 24 karakter, doğrula).
 - 2026-12-09 (operatör "onay"): tour_017 Petra onaylandı; sıradaki: guncelle + uret petra.
+
+### 2026-12-09 ~16:05 TSİ — tour_017 Petra "Treasury: Carved Top-Down?" YAYINDA (uret petra: evet + yayınla)
+- https://youtu.be/thYE3ZBJHYg (terminal çıktısı; yayın ~16:00 TSİ, 14:00-16:00 penceresinin SONU), kural uyumu 16/17 (1 bilinçli tekrar-yer kırmızısı), ~26,5 sn. Tahmin: `petra_topdown_48h`. Dosya: aura_petratreasurycarvedtopdo.mp4 (24 karakter slug). TikTok yükleme operatörde. Hatırlatmalar: 24 sa + 48 sa. Mariana 48sa / Easter 24-48sa / Nazca 24 sa ölçümleri `analiz --yenile` ile birlikte okunacak.
