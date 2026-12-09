@@ -1,8 +1,34 @@
 [
- {"id": "mariana_48h", "title_contains": "Mariana Trench", "hours": 48, "hi": 150, "lo": 60,
-  "hipotez": "17:00 oncesi + taninmis konu (6 Ara 15:25 yayin)"},
- {"id": "easter_48h", "title_contains": "Easter Island Heads", "hours": 48, "hi": 150, "lo": 60,
-  "hipotez": "17:00 oncesi + taninmis konu (7 Ara ~13:30 yayin)"},
- {"id": "nazca_evening_48h", "title_contains": "Seen Only From Above", "hours": 48, "hi": 150, "lo": 60,
-  "hipotez": "KONTROL: ayni v3 sablon, taninmis konu, AKSAM (8 Ara ~19:00 yayin). Mariana/Easter >=150 iken bu <=60 ise saat etkisi guclenir; ikisi de yuksekse saat etkisi zayiflar."}
+  {
+    "id": "mariana_48h",
+    "title_contains": "Mariana Trench",
+    "hours": 48,
+    "hi": 150,
+    "lo": 60,
+    "hipotez": "17:00 oncesi + taninmis konu (6 Ara 15:25 yayin)"
+  },
+  {
+    "id": "easter_48h",
+    "title_contains": "Easter Island Heads",
+    "hours": 48,
+    "hi": 150,
+    "lo": 60,
+    "hipotez": "17:00 oncesi + taninmis konu (7 Ara ~13:30 yayin)"
+  },
+  {
+    "id": "nazca_evening_48h",
+    "title_contains": "Seen Only From Above",
+    "hours": 48,
+    "hi": 150,
+    "lo": 60,
+    "hipotez": "KONTROL: ayni v3 sablon, taninmis konu, AKSAM (8 Ara ~19:00 yayin). Mariana/Easter >=150 iken bu <=60 ise saat etkisi guclenir; ikisi de yuksekse saat etkisi zayiflar."
+  },
+  {
+    "id": "petra_topdown_48h",
+    "title_contains": "Petra Treasury",
+    "hours": 48,
+    "hi": 150,
+    "lo": 60,
+    "hipotez": "Tour #17: iconic konu (Petra klasigi 241), 14-16 penceresi, v3 sablon. Mariana/Easter ile ayni kosul: yuksek = saat/iconic hipotezi guclenir."
+  }
 ]
