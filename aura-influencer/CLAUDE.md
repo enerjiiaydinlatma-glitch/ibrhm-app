@@ -1918,3 +1918,4 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 ### 2026-12-09 ~15:40 TSİ — "bugünkü üretim": tour_017 "Petra Treasury: Carved Top-Down?" HAZIR (onay bekliyor, YAYINLANMADI)
 - petra seti, "STOP 17 / 20", hook TOP-DOWN/PETRA, 11 cümle, preflight kırmızı yok (~26,5 sn), kart "~40 m" (static), oy A "The Siq" / B "Top-down". Kaynaklar (WebSearch özetleri): ASME (Corbett: üstten aşağı oyma, ~3-4 yıl tahmini), Interesting Engineering, PDTRA (~39,5 m), Lonely Planet (Siq ~1,2 km). Kullanılmayan: Siq duvar yüksekliği, %15 kazı, tarih/amaç.
 - `predictions.json`: petra_topdown_48h (hi 150 / lo 60). Komut: `.\Aura.bat uret petra`. Dosya: aura_petratreasurycarvedtopdown.mp4 (slug kuralı: ilk 24 karakter, doğrula).
+- 2026-12-09 (operatör "onay"): tour_017 Petra onaylandı; sıradaki: guncelle + uret petra.
