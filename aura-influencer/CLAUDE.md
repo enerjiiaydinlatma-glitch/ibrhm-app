@@ -1922,3 +1922,4 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 
 ### 2026-12-09 ~16:05 TSİ — tour_017 Petra "Treasury: Carved Top-Down?" YAYINDA (uret petra: evet + yayınla)
 - https://youtu.be/thYE3ZBJHYg (terminal çıktısı; yayın ~16:00 TSİ, 14:00-16:00 penceresinin SONU), kural uyumu 16/17 (1 bilinçli tekrar-yer kırmızısı), ~26,5 sn. Tahmin: `petra_topdown_48h`. Dosya: aura_petratreasurycarvedtopdo.mp4 (24 karakter slug). TikTok yükleme operatörde. Hatırlatmalar: 24 sa + 48 sa. Mariana 48sa / Easter 24-48sa / Nazca 24 sa ölçümleri `analiz --yenile` ile birlikte okunacak.
+- 2026-12-09 (operatör "tik tok yükledim"): tour_017 Petra TikTok'a yüklendi (saat/etkileşim bildirilmedi).
