@@ -30,5 +30,13 @@
     "hi": 150,
     "lo": 60,
     "hipotez": "Tour #17: iconic konu (Petra klasigi 241), 14-16 penceresi, v3 sablon. Mariana/Easter ile ayni kosul: yuksek = saat/iconic hipotezi guclenir."
+  },
+  {
+    "id": "hagia_6yrs_48h",
+    "title_contains": "Hagia Sophia: Under Six",
+    "hours": 48,
+    "hi": 150,
+    "lo": 60,
+    "hipotez": "Tour #18: iconic konu (Hagia klasigi 117), ~14:00 yayin, v3 sablon; Mariana/Easter/Petra ile ayni kosul."
   }
 ]
