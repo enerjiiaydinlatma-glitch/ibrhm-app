@@ -7,7 +7,7 @@
 
 | Platform | Şu an | Hedef |
 |---|---|---|
-| Google İşletme Profili | Enerji Elektrik Aydınlatma Dekorasyon (Enerji Aydınlatma talebi 7 Kasım'da reddedildi) | **Enerji Elektrik** (belge + sağ tabela ile) |
+| Google İşletme Profili | Enerji Elektrik Aydınlatma Dekorasyon (Enerji Aydınlatma talebi 7 Kasım'da reddedildi) | **Enerji Elektrik ve Aydınlatma** (iki tabelayı birleştirir; belge + tabela fotoğrafı ile) |
 | Apple İşletme / Haritalar | Enerji Aydınlatma | Aynı kalsın (sol tabela) |
 | Instagram | Enerji Aydınlatma ✔ | Aynı |
 | Facebook sayfası | Enerji Elektrik | Aynı kalabilir; ad değişikliği gerekmez (60 gün kilidi yok) |
@@ -36,6 +36,6 @@ Enerji Elektrik (Enerji Aydınlatma markası) Çorlu'da LED aydınlatma, avize, 
 
 ## Google adım adım
 1. Eski "Enerji Aydınlatma" itirazı gönderilmesin (formu kapat).
-2. Profil → Profili düzenle → İşletme adı: **Enerji Elektrik** → Kaydet. Gerekçe istenirse STB belgesi + tabela fotoğrafı.
+2. Profil → Profili düzenle → İşletme adı: **Enerji Elektrik ve Aydınlatma** → Kaydet. Gerekçe istenirse STB belgesi + tabela fotoğrafı.
 3. Reddedilirse "İtirazda Bulunun" ile STB belgesi (TC/vergi no kapalı), numarataj ve tabela fotoğrafı.
 4. Onaydan sonra açıklamayı yukarıdaki metinle güncelle.
