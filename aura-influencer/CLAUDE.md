@@ -1947,3 +1947,4 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 
 ### 2026-12-12 ~15:00 TSİ — "bugünkü üretim": tour_020 "Water Systems and AI-Written Code" HAZIR (onay bekliyor, YAYINLANMADI)
 - Operatörün 10 Ara istediği şebeke-saldırısı konusu; `studio` seti, yer turu DEĞİL, 10 cümle, ~25,8 sn, kart "5" (ortak uyarıdaki kurumlar), oy A "The attacks" / B "AI-written code". Kaynaklar (WebSearch özetleri; sayfalar açılmadı): Minnesota >30 su sistemi OT (28 Tem 2026), ortak uyarı AA26-231A 19 Ağu 2026 (NSA/CISA/FBI/DOE/EPA; AI-yazımı betikler Siemens S7 PLC'lere; "not a theoretical risk"; CISA: PLC'leri internetten ayır). Kullanılmayan: İran atfı (resmi değil), siyasi tartışma, boil-water, AI atfının kanıt temeli (bir araştırma notuna göre belirtilmemiş). "not real footage" ibaresi var (uret kapısı). Komut: `uret water`.
+- 2026-12-12 (operatör "onay"): tour_020 Water Systems ONAYLANDI; komut: guncelle → publish_youtube_api.py --auth → uret water.
