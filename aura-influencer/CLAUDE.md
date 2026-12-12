@@ -1938,3 +1938,6 @@ Operatör "bugünkü analizlere bak" dedi; ajan raporu / öğrenme turu / haftal
 
 ### 2026-12-11 ~17:20 TSİ — tour_019 "Gates: Misuse Comes First" YAYINDA (operatör `devam` ile uyarıyı geçti)
 - https://youtu.be/J045uy_UMX4 (terminal çıktısı). Operatör `guncelle`yi tekrar çalıştırmadan yayınladı: ESKİ açıklama yayında (YouTube + panoya kopyalanan TikTok açıklaması "not real footage" İÇERMİYOR; video içinde "not a real interview" + AI ibaresi var). Düzeltilmiş TikTok açıklaması operatöre verildi; YouTube açıklaması Studio'dan elle düzeltilebilir (operatöre bırakıldı). Dosya: aura_gatesmisusecomesfirst.mp4. Hatırlatma: 24 sa.
+
+### 2026-12-12 — `analiz --yenile` YouTube OAuth hatası: invalid_grant "Token has been expired or revoked"
+- `insights.channel_stats()` → `publish_youtube_api.get_authenticated_service()` refresh_token reddedildi (12 Ara). Olası neden (DOĞRULANMADI): OAuth uygulaması "Testing" modunda (refresh token ~7 gün) ya da token iptal edildi. Çözüm: operatör `python _studio\publish_youtube_api.py --auth` (tarayıcıda AURA Aİ hesabıyla onay); gerekirse Analytics için `python _studio\insights.py --auth-analytics`. Yeniden yetkilendirmeden SONRA yayın/ölçüm yeniden çalışır; yayın da aynı token'ı kullanır → bir sonraki yüklemeden önce yapılmalı. Ölçümler (Mariana/Easter/Nazca/Petra/Hagia/Gates) hâlâ bekliyor.
