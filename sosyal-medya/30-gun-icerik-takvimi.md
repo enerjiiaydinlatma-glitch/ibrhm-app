@@ -22,7 +22,7 @@ Reklam bütçesi yok: plan organik büyümeye dayanıyor. Paylaşımı sen yapar
 | 09.12 | Çar | Hikâye x3 | Mağaza: vitrin, petek tavan, raflar | 26,27,28 | Konum çıkartması |
 | 10.12 | Per | Hikâye anket | Sıcak mı beyaz ışık mı? | 06 / 09 | Anket çıkartması |
 | 11.12 | Cum | Karusel | Işık yanmadan önce tavan böyle görünür | 34,35,36,40,38,39 | Karusel 3 |
-| 12.12 | Cmt | Tek gönderi | Petek LED tavan armatürü | 28 (hazir/2026-12-12-petek-led-tavan-4x5.jpg) | ✅ Instagram yayında (12.12 ~13:03). Facebook: görsel eklenince paylaşılacak. Ürün bağlantısı yok (petek sistem satışta değil) |
+| 12.12 | Cmt | Tek gönderi | Petek LED tavan armatürü | 28 (hazir/2026-12-12-petek-led-tavan-4x5.jpg) | ✅ Instagram yayında (12.12 ~13:03). Facebook (Enerji Elektrik sayfası) yayında (12.12 ~13:05). Ürün bağlantısı yok (petek sistem satışta değil) |
 | 13.12 | Paz | Hikâye | Cumartesi 13:00'e kadar açığız + mağaza cephesi | gercek cephe fotoğrafı | Adres ve saat |
 | 14.12 | Pzt | — | Dinlen, yorumlara cevap ver |  |  |
 | 15.12 | Sal | Hikâye soru kutusu | Evinize ne tür aydınlatma lazım? | 47–51 tavan kanalları | Gelen soruları yanıtla |
