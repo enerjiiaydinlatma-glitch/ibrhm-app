@@ -48,9 +48,16 @@ def get_authenticated_service():
     if os.path.exists(TOKEN_FILE):
         creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
     if not creds or not creds.valid:
+        refreshed = False
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
+            try:
+                creds.refresh(Request())
+                refreshed = True
+            except Exception as e:   # invalid_grant: token suresi dolmus/iptal -> yeniden yetkilendir (tarayici acilir)
+                if "invalid_grant" not in str(e) and e.__class__.__name__ != "RefreshError":
+                    raise
+                print("YouTube yetkisi gecersiz (suresi dolmus/iptal): yeniden yetkilendirme icin tarayici aciliyor...")
+        if not refreshed:
             if not os.path.exists(CLIENT_SECRET_FILE):
                 sys.exit(
                     f"HATA: {CLIENT_SECRET_FILE} bulunamadi. Google Cloud Console'dan "
